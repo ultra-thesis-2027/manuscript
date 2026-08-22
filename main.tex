@@ -1,0 +1,485 @@
+\documentclass[a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{makecell}
+\usepackage{hyperref}
+
+\bibliographystyle{IEEEtran}
+\graphicspath{ {./images/} }
+
+\begin{document}
+\begin{titlepage}
+    \begin{center}
+        \vspace*{1cm}
+        
+        \Huge
+        \textbf{Evaluating Deep Learning Robustness Against ECC-Bounded Adversarial Perturbations in QR Code Phishing}
+        
+        \vspace{1.5cm}
+        
+        \Large
+        Jade Eric I. Petilla
+        
+        \vspace{1.5cm}
+        
+        \large
+        A Thesis Proposal in Partial Fulfillment of\\
+        \textbf{CMSC 199.1: Research in Computer Science I}
+        
+        \vspace{2cm}
+        
+        \Large
+        Division of Natural Sciences and Mathematics\\
+        University of the Philippines Tacloban\\
+        Tacloban City, Philippines\\
+        
+        \vspace{0.8cm}
+        
+        \large
+        11 May 2026
+        
+    \end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\setlength{\parskip}{1em}
+\doublespacing
+
+\chapter{Introduction}
+    \section{Background of the Study}
+        Before the 1970s, grocery shopping was a slow, time-consuming process. Store clerks had to use a pricing gun to manually stamp a price on every single product in the store. This was labor-intensive and prone to human-error. At the register, a cashier has to read the price on the item and manually punch it. This created long lines, especially as supermarkets grew in size and inventory variety. Also, retailers had no real-time way to know what was selling. Manual stock checking was needed to determine when to reorder products, which often led to empty shelves or overstocking. \cite{basker_raising_2012}
+        
+        In 1949, Norman Joseph Woodland conceptualized an automated system for capturing information of a product. He based this idea on Morse code by elongating its dots and dashes on sand. Three years later, he and Bernard Silver received the first patent giving birth to linear codes in circular formats (Bullseye Code) for orientation-independent scanning. However, this technology had scannability issues with moving objects \cite{brown_history_2001}. By late 1970s, the Universal Product Code (UPC) was formed as an industry-wide standardization. George Laurer, an electrical engineer at IBM, proposed a rectangular design with vertical bars \cite{Laurer_IBM_nd}. This was easier to print than circles and could be read even if the item was swiped quickly or at an angle across the scanner. On June 26, 1974, at a Marsh Supermarket in Troy, Ohio, a pack of Wrigley’s Juicy Fruit gum became the first item ever scanned with a UPC \cite{History.com_History_2025}.
+        
+        However, by the early 1990s, the automotive industry—specifically Denso Wave, a subsidiary of Toyota—faced an issue with standard barcodes. Because barcodes could only hold about 20 alphanumeric characters, industrial workers had to scan multiple barcodes on a single component to get all the necessary information, which was slow and prone to orientation errors. Thus, the demand for a new coding scheme that could store information both horizontally and vertically to increase data density was developed. This was done by a team led by Masahiro Hara in 1994, a two-dimensional (2D) matrix design inspired by the black and white pieces on a Go board. This was named as tbe “Quick Response” (QR) code from the goal of making it readable regardless of the scanning angle. Furthermore, unlike barcodes, QR codes could store thousands of characters in various formats. \cite{DWI_Product_nd}
+        
+        A major milestone of the development of QR codes is that Denso Wave decisively did not exercise their patent rights over the technology. This allowed it to become a global ISO standard (ISO/IEC 18004) \cite{isoiec_isoiec180042024_2024}. Structurally, a standard QR code (Model 2) consists of an encoding region for data and built-in error correction code (ECC), bordered by functional patterns (see \autoref{fig:qrcode_structure_m2}). The most recognizable of these are the Position Detection Patterns (or Finder Patterns)—the 3 large concentric squares located in the corners—which allow scanning hardware to determine the orientation and scale of the code. It also includes timing and alignment patterns to help standard decoders resynchronize coordinate mapping when an image suffers from physical distortion.
+    
+        \begin{figure}[ht]
+            \centering
+            \includegraphics[width=1\textwidth]{qrcode_structure_m2.png}
+            \caption{Structure of Standard QR Code (Model 2) Symbol \cite{isoiec_isoiec180042024_2024}}
+            \label{fig:qrcode_structure_m2}
+        \end{figure}
+    
+        The advent of smartphones equipped with high-resolution cameras seamlessly transitioned the QR code from industrial logistics to the consumer market, turning every mobile device into a potential scanner. Recently, the COVID-19 pandemic acted as a massive catalyst, accelerating QR adoption worldwide for contactless transactions, digital restaurant menus, Wi-Fi credential sharing, and digital payment gateways \cite{sharevski_phishing_2022}.
+    
+        However, because QR codes were designed strictly for machine readability rather than for humans, they introduce a security gap exploited by cybercriminals \cite{trad_detecting_2025}. While a user can hover their cursor over a standard hyperlink in an email to visually verify its destination, they possess no innate ability to decipher the matrix of a QR code prior to scanning. This is a blind trust both in digital or physical environment where the code is placed. Threat actors exploit this human vulnerability through "quishing" (QR phishing), embedding malicious URLs or deceptive payloads into seemingly legitimate codes \cite{kowalewski_scanned_2025, sharevski_exploring_2024}. The versatility of QR codes has led to highly sophisticated attack vectors beyond standard webpage redirects. For example, "QRLJacking" exploits the convenience of QR-based logins on platforms like WhatsApp or Discord, where attackers clone an expirable login QR code onto a phishing site to seamlessly hijack authentication sessions \cite{blancaflor_impact_2024}. Similarly, the "Medusa Attack" targets the built-in QR readers of popular mobile applications, leveraging meticulously crafted malicious codes to trigger remote native functions and steal authentication tokens without requiring external malware installation \cite{han_medusa_2023}.
+    
+        To combat the rising threat of quishing, current researcher have proposed various pre-scanning detection methodologies. Traditional defenses heavily rely on post-scan URL filtering, which  risks exposing the user or the automated system to the malicious payload upon resolution. To avoid payload extraction, recent advancements have pivoted toward visual and structural machine learning (ML) analysis. Pixel-based ML frameworks flatten the QR code matrix and analyze the spatial textures using classifiers like XGBoost or lightweight Convolutional Neural Networks (CNNs) to classify malicious intent entirely from the visual footprint of the code \cite{trad_detecting_2025, alaca_cyber_2023}. Similarly, structural analysis models extract protocol-level features (i.e., metadata anomalies or suspicious masking patterns) to predict quishing attempts without triggering the payload \cite{akram_alfa_2026}.
+    
+        While these visual and structural ML models represent the forefront of pre-decoding defense, they possess a theoretical oversight: they are predominantly trained and evaluated exclusively on "clean" QR code datasets. These training symbols strictly follow ISO/IEC 18004 masking rules without any visual modifications. In reality, brand-customized QR codes featuring central logos, custom colors, and background images have become the global standard in commercial marketing \cite{noauthor_qr_2026}. The Reed-Solomon ECC algorithm built into the QR standard inherently tolerates these visual modifications. For instance, ECC Level L mathematically reconstructs the payload even if up to 7\% of the module area is obscured or distorted \cite{downs_mathematics_2021}.
+    
+        This creates an exploitable asymmetry. A central logo or random pixel noise is functionally transparent to a standard QR scanner due to this ECC, yet it acts as an adversarial perturbation to an ML classifier trained on clean spatial data \cite{downs_mathematics_2021, khalil_malicious_2012}. In adversarial ML, traditional attacks typically rely on unnatural and imperceptible gradient noise that models rarely encounter in the real-world. In contrast, the injection of deceptive brand logos or programmatic pixel noise bounded by the 7\% ECC threshold represents "natural" adversarial examples \cite{hendrycks_natural_2019, zhao_generating_2017}. These are semantically meaningful and realistic distribution shifts that threat actors actively weaponize as a low-cost evasion technique to bypass visual detection filters.
+    
+        It currently remains unquantified whether advanced DL architectures possess robustness against these visually perturbed, yet structurally valid, quishing attempts. Two prominent architectures evaluated for this task are CNNs and ViTs. CNNs process images using localized spatial filters, creating a strong architectural bias toward localized and high-frequency spatial features \cite{alshomrani_explainable_2025}. This reliance theoretically renders baseline CNNs, such as ResNet50, highly vulnerable to additive random pixel noise and localized patch attacks \cite{shao_adversarial_2021}. Conversely, ViTs process inputs by splitting images into discrete patches and analyzing them as tokens using global self-attention\cite{salman_certified_2021}. Because ViTs, such as ViT-B/16, use token-dropping mechanisms that explicitly ignore fully masked image regions, they theoretically possess a mathematically superior "certified perturbation radius". This inherent architectural trait suggests they may be natively more resilient to structural masking and the specific high-frequency noise that characterizes 7\% ECC-bounded adversarial attacks.
+    
+        Assessing DL robustness requires transparency regarding how these models process structural cybersecurity threats. High classification accuracy alone is insufficient if a "black-box" model achieves correct predictions by latching onto spurious background artifacts rather than faithful structural analysis \cite{alshomrani_explainable_2025, chakraborty_cambench-qr_2025}. The integration of Explainable Artificial Intelligence (XAI)—tools designed to show the internal decision-making processes of complex models—is important. By employing architecture-specific visualization methods alongside structure-aware XAI frameworks like CAMBENCH-QR, it becomes possible to definitively verify whether a model genuinely focuses on canonical QR geometry or falsely relies on injected adversarial noise under attack \cite{selvaraju_grad-cam_2020, chefer_transformer_2020, etmann_connection_2019}. Uncovering these internal mechanisms is needed to fully understand how visual perturbations impact the stability and transparency of modern quishing classifiers.
+    
+    \section{Problem Statement}
+        Current visual-based quishing detection models are predominantly trained exclusively on "clean" QR codes. These training symbols strictly follow ISO/IEC 18004 masking and encoding without any visual modifications. This clean-data reliance assumes that real-world quishing attempts will always manifest as unperturbed output. However, brand-customized QR codes with central logos are now the global standard in marketing and logistics \cite{noauthor_qr_2026}. Furthermore, a center logo or random pixel noise is functionally transparent to a standard QR scanner due to its inherent error correction, but acts as a natural visual perturbation to a machine learning (ML) classifier. Threat actors can exploit this vulnerability by using perturbations as a low-cost evasion technique to bypass visual detection filters. It currently remains unknown whether advanced architectures like Convolutional Neural Networks (CNNs) or Vision Transformers (ViTs) possess robustness to these modifications compared to baseline models. As such, this study aims to answer the research question: How does the introduction of adversarial perturbations (i.e., adding centered brand logos or pixel noise), constrained within the standard ECC threshold, affect the performance and decision-making transparency of DL quishing classifiers?
+
+    \section{Research Objectives}
+        The primary goal of this research is to evaluate the adversarial robustness of deep learning-based quishing detection models against visual perturbations within the 7\% Error Correction (ECC) threshold.
+
+        Specifically, the study aims to achieve the following objectives:
+        \begin{enumerate}
+            \item To adopt the dataset of Version 13 and ECC Level L QR codes, subjected to adversarial perturbations (i.e. real-world brand logos and random pixel noise) strictly bounded by a 7\% module area modification threshold.
+            \item To quantify the performance degradation of DL models (i.e., ResNet50 and ViT-B/16) when transitioning from "clean" QR codes to perturbed QR codes' classification.
+            \item To compare the adversarial robustness of the proposed DL architectures with existing baseline classifiers to measure relative performance retention under attack.
+            \item To apply Grad-CAM for ResNet50 and Generic Attention-model Explainability for ViT-B/16 explainability, and CAMBench-QR for structural faithfulness.
+        \end{enumerate}
+
+    \section{Scope and Delimitations}
+        For the feasibility and reproducibility of the experiments, this study establishes strict parameters regarding the dataset generation, model selection, and evaluation criteria.
+        
+        \subsection{Scope}
+            \begin{itemize}
+                \item The study focuses exclusively on existing Version 13 QR codes (69x69 module grid).
+                \item Analysis is specifically targeted toward URL-encoded data (Byte mode), as this is the primary medium for quishing attacks.
+                \item The data set is limited to ECC Level L (7\% damage tolerance). While the baseline study by Trad and Chehab (2025) generated their dataset using the 'low' ECC parameter, they erroneously equated this to a 15\% tolerance\cite{trad_detecting_2025}. This proposed study corrects this parameterization by strictly applying ECC Level L to ensure a mathematically true 7\% adversarial threshold. Thus, visual modifications are strictly constrained to a maximum of 7\% of the total module area—both for centrally placed logos and random pixel noise.
+                \item The research evaluates and compares CNNs (ResNet50), ViTs (ViT-B/16), and the used ML baseline models (i.e., Logistic Regression, Decision Tree, Random Forest, Naïve Bayes, XGBoost, and LightGBM).
+                \item Model explainability specifically uses Grad-CAM for ResNet50 and Generic Attention-model Explainability for ViT-B/16, and is quantitatively measured using CAMBENCH-QR metrics, including Finder/Timing Mass Ratios (FMR/TMR), Background Leakage (BL), and Distance-to-Structure (DtS).
+                \item In addition to ResNet50 and ViT-B/16, this study integrates additional DL architectures for a more comprehensive robustness benchmark: MobileNetV2 (to evaluate lightweight and mobile-optimized spatial extraction), Inception V3 (to evaluate multi-scale convolutional filters), and DenseNet121 (to assess how dense feature reuse handles adversarial noise). All models will be initialized with ImageNet pre-trained weights.
+            \end{itemize}
+
+        \subsection{Delimitations}
+            \begin{itemize}
+                \item The research does not evaluate physical scanning performance on different mobile devices; it focuses solely on digital image classification.
+                \item The research is strictly confined to the digital QR Code standard (ISO/IEC 18004).
+                \item The study does not perform URL reputation lookups or dynamic payload analysis; the focus remains strictly on pre-decoding visual analysis.
+                \item The study uses a single standard digital decoder to verify scannability; it does not compare the robustness of different decoding software implementations.
+                \item This research strictly excludes physical real-world distortions (i.e., camera glare, uneven lighting, and motion blur) to preserve experimental control. Since the primary objective is to test an algorithmic boundary: the 7\% ECC limit. Introducing arbitrary physical distortions would confound the variables, making it impossible to determine whether the failure of a classifier was caused by the structural adversarial modification (the logo or noise) or simply by poor image resolution. By isolating digital programmatic modifications, the study explicitly measures the resilience of the model against calculated distribution shifts without external noise interference.
+            \end{itemize}
+            
+        To ensure strict ethical compliance, this research exclusively utilizes a publicly available, pre-existing dataset of digital QR codes derived from the PhishStorm dataset, and involves absolutely no human participants, active online data collection, or Personally Identifiable Information (PII).
+    
+    \section{Significance of the Study}
+        By highlighting the gap between theoretical ML training and real-world execution, the findings of this research will be highly beneficial to several domains within cybersecurity. Specifically, this study:
+        \begin{itemize}
+            \item Identifies and quantifies a vulnerability in modern "pre-decoding" quishing defenses.
+            \item Provides empirical data to guide the development of the next generation of adversarially-aware machine learning models.
+            \item Allows security organizations to anticipate how attackers might use "branded" or noisy QR codes as a stealthy evasion tactic.
+            \item Bridges the gap between the error-correction code property of QR codes and ML robustness in a real-world context.
+        \end{itemize}
+\chapter{Review of Related Literature}
+    \section{QR Code Structure}
+        The ISO/IEC 18004 standard specifies the structure of the Quick Response (QR) Code, a two-dimensional (2D) matrix symbology consisting of an array of square modules arranged in a square pattern. It has two primary variations: Model 1 and Model 2. Model 1 (see (see \autoref{fig:qrcode_structure_m1}))served as the original specification but is restricted to a maximum size of $73 \times 73$ modules (Version 14) and lacks built-in features for handling distortions. Model 2 (see \autoref{fig:qrcode_structure_m2}) is the enhanced and recommended standard for new and open systems applications. It expands the maximum symbol capacity up to Version 40 ($177 \times 177$ modules) and introduces advanced structural elements for reading accuracy. Structurally, the latter model is segregated into function patterns—for optical navigation—and an encoding region, all entirely bordered by a four-module wide quiet zone to isolate the code from external visual noise. The most distinguishing function pattern is the finder pattern, comprising three identical Position Detection Patterns located at the upper-left, upper-right, and lower-left corners of the symbol. Each of these patterns forms three superimposed concentric squares with a module width ratio of 1:1:3:1:1, allowing decoding hardware to determine the QR code information. To separate these finder patterns from data, a one-module wide separator composed of light modules acts as a buffer. Furthermore, horizontal and vertical timing patterns—which are alternating lines of dark and light modules—connect the finder patterns, serving as fixed datum coordinates for the scanner to determine the overall density and the precise coordinates of individual modules of the symbol. An advantage of Model 2 is the inclusion of Alignment Patterns (in versions 2 and above), which are smaller concentric squares placed throughout the matrix to help decode software to resynchronize coordinate mapping when the captured image suffers from moderate distortion. The encoding region occupies the remainder of the matrix and is responsible for holding the actual message data, error correction codewords, Format Information, and Version Information. The Format Information is used for decoding, as it explicitly identifies the applied ECC level (L, M, Q, or H, which enables the recovery of 7\%, 7\%, 25\%, and 30\% of the symbol codewords, respectively) and the specific mask pattern used. For symbols of Version 7 or larger, an 18-bit Version Information block is also embedded to strictly define the size matrix of the symbol being scanned. Finally, to optimize the visual readability, a masking process is applied across the entire encoding region. Masking utilizes a mathematical XOR operation overlaying the data modules with predefined grid patterns to achieve an approximate 1:1 ratio of dark to light modules; this eliminates undesirable continuous spatial arrangements that could otherwise interfere with the fast processing of the image, so that the binary data structure is structurally balanced \cite{isoiec_isoiec180042024_2024}.
+
+        \begin{figure}[ht]
+            \centering
+            \includegraphics[width=1\textwidth]{qrcode_structure_m1.png}
+            \caption{Structure of Standard QR Code (Model 1) Symbol \cite{isoiec_isoiec180042024_2024}}
+            \label{fig:qrcode_structure_m1}
+        \end{figure}
+    
+        The QR code ECC is a practical application of finite field arithmetic and polynomial encoding designed for data integrity against any physical damage.  To begin with, we need to determine the targeted ECC level, which may be one of the following–L, M, Q or H. The selected level determines the extent of the data recovery ability of the algorithm starting from 7\% to 30\%. Following the translation of the raw message into a continuous binary sequence complete with mode indicators, character counts, terminator bits, and necessary alternating pad bytes to satisfy the version total capacity, the data is partitioned into 8-bit segments. Each of the 8-bit blocks are mapped as polynomial coefficients representing power elements within a 256-element finite field to form the message codewords or "prefixes". To compute the ECC, these prefixes are then multiplied by a power of the variable and predefined generating polynomials, producing remainder polynomials that serve as the error-correcting "suffixes". The theoretical foundation of this mechanism originates from Reed and Solomon (1960), who demonstrated how the conversion of data symbols to vector spaces can offer effective multiple error correction properties, particularly in dealing with "burst" errors where contiguous bits are simultaneously corrupted. To maximize this structural resilience against localized physical damage on the QR code surface, the algorithm requires an interleaving step; the prefix and suffix coefficients are written consecutively across the rows of a conceptual matrix but are extracted sequentially down its columns. In the final construction phase, this interleaved stream of binary data is embedded into the QR code visual matrix in a rigorous up-and-down zig-zag trajectory starting from the bottom-right corner, deliberately routing around strictly allocated formatting modules, finder arrays, and alignment patterns. This mathematical mask pattern is dynamically selected based on penalty scores and applied via modulo column/row operations to invert specific data modules, so to optimize the distribution of light and dark squares to guarantee QR code detection and successful decoding by optical scanning software \cite{downs_mathematics_2021}.
+    \section{Quishing and User Vulnerability}
+        The non-human-readable nature of QR codes feeds the user vulnerability to traditional phishing. Through real-world simulation of online shopping and banking, Kowalewski et al. (2025) found that users have implicit trust in QR codes, often completing digital payment tasks without verifying the QR code payload data. Specifically, the experiment revealed that while 46\% of users successfully identified a malicious payment request when forced to enter the details manually, only 13\% recognized the fraud when presented seamlessly as a QR code. Similarly, in phishing, users who successfully identified deceptive text links were completely fooled by the threat when the exact same malicious link was in QR matrix format. This susceptibility is driven by lack of security awareness and widespread technological misconceptions; as many users falsely believe that QR codes are secure by design or validated by the mere presence of a company logo. This determined that attackers can effectively bypass the existing anti-phishing training of users simply by changing the attack vector to a QR code. This is done simply by exploiting its convenience and the fact that individuals lack the verifiable visual cues to spot deception before scanning. \cite{kowalewski_scanned_2025}
+        
+        Direct physical implementation and persuasive social engineering increased the vulnerability of users. In an observational study on quishing in real-world environments, Sharevski et al. (2024) deployed unattended public posters with a humanitarian aid pretext, it was found that the emotional appeal of the topic was the main motivator for 52\% of individuals who scanned the QR code. This revealed a lack of vigilance driven by the "immediacy" of the interaction, as 67\% of the participants automatically opened the embedded link without inspecting the URL for deceptive cues. Even when the underlying URL explicitly contained the word "phish", a meager 44\% of users recognized the threat and abandoned the scan, while a mere 8\% abandoned implicitly phishing (shortened) or seemingly legitimate URLs based on the scanner app URL link preview. Furthermore, the study emphasized that existing smartphone interfaces actively exacerbate this human vulnerability; 19\% of the participants explicitly blamed the design of standard QR scanner apps—which often truncate URLs or transition too quickly—for their inability to evaluate the safety of the link prior to accessing it. Thus, to combat the quishing threat, it requires not just traditional awareness training and implementation of usable security interventions. It should include development initiatives (i.e., color-coded phishing tooltips and delayed link activation) directly within the QR scanner application itself. \cite{sharevski_exploring_2024}
+        
+        Blancaflor et al. (2024) investigated the vulnerabilities introduced by QR-based login authentication through a specific exploit known as QRLJacking. Because users implicitly trust the convenience of "Login with QR code" features on popular messaging platforms (i.e., WhatsApp and WeChat), attackers can exploit this trust by cloning a legitimate and expirable login QR code and displaying it on a deceptive phishing webpage. When an unsuspecting victim scans the malicious code, the attacker seamlessly hijacks the authentication session, gaining complete and unauthorized access to the victim's account and potentially commit fraud or identity theft. The researchers of the study simulated this exploit using the QRLJacker framework on a virtual machine. It demonstrates that launching such an attack requires minimal technical expertise—often just a "script-kiddie" coding level—and that these malicious QR codes can be distributed across major messaging applications (e.g., Facebook Messenger, Discord, and Viber) without triggering any security restrictions. Furthermore, their supplementary user survey shows that young users frequently encounter and utilize QR codes for ease of login and payment. However, they remain imprudent about the security implications of such simple transactions. Therefore, because technical countermeasures for quishing are still nascent, users must be trained to treat unknown QR codes with the exact same caution and vigilance as traditional social engineering and phishing attack vectors. \cite{blancaflor_impact_2024}
+        
+        Han et al. (2023) explored a novel exploit termed "Medusa Attack", which leverages in-app QR code scanning to hijack native application functions. As many popular Android and iOS applications integrate built-in QR readers to provide an excellent user experience—such as automatic logins or digital payments—they bypass the safety checks of standard standalone scanners and immediately execute actions based on obfuscated QR data. Attackers capitalize on applications that lack robust input sanitization by deploying meticulously crafted malicious QR codes. When a victim scans the code, the attack hijacks the app's QR code executor to open an in-app browser (WebView) directed to an attacker-controlled remote server. Once this connection is established, the attacker can remotely invoke custom Remotely Accessible Handlers (RAHs)—privileged native functions embedded within the app by developers—to silently steal sensitive user data, leak authentication tokens, or even remotely modify user accounts without permission. The evaluation of 800 top mobile applications revealed that nearly half of them used built-in scanners, and 123 of them were highly vulnerable to this exploit due to weak or easily bypassed URL filtering. This is then a critical vulnerability because individuals trust the host application and expect a frictionless process; they remain entirely unaware that scanning an untrusted QR code in physical spaces can remotely compromise their account's native functionalities without requiring the installation of any external malware. \cite{han_medusa_2023}
+        
+        Despite the prevalence of QR Code-based Login (QRLogin) on sensitive platforms such as financial and government websites, QRLogin lacks standardized security guidelines that can lead to ad-hoc implementation flaws. Zhang et al. (2025) highlighted that although more than 39\% of users engage with QRLogin daily, the vast majority are oblivious to the associated risks. Specifically, nearly 42\% of users do not take precautions against QR code leakage (such as shoulder surfing), and a mere 7\% can accurately identify the dangers of such exposure. This ignorance is highly exploitable given the architectural weaknesses that the study discovered; an evaluation of 109 popular websites indicates that 43\% suffered from at least one of six identified exploits (i.e., Unbound SessionId, Reusable QrId, Predictable QrId, Controllable QrId, Vulnerable Identity Verification, and Unintentional Privacy Leakage). Consequently, these design failures provide attackers opportunities to perform exploits—ranging from Authorization Hijacking and Double Logins to Universal Account Takeovers—allowing them to gain full unauthorized access to victim accounts with minimal prerequisite information, such as merely intercepting the QR code identifier or knowing the victim's phone number. \cite{zhang_demystifying_2025}
+    
+        Human susceptibility to quishing remains high due to blind trust and the non-human-readable nature of QR codes. While various sophisticated vectors exploit this gap, mitigating these threats requires shifting from mere user-awareness training to an automated pre-scan detection system.
+    \section{Adversarial Manipulations}
+        To evaluate the true robustness of ML models and expose their reliance on spurious cues, Hendrycks et al. (2019) proposed a technique known as "adversarial filtration" to construct highly challenging datasets of natural adversarial examples. Instead of generating synthetic distortions, their approach involved mining vast quantities of real-world, naturally occurring images from online databases and passing them through fixed ResNet-50 classifiers. They deliberately deleted any images that the models correctly classified or predicted with more than 7\% confidence, retaining only the visually clear images that the models failed to identify. By sieving out easy-to-classify examples, this adversarial filtration successfully removed inputs that models typically solve using unintended shortcuts or background cues. Crucially, the researchers demonstrated that these naturally occurring adversarial datasets reliably transferred to and degraded the performance of numerous unseen, black-box architectures, exposing shared vulnerabilities across both modern CNNs and ViTs. While they focused on mining and filtering naturally occurring hard images to test model fragility, the current study takes a differing, programmatic approach to generate adversarial datasets for evaluating quishing (QR phishing) detection. Rather than curating existing failures, this research systematically injects visual perturbations—specifically, real-world brand logos and random pixel noise—into standard, "clean" Version 13 QR codes. Furthermore, these programmatic manipulations are strictly constrained within a 7\% module area modification threshold, deliberately exploiting the inherent ECC Level L tolerance of the QR codes. Just as the study exposed the shared weaknesses of advanced image classifiers, this engineered dataset is utilized to explicitly quantify the performance degradation and evaluate the adversarial robustness of CNNs and ViTs when transitioning from clean to perturbed QR code classification. \cite{hendrycks_natural_2019}
+        
+        The necessity of evaluating DL models against distribution shifts, rather than purely theoretical exploits, is a consideration in adversarial ML. Zhao et al. (2017) emphasize that while traditional gradient-based adversarial attacks—such as the Fast Gradient Sign Method (FGSM)—effectively expose vulnerabilities in classifiers, they rely on worst-case, imperceptible noise that is unnatural and lacks semantic meaning. Because these artificial perturbations do not represent the actual variations a deployed model is likely to encounter, they offer limited practical insights into a model's true operational robustness. Consequently, the said study advocate for the generation of "natural" adversarial examples that are valid, legible, and meaningful within the context of the underlying data distribution. This foundational principle directly justifies the programmatic dataset generation approach employed in this study. Rather than applying uninterpretable, pixel-level gradient noise to QR codes, this research programmatically engineers natural adversaries by introducing real-world brand logos and random pixel noise strictly constrained within the 7\% ECC threshold. These brand-customized and structurally valid modifications function as transparent, real-world evasion techniques that threat actors actively utilize to bypass visual detection filters. By aligning with the framework of natural adversaries, evaluating DL architectures against these specific programmatic modifications ensures that the classifiers are tested against the semantically meaningful, realistic distribution shifts they will actually face during modern quishing attacks. \cite{zhao_generating_2017}
+        
+        Akram et al. (2026) implemented a safe-by-design framework engineered to mitigate quishing attacks via "fancy" or customized QR codes was implemented to address the threat of visually deceptive adversarial manipulations. Since attackers now deploy QR codes featuring multi-colored irregular modules, embedded logos, and background images to evade traditional visual-based DL defenses and entice victims, this study focused on the inadequacy of standard QR code analysis. To counteract visual deception, ALFA (Anti-phishing Layer for Fancy QR code Attacks) proactively assesses the structural integrity of these codes without extracting the potentially malicious payload by converting the fancy QR image into a binary grid based on module intensity. Because the artistic elements of fancy codes often cause automated scanners to misread modules, the framework incorporates a new recovery method termed "FAST" (Finder, Alignment, Separators, and Timing patterns). This identifies and corrects erroneous binary labels by cross-referencing the reconstructed grid with the canonical QR geometry to recover obscured structural data. Once the binary grid is restored, ALFA extracts 24 specific protocol-level and statistical features and feeds them into a pre-trained XGBoost ML model. It achieved a classification accuracy with a false negative rate of just 0.06\%. This lightweight approach shows that fancy QR codes cannot mask structural anomalies, providing an interpretable and practical defense that protects users before malicious content can even be executed. \cite{akram_alfa_2026}
+    
+        Adversarial ML demonstrates that models must be evaluated against natural and semantically meaningful distribution shifts rather than purely theoretical noise. Validating structural robustness against realistic manipulations—like embedded logos or noise within ECC thresholds—is valuable before deploying reliable defenses.
+    \section{Pixel-Based Detection}
+        Trad and Chehab (2025) proposed a foundational ML framework designed to directly analyze the structural and pixel patterns of a QR code without resolving its payload. Critiquing traditional URL-driven detection methods that inherently risk exposing users to malicious content upon resolution and fail to account for non-URL payloads (e.g., Wi-Fi credentials or payment data), the researchers constructed a uniform dataset of 9,987 QR codes derived from the PhishStorm dataset \cite{marchal_phishstorm_2014} and flattened the 69x69 images into arrays where each pixel served as a distinct feature. However, a contradictory statement exists in their dataset generation. While they used the 'low' ECC parameter to construct their dataset, they erroneously equated this to a 15\% damage tolerance. The proposed study actively corrects this parameterization oversight by strictly applying ECC Level L, thereby ensuring a mathematically true 7\% adversarial threshold for a more rigorous and standard-compliant evaluation. Through the evaluation of the different classifiers, it was found that the tree-based ensemble models performed best, with an XGBoost classifier achieving a strong initial Area Under the Curve (AUC) of 0.9106. A spatial feature importance analysis by mapping predictive weights back onto the QR code's pixel grid revealed that the vast majority of raw pixels are actually non-informative for distinguishing malicious intent. By implementing this to eliminate visual noise and isolate critical pixel regions, the framework further optimized its predictive performance, reaching an improved AUC of 0.9133. For comparative analysis, the ML baselines in the study will make use of the Feature Selection (FS) subset established in Experiment 3 of Trad \& Chehab (2025). This guarantees that the proposed DL models are evaluated against fully optimized classical classifiers, rather than raw and uninformative pixel arrays. Thus, direct pixel-level analysis of QR codes is a highly feasible and effective pre-scan defense mechanism to divert users from potentially dangerous payload extraction. \cite{trad_detecting_2025}
+    
+        The application of pixel-based CNN architectures, Alaca and Çelik (2023) demonstrated how DL models can analyze QR code images to detect complex cyberattacks (i.e., DDoS and Brute Force network intrusions). Rather than relying on traditional numerical feature extraction from network logs, the study converted the CSE-CIC-IDS2018 network dataset \cite{mohamed_cse-cic-ids2018_2024} directly into QR code images. This transformed network intrusion detection into a visual image classification problem. To efficiently process these generated images, the researchers used lightweight CNN architectures—specifically MobileNetV2 and ShuffleNet—to automatically extract deep spatial features from the raw pixel patterns of the QR codes. To further optimize the classification process and reduce dimensionality, the framework extracted 1,000 deep features from CNN layers and applied the Harris Hawk Optimization (HHO) algorithm to pinpoint and select the most discriminative subset of features. This optimized and lightweight feature set was then fed into traditional ML classifiers, such as Support Vector Machines (SVM) and k-Nearest Neighbors (kNN), to make the final prediction. The hybrid pixel-based approach achieved a high classification accuracy of 95.89\%, outperforming the standalone CNN models by up to 7.07\% and demonstrating that transforming raw attack data into visual QR patterns combined with optimized DL feature extraction is a highly effective, fast and scalable threat detection strategy. \cite{alaca_cyber_2023}
+    
+        To further substantiate the efficacy of pixel-based DL frameworks, Minocha et al. (2024) evaluated the performance of prominent CNN architectures in differentiating between legitimate and malicious QR codes. Utilizing a dataset of 10,000 high-resolution QR code images, the study applied transfer learning through three pre-trained models—ResNet50, MobileNetV3 Large, and InceptionV3—to automatically extract complex and deep spatial features directly from the code visual patterns. To optimize these image-based networks, the methodology incorporated data pre-processing, including pixel value normalization (scaling pixel values to a range of 0 to 1) and spatial data augmentation techniques like rotation, shifting, and zooming for the models to remain resilient to real-world visual variations. Additionally, an integrated histogram density analysis was applied to enhance the identification of structural and density discrepancies between benign and malicious QR codes. The comparative evaluation revealed that MobileNetV3 Large struggled with overfitting and produced the lowest validation accuracy, while the InceptionV3 model was the most robust as it leverages its multi-scale convolutional filters to achieve a training accuracy of 98.13\% and a validation accuracy of 98.00\%. This reinforces that advanced CNN architectures, when applied directly to the raw visual data of a QR code, provide a highly accurate, automated, and viable solution for real-time quishing detection. \cite{minocha_recognition_2024}
+        
+        Addressing the computational bottlenecks of processing complex 2D matrices, Alsulami et al. (2025) proposed an efficient hybrid DL framework that transforms spatial pixel data into compact sequential representations. Knowing that traditional CNN models often incur processing overhead that limits real-time applicability, this study used a pre-trained AlexNet architecture to extract 4,096 deep spatial features directly from the QR code pixels, which are subsequently compressed into a 50-dimensional 1D array using Principal Component Analysis (PCA) preserving 96.4\% of the original visual variance. This optimized feature sequence is then passed into Recurrent Neural Networks (RNNs)—specifically comparing Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU) networks—to perform QR code intent binary classification. The evaluations exhibited that GRU has 99.81\% accuracy while requiring an average computational inference time of just 7.433 ms per sample. This outperformed both traditional ML classifiers (i.e., SVM and XGBoost) and heavy standalone CNN architectures (i.e., MobileNetV2 and InceptionV3). To demonstrate its practical viability for on-the-fly threat detection, the framework was deployed as a real-time web-based prototype; however, the authors caution that because the model relies on "clean" pixel-level feature extraction, it remains vulnerable to adversarial perturbations or visual distortions that can degrade the PCA representation leading to misclassification. \cite{alsulami_efficient_2025}
+    
+        To solve the lack of unified benchmarks for malicious email attachments, Nejati et al. (2026) introduced CIC-Trap4Phish, a comprehensive multi-format dataset uniquely including over one million benign and malicious QR codes To tackle quishing within this dataset, it evaluated a pixel-based DL approach by applying CNN to automatically extract spatial and pattern-based features directly from the raw QR code images. This is a go-around for the need of human-designed feature engineering. However, the assessment revealed that pure image-based CNN approach achieved only moderate detection performance, yielding an F1-score of 0.8828. Through further visual and structural similarity analyses (i.e., SSIM), benign and malicious QR codes share identical visual textures and spatial arrangements, which causes a structural overlap that challenge pure computer vision techniques. While CNNs can successfully process raw QR pixels, image-based detection alone possess limitations in distinguishing malicious intent. It requires complementary semantic analysis—such as decoding the embedded URL and processing its tokens using lightweight Large Language Models (LLMs) like BERT-Tiny and DeepSeek-R1—to achieve a robust and high-accuracy quishing detection. \cite{nejati_cic-trap4phish_2026}
+    
+        Kieseberg et al. (2012) identified a structural vulnerability in QR codes, particularly how their inherent ECC capabilities can be weaponized to execute quishing attacks. This is since QR code stability relies on Reed-Solomon ECC, a system designed to mathematically detect and correct image distortions to the barcode. This algorithmic fault-tolerance introduces an exploit vector; an attacker does not need to perfectly construct an entirely new malicious QR code, but rather only needs to introduce targeted modifications so that the ECC algorithm inherently "corrects" the altered code into a malicious payload. Because the Reed-Solomon algorithm naturally outputs a sound resolution to these calculated modifications, the manipulated matrix is successfully processed and appears as a perfectly valid, mathematically legitimate QR code to any standard decoding software. Consequently, this mechanism effectively bypasses automated security detection systems or software applications that blindly trust and process the sanitized output of the standard decoder without verifying the underlying structural integrity of the original modules. Utilizing an application to calculate the necessary symmetric matrix differences between a benign and a malicious code, the researchers proved that an attacker could execute an on-the-fly exploit simply by using a black marker to selectively turn specific white modules (pixels) into black ones. In their physical demonstration, darkening a mere 20 white modules successfully altered a legitimate encoded URL (http://yahoo.at) into a newly generated phishing domain (http://yghqo.at). Because standard readers blindly process these targeted malicious pixels as correctable noise within a mathematically sound structure, both human victims and automated scanning mechanisms are left completely unaware of the underlying manipulation. \cite{khalil_malicious_2012}
+    
+        Pixel-based ML and DL frameworks effectively detect malicious QR codes by analyzing spatial features without risking payload extraction. However, their reliance on standard clean visual textures leaves a blind spot regarding how these models handle intentional mathematically correctable adversarial noise.
+    \section{Structural-Analysis-Based Detection}
+        While CNNs and purely pixel-based classifiers often achieve high accuracy, they have insufficient interpretability and transparency. This makes it impossible for security analysts to fully comprehend the decision-making processes or trust its predictions in real-world environments. Furthermore, black-box techniques demand high computational costs that render them unsuitable for resource-constrained mobile devices. To resolve these limitations, Akram et al. (2026) introduced QRïS (pronounced as curious and short for; QR: is it Safe?), a preemptive detection framework built entirely on the transparent analysis of a QR code structural features. Instead of analyzing raw pixels or deep spatial textures, QRïS transforms the QR image into a binary grid and extracts 24 specific protocol-level (i.e., Version, ECC Level, Masking Pattern, Number of Alignment Patterns, Re- quired Remainder Bits) and statistical features (i.e., No. of White Modules, No. of Black Modules, Black-White Ratio, QR Density, QR Mean Density, QR Standard Density Row-wise, QR Standard Den- sity Column-wise, QR Row Transitions Total, QR Column Transitions Total, QR Entropy, QR Vertical Asymmetry, QR Horizontal Asymmetry, QR Top Left Density, QR Top Right Density, QR Bottom Left Density, QR Bot- tom Right Density, QR Center Density, QR Row-wise Histogram Peaks, QR Column-wise Histogram Peaks). By feeding these semantically meaningful features into lightweight ML models like XGBoost, the system provides an interpretable explanation for its classifications—for instance, flagging a phishing attempt because it exhibits a suspiciously high protocol version combined with a low ECC level and irregular quadrant densities indicative of an obfuscated URL. Although the authors acknowledge that this approach yields a slightly lower overall accuracy (83.18\%) compared to heavier black-box models, they argue that the resulting transparency and computational efficiency are good enough trade-offs for deploying a trustworthy and real-time defense on user smartphones. \cite{akram_qris_2025}
+    
+        Structural analysis models prioritize transparency and computational efficiency by extracting protocol-level features rather than deep spatial data. While highly interpretable, they often sacrifice raw detection accuracy compared to heavier image-based models, which is a trade-off between explainability and performance.
+    \section{Deep Learning (DL)}
+        Recent ML literature on quishing detection points toward the use of DL to effectively handle advanced evasion tactics. For instance, Trad and Chehab (2025) established the viability of pixel-based ML detection, but explicitly recommended the future adoption of advanced DL architectures, particularly CNNs and ViTs, to better capture complex spatial patterns \cite{trad_detecting_2025}. Similarly, while Akram et al. (2025) prioritize a lightweight structural feature approach, they acknowledge the performance ceilings of traditional ML and explicitly recommend developing an ensemble framework that combines both ML and DL techniques to improve overall detection accuracy \cite{akram_qris_2025}. In contrast, the ALFA framework proposed by Akram et al. (2026) initially advocates against using DL for core classification to maintain computational efficiency and privacy on resource-constrained mobile devices. However, this approach has its own limitations; to handle the complexities of identifying and cropping heavily distorted or customized "fancy" QR modules, the researches concede that their system must eventually integrate with existing DL-based scanning robustness models, specifically those using diffusion models and deformable convolutions \cite{akram_alfa_2026}. Thus, the limitations and future directions identified in these studies serves as a consensus that while traditional ML provides a foundational defense, evaluating DL architectures—specifically contrasting the spatial feature extraction of CNNs like ResNet50 against the global self-attention of ViTs like ViT-B/16—is essential to address the sophisticated visual and structural manipulations inherent in modern quishing attacks.
+
+        Shao et al. provide a comprehensive investigation into the origin of adversarial robustness in ViTs, demonstrating that their global self-attention paradigm outperforms standard CNNs against adversarial perturbations. Through frequency-filtered Projected Gradient Descent (PGD) attacks and feature visualization, the researchers identified that CNNs—specifically baseline models like ResNet50—exhibit a strong bias toward learning localized and high-frequency spatial features that possess spurious correlations with true classifications. Consequently, CNNs suffer severe robust accuracy degradation when subjected to high-frequency adversarial perturbations; for instance, when increasing the attack radius from 0.001 to 0.01 under high-pass filtered attacks, the robust accuracy of a ResNet50 variant dropped drastically from 47.7\% to 3.3\%, whereas ViT-B/16 demonstrated superior resilience by degrading only from 66.3\% to 33.4\%. In the context of quishing detection, the introduction of random pixel noise directly functions as a high-frequency adversarial perturbation. Because CNN architectures heavily weigh these localized textures, injecting this noise theoretically jeopardizes the spatial feature extraction of ResNet50. Beyond empirical attacks, Shao et al. utilized denoised randomized smoothing—a mechanism that applies a Gaussian denoiser to a classifier to formulate a provable mathematical boundary called a certified perturbation radius—to demonstrate that ViTs attain significantly higher certified robustness than CNNs. When applying this smoothing mechanism at a noise level of 0.25, a ViT variant maintained a certified robust accuracy of 64.84\%, compared to just 47.78\% for ResNet50. The mechanism of this certified perturbation radius shares a direct theoretical parallel with the 7\% Error Correction Code (ECC) threshold of a QR code. Just as the certified radius defines the strict mathematical limits within which a model's classification is guaranteed to remain stable despite additive noise, the 7\% ECC limit dictates the strict physical boundary threat actors must operate within to ensure their malicious random pixel noise remains scannable. Because ViTs mathematically possess a larger certified perturbation radius through denoised smoothing, it provides rigorous justification that pure ViT architectures like ViT-B/16 are the ideal models to withstand programmatic high-frequency pixel noise pushed up to the 7\% ECC limit, which would otherwise easily compromise baseline CNNs. \cite{shao_adversarial_2021}
+
+        In the domain of adversarial ML, centrally placed brand logos in customized QR codes act as the functional equivalent of adversarial patch attacks, as they overwrite a contiguous block of the encoding region. Salman et al. (2021) demonstrate that ViTs provide higher certified patch robustness than traditional CNNs by leveraging their token-based architecture to effectively handle these masked or ablated images. Unlike CNNs, which must progressively build receptive fields across layers and process all pixels—including malicious or obscured ones—ViTs split images into discrete patches and process them as positionally encoded tokens. Salman et al. introduced a smoothed ViT framework that isolates unmasked image regions, explicitly dropping fully masked tokens from the computation pipeline. Because ViTs use global self-attention to share information dynamically, they can effectively classify an image using only the remaining unmasked tokens. In empirical testing on ImageNet, utilizing a ViT-B backbone yielded a certified robust accuracy of 38.3\% against localized patch attacks taking up 2\% of the image pixels, dramatically outperforming a comparable smoothed ResNet-50, which achieved only 18.3\%. Furthermore, this token-dropping mechanism has implications for computational efficiency, which is highly relevant for the real-world viability of mobile-based quishing scanning. Processing large image ablations is traditionally computationally expensive for CNNs; however, Salman et al. observed that explicitly dropping masked tokens accelerated inference times by 5 to 22 times for smoothed ViTs compared to smoothed ResNets. This optimization allowed a smoothed ViT-B to operate 1.25 times faster than smaller ResNet-18, despite possessing eight times the parameter count. Because smoothed ViT architectures drop fully masked regions, rely globally on the remaining visible data, and maintain high inference speeds, this study provides rigorous academic justification that ViT-B/16 will exhibit superior intrinsic resilience and viability against localized brand logo modifications compared to the localized convolutional vulnerabilities of ResNet50. \cite{salman_certified_2021}
+
+        The efficacy of DL in cybersecurity is shown primarily in the domain of visual malware classification, which shares a theoretical parallel with QR code analysis. Mitsuhashi and Shinagawa (2022) explored the conversion of malware binaries into 2D grayscale images, using CNN architectures to automatically extract complex spatial features and classify malware variants without requiring manual feature engineering. The structural analysis of visual malware matrices is theoretically analogous to the classification of QR code matrices; both methodologies require the DL architecture to interpret a 2D grid where subtle spatial arrangements encode critical functional information. Just as DL models identify malicious code variants by extracting hierarchical textures from binary image conversions, quishing detection models must evaluate the spatial distribution of black and white modules within the QR encoding region to distinguish legitimate structures from obfuscated phishing attempts. \cite{mitsuhashi_exploring_2022}
+
+        However, the deployment of DL models in these specialized visual target tasks introduces hidden adversarial risks, particularly concerning model initialization. Baseline models initialized with specific pre-trained weights—specifically, ResNet50 is pre-trained on ImageNet-1K, while ViT-B/16 leverages the larger ImageNet-21K dataset—to establish visual feature extraction. ImageNet pre-training typically improves downstream generalization, Zhang et al. (2023) showed that this paradigm also inadvertently transfers adversarial non-robustness into the fine-tuned models. It was discovered that pre-trained models often rely heavily on non-robust features to achieve high accuracy on the source task. When a finite model applies this learned knowledge to a vastly different downstream task—such as transitioning from natural ImageNet photographs to the rigid, structural matrices of QR codes—this massive semantic discrepancy severely compromises the stability of the fine-tuned model against adversarial inputs. This pre-training vulnerability provides strong theoretical justification for why the baseline DL models in this study may be inherently susceptible to the 7\% ECC-bounded perturbations; because the models rely on transferred non-robust features from ImageNet, they are theoretically easily exploited by real-world quishing manipulations like programmatic pixel noise and customized brand logos. Thus, to exactly replicate the baseline methodology, the data for the classical ML baselines is flattened into 1D arrays, yielding exactly 4,761 features per sample. Conversely, to preserve the inherent structural geometry required by the advanced architectures, the inputs for the ResNet50 and ViT-B/16 models are maintained as 2D spatial grids. To meet the standard $224 \times 224$ input resolution expected by these DL networks, this study utilizes nearest-neighbor upscaling on the original QR code matrices. \cite{zhang_imagenet_2021}
+
+        The distinct ways in which CNNs and ViTs process these structural cybersecurity threats further emphasizes the need for comprehensive model evaluation beyond raw accuracy. Alshomrani et al. (2025) developed a hybrid CNN-Transformer architecture for visual malware classification to leverage the complementary feature extraction capabilities of both paradigms. Using Gradient-weighted Class Activation Mapping (Grad-CAM), the study visualized that CNNs selectively attend to highly localized and scattered spatial features, whereas ViTs maintain widespread attention coverage across the global input context. While this dichotomy determines their respective vulnerabilities to localized noise versus global perturbations, it also highlights the critical "black-box" opacity of DL classifiers in cybersecurity. High predictive accuracy alone is insufficient for reliable threat detection if the internal focus of the model relies on spurious background artifacts rather than faithful structural analysis. Therefore, to rigorously validate whether ResNet50 and ViT-B/16 are genuinely detecting ECC-bounded quishing manipulations or merely overfitting to visual noise, it is crucial to unveil their internal decision-making mechanisms through Explainable Artificial Intelligence (XAI) frameworks like Grad-CAM. \cite{alshomrani_explainable_2025}
+        
+        While the transition to DL architectures is a consideration for modern quishing detection, existing visual and structural ML models possess a theoretical oversight: they are predominantly trained and evaluated exclusively on "clean" QR code datasets that strictly follow standard masking rules without any visual modifications. This clean-data reliance leaves a gap regarding how these classifiers perform when confronted with real-world adversarial manipulations, such as centrally placed brand logos or programmatic random pixel noise, which threat actors actively weaponize as low-cost evasion techniques to bypass detection filters. Because the QR code standard intrinsically permits structural modifications up to a 7\% ECC threshold, these aesthetic manipulations act as adversarial evasions that remain scannable to victims but theoretically deceptive to spatial classifiers. Addressing this unquantified vulnerability, the existing DL literature demonstrates a dichotomy between the processing paradigms of CNNs and ViTs. CNN baselines like ResNet50 are inherently biased toward vulnerable high-frequency features, whereas the global self-attention and token-dropping mechanisms of ViTs like ViT-B/16 grant them superior robustness against both high-frequency noise and localized patch attacks. Therefore, contrasting ResNet50 and ViT-B/16 provides a framework for this study to quantify DL performance degradation when subjected to 7\% ECC-bounded quishing perturbations rather than standard clean data.
+    \section{Explainable Artificial Intelligence (XAI)}
+        To verify the structural faithfulness of CNNs in detecting malicious QR codes, Gradient-weighted Class Activation Mapping (Grad-CAM) serves as a foundational (XAI) technique. Selvaraju et al. (2016) introduced Grad-CAM to make deep networks transparent by using the gradients flowing into the final convolutional layer, producing a coarse localization map that emphasize predictive regions without requiring architectural modifications or retraining. In the context of quishing detection, Grad-CAM is indispensable for determining whether a model legitimately focuses on the structural matrix of the QR code or falsely relies on injected adversarial noise. By producing highly class-discriminative visual explanations, this technique allows security analysts to diagnose failure modes and verify if seemingly unreasonable classifications under the 7\% ECC manipulation limit have justifiable structural explanations. \cite{selvaraju_grad-cam_2020}
+
+        While standard Grad-CAM effectively unveils CNN decision mechanisms, extracting faithful visual explanations from ViTs uses a different methodology to account for self-attention layers and skip connections. Chefer, Gur, and Wolf (2021) introduced a generic attention-model explainability framework designed to interpret Transformer-based architectures by tracking the propagation of information through attention layers. Unlike earlier visual explanation techniques that rely solely on raw attention maps or simple rollout mechanisms, this approach constructs aggregated relevancy matrices across the network. It achieves this by taking the gradients of the attention maps with respect to the target classification and combining them with the attention weights via a Hadamard product, effectively filtering out negative contributions to isolate the most relevant features. For single-modality, pure self-attention models like ViT-Base (ViT-B/16), the framework iteratively accumulates this contextual relevancy from the deeper layers back to the input image tokens, factoring in residual connections. Notably, the authors demonstrated through perturbation tests on ViT-Base that while their complete generic method can incorporate Layer-wise Relevance Propagation (LRP), relying purely on their gradient-based head-averaging technique yields virtually identical and highly faithful class-specific visualizations, successfully highlighting the specific image patches most responsible for the model's prediction. \cite{chefer_generic_2021}
+
+        The deployment of these XAI techniques also functions as a  measure of the resilience of a model, as there is a direct mathematical connection between the adversarial robustness of a model and the interpretability of its generated saliency maps. Etmann et al. (2019) demonstrated that neural networks trained to be robust against adversarial attacks exhibit more interpretable saliency maps, wherein the visual focus of the network strongly aligns with the actual discriminative features of the input. Conversely, highly non-linear and vulnerable models produce unstructured and unintelligible attention maps when subjected to distribution shifts. This theoretical framework directly justifies the application of CAMBENCH-QR metrics to evaluate the fine-tuned quishing classifiers. If the 7\% ECC-bounded adversarial perturbations successfully exploit the vulnerabilities of the model, this degradation will theoretically manifest not just as a drop in predictive accuracy, but as a quantifiable loss in structural alignment and a measurable increase in Background Leakage within their generated heatmaps. \cite{etmann_connection_2019}
+        
+        Visual explanations generated by DL models (i.e. Class Activation Mapping (CAM)) often appear visually plausible but fail to be structurally faithful. This is since it frequently relies on incidental background textures rather than the actual components of the target object. To rigorously evaluate this transparency gap, Chakraborty et al. (2025) created CAMBENCH-QR, a structure-aware benchmark that leverage the objective and canonical geometry of QR codes was created to test if visual explanation models genuinely focus on requisite substructures. Through the synthesis of a dataset with exact structural masks and applying controlled physical distortions (i.e., blur, rotation, and low light), the framework assesses explainability using targeted metrics (i.e.,  Finder/Timing Mass Ratios (FMR/TMR), Background Leakage (BL), and Distance-to-Structure (DtS)), which provide a more accurate evaluation than simple pixel-overlap proxies. The evaluations of various efficient CAM methods, including LayerCAM, EigenGrad-CAM, and XGrad-CAM, reveal that standard fine-tuning increases the focus of a model on important QR parts. It also increases background leakage as the model latches onto spurious correlations. To counter this for practical trustworthiness, the study proposed a training recipe showcasing a structure-aware leakage penalty, termed FT-LeakMin. This lightweight penalty actively suppresses off-structure attribution mass and pushes the model's evidentiary focus back into the actual QR region without adding any inference-time computational overhead. This approach forces detection models to base their predictions on verifiable QR geometry rather than visual misdirection, translating opaque predictions into reliable explanations that maintain their structural robustness even under distribution shifts and real-world visual distortions. \cite{chakraborty_cambench-qr_2025}
+
+        The deployment of architecture-specific visualization techniques (i.e., Grad-CAM for CNNs and Generic Attention-model Explainability for ViTs) combined with structure-aware evaluative frameworks like CAMBENCH-QR, provides a mechanism that measures the adversarial robustness of a model. Rather than relying solely on opaque classification outputs, these tools work in tandem to examine internal decision-making processes and verify if a classifier maintains its structural faithfulness under attack. By empirically quantifying whether visual perturbations force the focus of the model to drift away from canonical QR geometry and into deceptive background noise, this combined XAI approach definitively captures the extent to which DL architectures either withstand or succumb to adversarial evasion.
+    \section{The Research Gap}
+        Current visual and structural ML frameworks represent the forefront of pre-decoding quishing detection, but they possess a critical theoretical oversight: a predominant reliance on "clean" QR code training datasets. Real-world adversaries actively exploit this clean-data reliance by weaponizing the inherent fault-tolerance of the Reed-Solomon ECC of QR codes. By injecting visual perturbations (i.e., brand logos or random pixel noise) bounded within the 7\% module threshold of ECC Level L, threat actors can create natural adversarial examples that remain functionally scannable yet seamlessly bypass standard spatial classifiers. Consequently, the precise performance degradation of DL models when transitioning from clean training data to these perturbed and ECC-bounded quishing attempts remains empirically unquantified.
+
+        Architectural evaluation is further compounded by a methodological contradiction in recent literature regarding the efficacy of pure computer vision techniques. Trad and Chehab (2025) demonstrated that raw pixel-level analysis could yield highly effective discrimination, achieving an Area Under the Curve (AUC) of 0.9106 using classical ML algorithms. Conversely, Nejati et al. (2026) explicitly challenged this by evaluating CNNs on QR code images, reporting only moderate detection capabilities. They asserted that benign and malicious QR codes share identical visual textures, leading to a structural overlap that inherently blinds pure computer vision models. This unresolved debate—whether high accuracy in pixel-based models stems from genuine structural learning or mere overfitting to spurious dataset artifacts—highlights a transparency gap. Also, high predictive accuracy is insufficient in the cybersecurity domain without the transparency afforded by XAI to verify structural faithfulness (Chakraborty et al., 2025; Selvaraju et al., 2017).
+
+        Addressing this vulnerability requires evaluating advanced DL architectures, yet existing literature reveals a theoretical dichotomy regarding their adversarial robustness against such specific manipulations. Baseline CNNs, such as ResNet50, prioritize localized and high-frequency spatial features. This architectural bias renders them theoretically susceptible to additive pixel noise and localized patch attacks. In contrast, ViTs, such as ViT-B/16, process inputs through a global self-attention paradigm combined with token-dropping mechanisms that explicitly ignore fully masked image regions. This grants ViTs a mathematically superior certified perturbation radius, ensuring higher resilience against structural masking and the specific high-frequency noise that characterizes 7\% ECC-bounded adversarial attacks.
+
+        Furthermore, the literature tells us that high predictive accuracy is insufficient in the cybersecurity domain without the transparency afforded by Explainable AI (XAI). Complex DL classifiers operating as "black boxes" can achieve seemingly high performance by latching onto spurious background artifacts rather than performing a faithful structural analysis of the targeted threat. Consequently, it is best to integrate architecture-specific visualization methods, such as Gradient-weighted Class Activation Mapping (Grad-CAM), combined with structure-aware evaluative frameworks like CAMBench-QR. These tools are required to definitively verify whether a model legitimately focuses on canonical QR geometry or is merely deceived by injected adversarial noise under distribution shifts.
+
+        The literature gap necessitates a comparative and XAI-driven evaluation of DL robustness against natural adversaries that are mathematically bounded by the 7\% ECC threshold. Assessing how distinct architectural paradigms withstand or succumb to these realistic and protocol-compliant modifications is valuable for developing trustworthy pre-scan quishing defenses. A visual summary of the research gap and the positioning of the proposed study is presented in Table \ref{tab:lit-review-matrix}.
+
+        \begin{table}[ht]
+            \centering
+            \caption{Matrix of Existing Quishing Detection and DL Robustness Literature}
+            \label{tab:lit-review-matrix}
+            
+            \footnotesize 
+            \renewcommand{\arraystretch}{1.5}
+            
+            \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm} X X >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{2cm}}
+                \toprule
+                \textbf{\thead{Author(s) \\ \& Year}} & \textbf{Architecture} & \textbf{Dataset Focus} & \textbf{\thead{7\% ECC \\ Noise?}} & \textbf{\thead{Structural \\ Faith?}} \\ 
+                \midrule
+                Trad \& Chehab (2025) & Pixel-based ML (LightGBM, XGBoost) & Clean (V13, ECC Low, unperturbed matrices) & No & No \\ 
+                \addlinespace
+                Akram et al. (2026) & Binary grid conversion + FAST recovery + ML & Fancy QR codes (Customized aesthetic shapes) & No & No \\ 
+                \addlinespace
+                Nejati et al. (2026) & Image-based CNNs + LLMs (URL decoding) & Clean (Multi-format, unperturbed QR codes) & No & No \\ 
+                \addlinespace
+                Minocha et al. (2024) & Transfer Learning CNNs (InceptionV3, ResNet50) & Clean (High-resolution, histogram density analysis) & No & No \\ 
+                \addlinespace
+                Alsulami et al. (2025) & AlexNet + PCA + RNN (GRU/LSTM) & Clean (2D images compressed to 1D sequences) & No & No \\ 
+                \addlinespace
+                Shao et al. (2021) & ViTs vs. CNNs & General Images (ImageNet under high-frequency PGD) & No & No \\ 
+                \addlinespace
+                \textbf{Petilla (Prop.)} & \textbf{ViT-B/16 \& ResNet50} & \textbf{7\% ECC-Bounded Brand Logos \& Pixel Noise} & \textbf{Yes} & \textbf{Yes} \\ 
+                \bottomrule
+            \end{tabularx}
+        \end{table}
+
+\chapter{Theoretical \& Conceptual Framework}
+    In accordance with the research objectives, the study framework is built on a synthesis of reused, modified, and novel components. These components are categorized and integrated to evaluate the robustness of DL models against adversarial perturbations in quishing.
+    
+   \section{Reused Components}
+   	\begin{itemize}
+        \item \textit{Clean QR Code Dataset:} Sourced from the uniform dataset $\left(N=9,987\right)$ of Version 13 $\left(69\times69\right)$ QR codes generated by Trad \& Chehab (2025). The dataset initially exists as a serialized \texttt{.pickle} file containing numerical \texttt{NumPy} arrays, where values represent binary module intensities (0 for dark, 1 for light). To transition these raw numerical matrices into scannable QR images, an OpenCV pipeline is executed. The arrays are converted to 8-bit grayscale, upscaled by a factor of 10 using nearest-neighbor interpolation (\texttt{cv2.INTER\_NEAREST}) to preserve sharp modular geometry, and appended with a strictly compliant 4-module-wide white Quiet Zone (\texttt{cv2.copyMakeBorder}). This is to make sure that the ML models evaluate standard and decodable images (see \autoref{fig:dataset}).
+        \item \textit{Machine Learning Baseline Classifiers:} Utilizing the specific hyperparameters and weights for Logistic Regression, Decision Tree, Random Forest, Naïve Bayes, XGBoost, and LightGBM established in the base study.
+        \item \textit{Deep Learning Architectures:} The ResNet50 (CNN) and ViT-B/16 (ViT) models, initialized with ImageNet-pretrained weights to establish a baseline of general visual intelligence before fine-tuning on QR-specific data .
+        \item \textit{Explainable AI (XAI) Metrics:} The CAMBench-QR suite, using Objective structural metrics such as Finder Mass Ratio (FMR), Timing Mass Ratio (TMR), and Background Leakage (BL) as established by Chakraborty et al. (2025).
+    \end{itemize}
+    \begin{figure}[ht]
+    	\centering
+    	\includegraphics[angle=90, width=0.1\textheight]{dataset_representation.png}
+    	\caption{Pipeline for Evaluating Robustness to ECC-Bounded QR Perturbations}
+    	\label{fig:dataset}
+    \end{figure}
+    
+    \section{Modified Components}
+    \begin{itemize}
+        \item \textit{Natural Adversarial Concept}: Adapting the theory of "natural" adversarial examples—which focus on semantically meaningful variations rather than imperceptible noise—to the spatial matrix of QR codes \cite{zhao_generating_2017}.
+        \item \textit{ECC Boundary Application}: Applying the Reed-Solomon (ECC) recovery capacity as an adversarial threshold. In this study, the threshold is capped at 7\% of the module area so that the code remains functionally scannable despite heavy visual interference.
+        \item \textit{XAI Mapping}: Gradient-weighted Class Activation Mapping (Grad-CAM) for ResNet50 and Generic Attention-model Explainability for the Transformer layers of ViT-B/16. This dual approach extracts faithful structural relevancy maps for consistent comparison within the CAMBENCH-QR framework.
+        
+    \end{itemize}
+    
+    \section{Novel Components}
+    \begin{itemize}
+        \item \textit{Adversarial Generation Algorithm}: A pipeline that injects distinct brand logos or randomized pixel noise within the 7\% threshold of the dataset. It contains a Verification Loop using a digital decoder to confirm payload recovery, regenerating any non-readable samples.
+        \item \textit{Robustness Quantification:} The comparative empirical measurement of how these specific and bounded perturbations degrade the performance and internal structural focus of quishing classifiers.
+    \end{itemize}
+    
+    \section{Framework Synthesis and Workflow}
+    To solve the research problem, this framework (see \autoref{fig:diagram}) integrates the aforementioned components into a unified pipeline. First, the reused clean QR dataset serves as the baseline ground truth. This dataset is processed through the novel adversarial generation algorithm, theoretically anchored by the modified concept of natural adversaries. This script injects real-world perturbations strictly bounded by the 7\% ECC threshold, producing the adversarial testing dataset.
+    \begin{figure}[ht]
+            \centering
+            \includegraphics[angle=90, width=0.35\textheight]{diagram.png}
+            \caption{Pipeline from Pickle Representation to QR Code Verification}
+            \label{fig:diagram}
+    \end{figure}
+    
+    Subsequently, the novel generation algorithm creates the 7\% ECC-bounded testing set, which is filtered through a scannability-check loop. Both datasets are then processed via adversarial robustness evaluation across all models. Finally, Grad-CAM heatmaps are analyzed using CAMBench-QR metrics to produce the empirical quantification of performance degradation and structural transparency loss.
+    
+    \section{Workplan \& Schedule}
+    The following Gantt chart outlines the 16-week execution plan for this research. It includes data set generation, model fine-tuning, XAI evaluation, manuscript writing, and final defense preparation, alongside weekly consultative check-ins for logistical and technical alignment (see \autoref{fig:schedule}).
+    \begin{figure}[ht]
+        \centering
+        \includegraphics[angle=90, width=0.75\textwidth]{schedule.png}
+        \caption{Schedule of Activites}
+        \label{fig:schedule}
+    \end{figure}
+    
+    \section{Preliminary Findings and Implications}
+    Initial baseline evaluations reveal a dichotomy in how ML models process ECC-bounded adversarial quishing attempts. The results show that while tree-based ensemble models exhibit high performance retention across flattened spatial inputs, they rely on global statistical textures rather than true geometric comprehension (see \autoref{tab:model_performance}). Evaluating the models across the full flattened 1D spatial array (4,761 raw features) illustrates distinct architectural behaviors when transitioning from standard unperturbed matrices to 7\% ECC-bounded central logo perturbations. The mean performance shifts across all five primary metrics are visualized via grouped bar comparisons (see \autoref{fig:bar_graph_comparison}), while the 10-fold variance and paired statistical significance are detailed through distribution boxplots (see \autoref{fig:boxplot_distribution}).
+    \begin{table}[htbp]
+    	\centering
+    	\caption{Performance Evaluation of Machine Learning Models on Clean vs. Adversarial Datasets}
+    	\label{tab:model_performance}
+    	\resizebox{\textwidth}{!}{%
+    		\begin{tabular}{l c c c c c c c c c c}
+    			\toprule
+    			& \multicolumn{5}{c}{\textbf{Clean Dataset}} & \multicolumn{5}{c}{\textbf{Adversarial Dataset}} \\
+    			\cmidrule(lr){2-6} \cmidrule(lr){7-11}
+    			\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{AUC} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{AUC} \\
+    			\midrule
+    			Logistic Regression  & 0.801740 & 0.825233 & 0.765158 & 0.793653 & 0.881789 & 0.787222 & 0.808469 & 0.752313 & 0.779073 & 0.864330 \\
+    			Decision Tree        & 0.766495 & 0.752802 & 0.792253 & 0.771904 & 0.828356 & 0.760787 & 0.759012 & 0.763352 & 0.760560 & 0.826508 \\
+    			Random Forest        & 0.806047 & 0.872465 & 0.716378 & 0.786578 & 0.899500 & 0.805748 & 0.825819 & 0.774585 & 0.799139 & 0.895749 \\
+    			Naïve Bayes          & 0.641133 & 0.893132 & 0.318750 & 0.469530 & 0.673950 & 0.530490 & 0.517635 & 0.865915 & 0.647908 & 0.532816 \\
+    			LightGBM             & 0.838289 & 0.856350 & 0.812526 & 0.833658 & 0.920258 & 0.833384 & 0.837333 & 0.827986 & 0.832276 & 0.917935 \\
+    			XGBoost              & 0.833682 & 0.851472 & 0.808111 & 0.828944 & 0.917101 & 0.834483 & 0.849012 & 0.813127 & 0.830488 & 0.916409 \\
+    			\bottomrule
+    		\end{tabular}%
+    	}
+    \end{table}
+    \begin{figure}[htbp]
+        \centering
+        \begin{subfigure}[b]{0.19\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{accuracy_bar_comparison.png}
+            \caption{Clean vs Adversarial Accuracy}
+            \label{fig:accuracy_bar_comparison}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.19\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{precision_bar_comparison.png}
+            \caption{Clean vs Adversarial Accuracy}
+            \label{fig:precision_bar_comparison}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.19\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{recall_bar_comparison.png}
+            \caption{Clean vs Adversarial Recall}
+            \label{fig:recall_bar_comparison}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.19\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{f1score_bar_comparison.png}
+            \caption{Clean vs Adversarial F1-Score}
+            \label{fig:f1score_bar_comparison}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.19\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{auc_bar_comparison.png}
+            \caption{Clean vs Adversarial AUC}
+            \label{fig:auc_bar_comparison}
+        \end{subfigure}
+        \caption{Clean vs Adversarial Metrics Bar Graph Comparisons}
+        \label{fig:bar_graph_comparison}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \begin{subfigure}[b]{0.19\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{accuracy_boxplot_distribution.png}
+            \caption{Clean vs Adversarial Accuracy}
+            \label{fig:accuracy_boxplot_distribution}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.19\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{precision_boxplot_distribution.png}
+            \caption{Clean vs Adversarial Accuracy}
+            \label{fig:precision_boxplot_distribution}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.19\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{recall_boxplot_distribution.png}
+            \caption{Clean vs Adversarial Recall}
+            \label{fig:recall_boxplot_distribution}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.19\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{f1score_boxplot_distribution.png}
+            \caption{Clean vs Adversarial F1-Score}
+            \label{fig:f1score_boxplot_distribution}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.19\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{auc_boxplot_distribution.png}
+            \caption{Clean vs Adversarial AUC}
+            \label{fig:auc_boxplot_distribution}
+        \end{subfigure}
+        \caption{Clean vs Adversarial Metrics Boxplot Distribution}
+        \label{fig:boxplot_distribution}
+    \end{figure}
+    
+    On the clean baseline dataset, tree-based ensemble models achieved robust predictive performance. LightGBM recorded a mean Accuracy of 0.838289, Precision of 0.856350, Recall of 0.812526, F1-Score of 0.833658, and an Area Under the Curve (AUC) of 0.920258. Similarly, the clean XGBoost baseline maintained high classification metrics, achieving an Accuracy of 0.833682, Precision of 0.851472, Recall of 0.808111, F1-Score of 0.828944, and an AUC of 0.917101. Then when subjected to the adversarial central logo dataset, LightGBM exhibited minimal metric degradation, holding an Accuracy of 0.833384, Precision of 0.837333, Recall of 0.827986, F1-Score of 0.832276, and an AUC of 0.917935. XGBoost demonstrated comparable superficial robustness under attack, maintaining an Accuracy of 0.834483, Precision of 0.849012, Recall of 0.813127, F1-Score of 0.830488, and an AUC of 0.916409. Random Forest likewise preserved strong stability across the full feature space, shifting negligibly from a clean AUC of 0.899500 to an adversarial AUC of 0.895749. This minor performance drop initially suggests model robustness. However, because classical visual models process the 2D QR code matrix as a flattened 1D spatial array, a localized 7\% central ablation leaves most of the global pixel distribution intact. Consequently, these models survive the attack by overfitting to the global statistical textures of the remaining unperturbed background pixels rather than verifying actual canonical QR structures.
+    
+    In contrast, classifiers reliant on strict pixel independence suffered severe structural degradation under adversarial conditions, directly observable across the fold distributions (see \autoref{fig:precision_boxplot_distribution} and \autoref{fig:recall_boxplot_distribution}). On clean input matrices, Naïve Bayes achieved an average Precision of 0.893132 but a highly constrained Recall of 0.318750, yielding an F1-Score of 0.469530 and an AUC of 0.673950. When exposed to the adversarial central logo perturbation, Naïve Bayes experienced a metric collapse: its Precision plummeted to 0.517635, while its adversarial Recall sharply spiked to 0.865915, pulling its overall F1-Score to 0.647908 and driving its AUC down to 0.532816. Because Naïve Bayes assumes conditional independence across all spatial features, introducing the adversarial brand logo completely destroys the underlying statistical assumptions of the model. This structural violation triggers the misclassifications, proving that the architecture becomes unstable when faced with localized pixel dependencies. To quantify feature attribution and eliminate uninformative background noise, dynamic feature selection was applied using tree-based importance subsets derived from LightGBM, Random Forest, and XGBoost. The comparative resilience and performance trade-offs across all six evaluated architectures under adversarial attack are synthesized in a unified polar profile (see \autoref{fig:radar_chart}).
+    \begin{figure}[ht]
+    	\centering
+    	\includegraphics[width=0.6\textheight]{radar_chart_unified_adversarial.png}
+    	\caption{Radar Chart of the Baseline Testing}
+    	\label{fig:radar_chart}
+    \end{figure}
+    
+    Visual inspection of the extracted feature importance heatmaps across LightGBM, Random Forest, and XGBoost reveals a transparency gap in classical pre-decoding defenses (see \autoref{fig:clean_dataset_feature_selection} and \autoref{fig:adversarial_dataset_feature_selection}). Comparing the unperturbed attributions against the adversarial attributions shows that the spatial maps remain nearly identical, exhibiting low pixel-level importance variance shifts. Rather than robustness, this visual staticity exposes an architectural vulnerability. Because classical models evaluate the 2D matrix as a flattened 1D array, an ECC-bounded 7\% central ablation leaves 93\% of the global features intact. Consequently, the models fail to register the localized central perturbation as a distinct structural anomaly, extracting the same static feature subsets regardless of the attack. The heatmaps confirm that the primary evidentiary mass of the models is highly scattered inside the inner encoding region.
+    
+    The models achieve high classification accuracy entirely by overfitting to spurious and high-frequency textural discrepancies within the data modules rather than verifying foundational structural integrity. This result confirms the research gap: classical pixel-based models are structurally blind. This establishes the necessity of transitioning to architecture-specific DL frameworks, specifically contrasting the localized spatial filters of ResNet50 against the global self-attention mechanisms of ViT-B/16 to ensure models genuinely learn verifiable protocol geometry.
+    \begin{figure}[htbp]
+        \centering
+        \begin{subfigure}[b]{0.32\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{clean_lightgbm.png}
+            \caption{Clean Dataset Feature Selection Map of LightGBM}
+            \label{fig:clean_lightgbm}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.32\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{clean_randomforest.png}
+            \caption{Clean Dataset Feature Selection Map of Random Forest}
+            \label{fig:clean_random_forest}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.32\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{clean_xgboost.png}
+            \caption{Clean Dataset Feature Selection Map of XGBoost}
+            \label{fig:clean_xgboost}
+        \end{subfigure}
+        \caption{Clean Dataset Feature Selection Maps}
+        \label{fig:clean_dataset_feature_selection}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \begin{subfigure}[b]{0.32\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{adversarial_lightgbm.png}
+            \caption{Adversarial Dataset Feature Selection Map of LightGBM}
+            \label{fig:adversarial_lightgbm}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.32\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{adversarial_randomforest.png}
+            \caption{Adversarial Dataset Feature Selection Map of Random Forest}
+            \label{fig:adversarial_random_forest}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.32\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{adversarial_xgboost.png}
+            \caption{Adversarial Dataset Feature Selection Map of XGBoost}
+            \label{fig:adversarial_xgboost}
+        \end{subfigure}
+        \caption{Adversarial Dataset Feature Selection Maps}
+        \label{fig:adversarial_dataset_feature_selection}
+    \end{figure}
+    
+\chapter{Research Methodology}
+This chapter details the pipeline to evaluate DL robustness against ECC-bounded QR phishing. The methodology fulfills the initial objectives into specific input-output modules.
+\section{Adversarial Dataset Generation}
+The input comprises 9,987 clean Version 13 QR codes sourced from the PhishStorm dataset by \cite{trad_detecting_2025}. The strict precondition is that all original arrays must be structurally decodable.\\
+Raw NumPy arrays are converted to 8-bit grayscale and upscaled using nearest-neighbor interpolation. Visual perturbations (logos or random noise) are programmatically injected, strictly capped at the 7\% ECC Level L threshold.\\
+A standard digital decoder acts as the test criteria to ensure the payload remains recoverable. The time complexity for this spatial transformation is $O(N \cdot p)$, where $N$ is the dataset size and $p$ represents the total pixels per image.
+\section{ML Baseline}
+ML models from base paper are tested to serve as a reference from which the DL models are compared, and analysis is done.
+\section{DL Architecture Fine-Tuning}
+All generated QR images are resized to a standard $224 \times 224$ resolution to match the input requirements of the selected deep learning networks.
+\section{XAI Application \& Benchmarking}
+The test criteria module uses the  model checkpoints from the previous phase alongside the perturbed test dataset.\\
+Standard robustness is quantified by computing Accuracy, Precision, Recall, F1-Score, and AUC. These all referenced from the base paper.\\
+Grad-CAM \cite{selvaraju_grad-cam_2020} is applied to ResNet50, and Generic Attention-model Explainability \cite{chefer_generic_2021} is applied to ViT-B/16. Structural faithfulness is evaluated using CAMBench-QR metrics, extracting Finder/Timing Mass Ratios (FMR/TMR) and Background Leakage (BL) \cite{chakraborty_cambench-qr_2025}.
+    
+\bibliography{references}
+\end{document}
