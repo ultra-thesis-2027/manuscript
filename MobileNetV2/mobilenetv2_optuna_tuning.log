@@ -1,0 +1,18 @@
+[*] Starting MobileNetV2 Automated Hyperparameter Search (100 trials)...
+
+==========================================
+MOBILENETV2 HYPERPARAMETER SEARCH COMPLETE
+==========================================
+Total trials:    100
+Pruned trials:   5
+Complete trials: 95
+
+Best Validation Loss: 0.3625
+Optimal Hyperparameters to copy into your K-Fold script:
+    LR: 0.0026927162090320186
+    WEIGHT_DECAY: 0.00021240667964225746
+    DROPOUT_RATE: 0.30000000000000004
+    BATCH_SIZE: 32
+
+[*] Full tuning history saved to fine-tuning/mobilenetv2_tuning/optuna_mobilenetv2_tuning_trials.csv
+[*] Interactive Optuna visualizations saved to fine-tuning/mobilenetv2_tuning/

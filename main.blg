@@ -1,59 +1,15 @@
-This is BibTeX, Version 0.99e (TeX Live 2026)
-Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
-The top-level auxiliary file: main.aux
-The style file: IEEEtran.bst
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Database file #1: references.bib
-Warning--I didn't find a database entry for "zhang2025demystifying"
--- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
--- http://www.michaelshell.org/tex/ieeetran/bibtex/
--- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
-Warning--empty journal in mohamed_smart_2020
-
-Done.
-You've used 37 entries,
-            4087 wiz_defined-function locations,
-            1074 strings with 17286 characters,
-and the built_in function-call counts, 26010 in all, are:
-= -- 2044
-> -- 649
-< -- 141
-+ -- 339
-- -- 128
-* -- 1396
-:= -- 4060
-add.period$ -- 86
-call.type$ -- 37
-change.case$ -- 46
-chr.to.int$ -- 327
-cite$ -- 38
-duplicate$ -- 1906
-empty$ -- 2155
-format.name$ -- 155
-if$ -- 5921
-int.to.chr$ -- 0
-int.to.str$ -- 37
-missing$ -- 396
-newline$ -- 208
-num.names$ -- 38
-pop$ -- 1021
-preamble$ -- 1
-purify$ -- 0
-quote$ -- 2
-skip$ -- 1870
-stack$ -- 0
-substring$ -- 845
-swap$ -- 1506
-text.length$ -- 32
-text.prefix$ -- 0
-top$ -- 5
-type$ -- 37
-warning$ -- 1
-while$ -- 93
-width$ -- 39
-write$ -- 451
-(There were 2 warnings)
+[0] Config.pm:329> INFO - This is Biber 2.22
+[0] Config.pm:332> INFO - Logfile is 'main.blg'
+[43] biber:342> INFO - === Sat Nov 28, 2026, 20:20:54
+[53] Biber.pm:421> INFO - Reading 'main.bcf'
+[96] Biber.pm:1002> INFO - Found 40 citekeys in bib section 0
+[104] Biber.pm:4487> INFO - Processing section 0
+[109] Biber.pm:4680> INFO - Looking for bibtex file 'references.bib' for section 0
+[111] bibtex.pm:1713> INFO - LaTeX decoding ...
+[135] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[339] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[339] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[339] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[339] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[358] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[367] bbl.pm:779> INFO - Output to main.bbl
