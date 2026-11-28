@@ -48,16 +48,29 @@ G.~Laurer, ``{IBM} {Heritage}.'' [Online]. Available:
   \url{https://www.history.com/this-day-in-history/june-26/barcode-scanner-invention-first-use}
 \BIBentrySTDinterwordspacing
 
+\bibitem{electronic_imaging_materials_inc_barcode_nodate}
+\BIBentryALTinterwordspacing
+{Electronic Imaging Materials, Inc.}, ``Barcode {History} – {How} {Early}
+  {Barcodes} {Changed} {Our} {Lives}.'' [Online]. Available:
+  \url{https://barcode-labels.com/blog/barcode-history-how-early-barcodes-changed-our-lives/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{computalabel_international_upc_nodate}
+\BIBentryALTinterwordspacing
+{Computalabel International}, ``{UPC}.'' [Online]. Available:
+  \url{https://www.computalabel.com/aboutupc.htm}
+\BIBentrySTDinterwordspacing
+
 \bibitem{DWI_Product_nd}
 \BIBentryALTinterwordspacing
 {DENSO WAVE Inc.}, ``{QRcode}.com,'' Japan. [Online]. Available:
   \url{https://www.qrcode.com/en/}
 \BIBentrySTDinterwordspacing
 
-\bibitem{isoiec_isoiec180042024_2024}
+\bibitem{isoiec_isoiec180042015_2015}
 \BIBentryALTinterwordspacing
-{ISO/IEC}, ``{ISO}/{IEC18004}:2024,'' Aug. 2024. [Online]. Available:
-  \url{https://www.iso.org/standard/83389.html}
+{ISO/IEC}, ``{ISO}/{IEC18004}:2015,'' Feb. 2015. [Online]. Available:
+  \url{https://github.com/yansikeim/QR-Code/blob/master/ISO%20IEC%2018004%202015%20Standard.pdf}
 \BIBentrySTDinterwordspacing
 
 \bibitem{sharevski_phishing_2022}
@@ -70,14 +83,20 @@ F.~Sharevski, A.~Devine, E.~Pieroni, and P.~Jachim,
   \url{https://dl.acm.org/doi/10.1145/3549015.3554172}
 \BIBentrySTDinterwordspacing
 
-\bibitem{trad_detecting_2025}
+\bibitem{downs_mathematics_2021}
 \BIBentryALTinterwordspacing
-F.~Trad and A.~Chehab, ``Detecting {Quishing} {Attacks} with {Machine}
-  {Learning} {Techniques} {Through} {QR} {Code} {Analysis},'' in
-  \emph{Optimization and {Learning}: 8th {International} {Conference}}, ser.
-  Communications in {Computer} and {Information} {Science} ({CCIS}).\hskip 1em
-  plus 0.5em minus 0.4em\relax Beirut, Lebanon: Springer Nature Link, May 2025.
-  [Online]. Available: \url{https://arxiv.org/abs/2505.03451}
+A.~Downs and R.~Klima, ``The {Mathematics} of {QR} {Codes},'' in
+  \emph{Electronic {Proceedings} of the 26th {Asian} {Technology} {Conference}
+  in {Mathematics} {Scopus} {Indexed}}.\hskip 1em plus 0.5em minus 0.4em\relax
+  Mathematics and Technology, LLC, Dec. 2021, pp. 1--15. [Online]. Available:
+  \url{https://atcm.mathandtech.org/EP2021/invited/21891.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{mohamed_smart_2020}
+\BIBentryALTinterwordspacing
+B.~Mohamed and H.~Eljaouhari, ``Smart {Service} {Client} {Application} with the
+  {QR} {Code},'' Dec. 2020. [Online]. Available:
+  \url{https://www.researchgate.net/publication/346625366_SMART_SERVICE_CLIENT_APPLICATION_WITH_THE_QR_CODE}
 \BIBentrySTDinterwordspacing
 
 \bibitem{kowalewski_scanned_2025}
@@ -123,6 +142,16 @@ X.~Han, Y.~Zhang, X.~Zhang, Z.~Chen, M.~Wang, Y.~Zhang, S.~Ma, Y.~Yu,
   \url{https://www.usenix.org/conference/usenixsecurity23/presentation/han-xing}
 \BIBentrySTDinterwordspacing
 
+\bibitem{trad_detecting_2025}
+\BIBentryALTinterwordspacing
+F.~Trad and A.~Chehab, ``Detecting {Quishing} {Attacks} with {Machine}
+  {Learning} {Techniques} {Through} {QR} {Code} {Analysis},'' in
+  \emph{Optimization and {Learning}: 8th {International} {Conference}}, ser.
+  Communications in {Computer} and {Information} {Science} ({CCIS}).\hskip 1em
+  plus 0.5em minus 0.4em\relax Beirut, Lebanon: Springer Nature Link, May 2025.
+  [Online]. Available: \url{https://arxiv.org/abs/2505.03451}
+\BIBentrySTDinterwordspacing
+
 \bibitem{alaca_cyber_2023}
 \BIBentryALTinterwordspacing
 Y.~Alaca and Y.~Çelik, ``\BIBforeignlanguage{en}{Cyber attack detection with
@@ -144,27 +173,6 @@ M.~W. Akram, K.~Sood, M.~U. Hassan, and D.~Thiruvady, ``{ALFA}: {A}
 \BIBentryALTinterwordspacing
 ``{QR} code trends for 2026: {What} to expect,'' May 2026. [Online]. Available:
   \url{https://qrcodekit.com/news/qr-code-trends/}
-\BIBentrySTDinterwordspacing
-
-\bibitem{downs_mathematics_2021}
-\BIBentryALTinterwordspacing
-A.~Downs and R.~Klima, ``The {Mathematics} of {QR} {Codes},'' in
-  \emph{Electronic {Proceedings} of the 26th {Asian} {Technology} {Conference}
-  in {Mathematics} {Scopus} {Indexed}}.\hskip 1em plus 0.5em minus 0.4em\relax
-  Mathematics and Technology, LLC, Dec. 2021, pp. 1--15. [Online]. Available:
-  \url{https://atcm.mathandtech.org/EP2021/invited/21891.pdf}
-\BIBentrySTDinterwordspacing
-
-\bibitem{khalil_malicious_2012}
-\BIBentryALTinterwordspacing
-P.~Kieseberg, S.~Schrittwieser, M.~Leithner, M.~Mulazzani, E.~Weippl,
-  L.~Munroe, and M.~Sinha, ``\BIBforeignlanguage{en}{Malicious {Pixels} {Using}
-  {QR} {Codes} as {Attack} {Vector}},'' in
-  \emph{\BIBforeignlanguage{en}{Trustworthy {Ubiquitous} {Computing}}},
-  I.~Khalil and T.~Mantoro, Eds.\hskip 1em plus 0.5em minus 0.4em\relax Paris:
-  Atlantis Press, 2012, vol.~6, pp. 21--38, series Title: Atlantis Ambient and
-  Pervasive Intelligence. [Online]. Available:
-  \url{https://www.atlantis-press.com/doi/10.2991/978-94-91216-71-8_2}
 \BIBentrySTDinterwordspacing
 
 \bibitem{hendrycks_natural_2019}
@@ -190,53 +198,6 @@ M.~Alshomrani, A.~Albeshri, A.~A. Alsulami, and B.~Alturki,
   [Online]. Available: \url{https://www.mdpi.com/1424-8220/25/15/4581}
 \BIBentrySTDinterwordspacing
 
-\bibitem{shao_adversarial_2021}
-\BIBentryALTinterwordspacing
-R.~Shao, Z.~Shi, J.~Yi, P.-Y. Chen, and C.-J. Hsieh, ``On the {Adversarial}
-  {Robustness} of {Vision} {Transformers},'' 2021, version Number: 3. [Online].
-  Available: \url{https://arxiv.org/abs/2103.15670}
-\BIBentrySTDinterwordspacing
-
-\bibitem{salman_certified_2021}
-\BIBentryALTinterwordspacing
-H.~Salman, S.~Jain, E.~Wong, and A.~Mądry, ``Certified {Patch} {Robustness}
-  via {Smoothed} {Vision} {Transformers},'' 2021, version Number: 1. [Online].
-  Available: \url{https://arxiv.org/abs/2110.07719}
-\BIBentrySTDinterwordspacing
-
-\bibitem{chakraborty_cambench-qr_2025}
-\BIBentryALTinterwordspacing
-R.~Chakraborty, A.~Dasgupta, and S.~Chaurasia, ``{CAMBench}-{QR} : {A}
-  {Structure}-{Aware} {Benchmark} for {Post}-{Hoc} {Explanations} with {QR}
-  {Understanding},'' 2025, version Number: 1. [Online]. Available:
-  \url{https://arxiv.org/abs/2509.16745}
-\BIBentrySTDinterwordspacing
-
-\bibitem{selvaraju_grad-cam_2020}
-\BIBentryALTinterwordspacing
-R.~R. Selvaraju, M.~Cogswell, A.~Das, R.~Vedantam, D.~Parikh, and D.~Batra,
-  ``\BIBforeignlanguage{en}{Grad-{CAM}: {Visual} {Explanations} from {Deep}
-  {Networks} via {Gradient}-{Based} {Localization}},''
-  \emph{\BIBforeignlanguage{en}{International Journal of Computer Vision}},
-  vol. 128, no.~2, pp. 336--359, Feb. 2020. [Online]. Available:
-  \url{http://link.springer.com/10.1007/s11263-019-01228-7}
-\BIBentrySTDinterwordspacing
-
-\bibitem{chefer_transformer_2020}
-\BIBentryALTinterwordspacing
-H.~Chefer, S.~Gur, and L.~Wolf, ``Transformer {Interpretability} {Beyond}
-  {Attention} {Visualization},'' 2020, version Number: 2. [Online]. Available:
-  \url{https://arxiv.org/abs/2012.09838}
-\BIBentrySTDinterwordspacing
-
-\bibitem{etmann_connection_2019}
-\BIBentryALTinterwordspacing
-C.~Etmann, S.~Lunz, P.~Maass, and C.-B. Schönlieb, ``On the {Connection}
-  {Between} {Adversarial} {Robustness} and {Saliency} {Map}
-  {Interpretability},'' 2019, version Number: 1. [Online]. Available:
-  \url{https://arxiv.org/abs/1905.04172}
-\BIBentrySTDinterwordspacing
-
 \bibitem{zhang_demystifying_2025}
 \BIBentryALTinterwordspacing
 X.~Zhang, X.~Zhang, B.~Zhao, Y.~Nan, Z.~Liu, J.~Chen, H.~Zhou, and M.~Yang,
@@ -246,40 +207,6 @@ X.~Zhang, X.~Zhang, B.~Zhao, Y.~Nan, Z.~Liu, J.~Chen, H.~Zhou, and M.~Yang,
   0.4em\relax Shanghai, China: USENIX Association, Aug. 2025, pp. 3161--3180.
   [Online]. Available:
   \url{https://www.usenix.org/conference/usenixsecurity25/presentation/zhang-xin}
-\BIBentrySTDinterwordspacing
-
-\bibitem{marchal_phishstorm_2014}
-\BIBentryALTinterwordspacing
-S.~Marchal, J.~Francois, R.~State, and T.~Engel, ``{PhishStorm}: {Detecting}
-  {Phishing} {With} {Streaming} {Analytics},'' \emph{IEEE Transactions on
-  Network and Service Management}, vol.~11, no.~4, pp. 458--471, Dec. 2014.
-  [Online]. Available: \url{http://ieeexplore.ieee.org/document/6975177/}
-\BIBentrySTDinterwordspacing
-
-\bibitem{mohamed_cse-cic-ids2018_2024}
-\BIBentryALTinterwordspacing
-A.~Mohamed, ``{CSE}-{CIC}-{IDS2018},'' Feb. 2024. [Online]. Available:
-  \url{https://data.mendeley.com/datasets/29hdbdzx2r/1}
-\BIBentrySTDinterwordspacing
-
-\bibitem{minocha_recognition_2024}
-\BIBentryALTinterwordspacing
-A.~Minocha, A.~Goyal, and R.~Gandhi, ``Recognition of {Valid} {QR} {Codes} with
-  {Machine} {Learning},'' in \emph{2024 {IEEE} 13th {International}
-  {Conference} on {Communication} {Systems} and {Network} {Technologies}
-  ({CSNT})}.\hskip 1em plus 0.5em minus 0.4em\relax Jabalpur, India: IEEE, Apr.
-  2024, pp. 724--730. [Online]. Available:
-  \url{https://ieeexplore.ieee.org/document/10546171/}
-\BIBentrySTDinterwordspacing
-
-\bibitem{alsulami_efficient_2025}
-\BIBentryALTinterwordspacing
-A.~A. Alsulami, Q.~A. Al-Haija, B.~Alturki, A.~Yafoz, A.~Alqahtani, R.~Alsini,
-  and S.~S. Binyamin, ``\BIBforeignlanguage{en}{Efficient {Malicious} {QR}
-  {Code} {Detection} {System} {Using} an {Advanced} {Deep} {Learning}
-  {Approach}},'' \emph{\BIBforeignlanguage{en}{Computer Modeling in Engineering
-  \& Sciences}}, vol. 145, no.~1, pp. 1117--1140, Oct. 2025. [Online].
-  Available: \url{https://www.techscience.com/CMES/v145n1/64345}
 \BIBentrySTDinterwordspacing
 
 \bibitem{nejati_cic-trap4phish_2026}
@@ -299,31 +226,116 @@ M.~W. Akram, K.~Sood, and M.~U. Hassan, ``{QRïS}: {A} {Preemptive} {Novel}
   \url{https://arxiv.org/abs/2510.17175}
 \BIBentrySTDinterwordspacing
 
-\bibitem{mitsuhashi_exploring_2022}
+\bibitem{ghosal_are_2024}
 \BIBentryALTinterwordspacing
-R.~Mitsuhashi and T.~Shinagawa, ``Exploring {Optimal} {Deep} {Learning}
-  {Models} for {Image}-based {Malware} {Variant} {Classification},'' in
-  \emph{2022 {IEEE} 46th {Annual} {Computers}, {Software}, and {Applications}
-  {Conference} ({COMPSAC})}.\hskip 1em plus 0.5em minus 0.4em\relax Los
-  Alamitos, CA, USA: IEEE, Jun. 2022, pp. 779--788. [Online]. Available:
-  \url{https://ieeexplore.ieee.org/document/9842692/}
+S.~S. Ghosal and Y.~Li, ``\BIBforeignlanguage{en}{Are {Vision} {Transformers}
+  {Robust} to {Spurious} {Correlations}?}''
+  \emph{\BIBforeignlanguage{en}{International Journal of Computer Vision}},
+  vol. 132, no.~3, pp. 689--709, Mar. 2024. [Online]. Available:
+  \url{https://link.springer.com/10.1007/s11263-023-01916-5}
 \BIBentrySTDinterwordspacing
 
-\bibitem{zhang_imagenet_2021}
+\bibitem{mauricio_comparing_2023}
 \BIBentryALTinterwordspacing
-J.~Zhang, J.~Sang, Q.~Yi, Y.~Yang, H.~Dong, and J.~Yu, ``{ImageNet}
-  {Pre}-training also {Transfers} {Non}-{Robustness},'' 2021, version Number:
-  4. [Online]. Available: \url{https://arxiv.org/abs/2106.10989}
+J.~Maurício, I.~Domingues, and J.~Bernardino,
+  ``\BIBforeignlanguage{en}{Comparing {Vision} {Transformers} and
+  {Convolutional} {Neural} {Networks} for {Image} {Classification}: {A}
+  {Literature} {Review}},'' \emph{\BIBforeignlanguage{en}{Applied Sciences}},
+  vol.~13, no.~9, p. 5521, Apr. 2023. [Online]. Available:
+  \url{https://www.mdpi.com/2076-3417/13/9/5521}
 \BIBentrySTDinterwordspacing
 
-\bibitem{chefer_generic_2021}
+\bibitem{avidan_are_2022}
 \BIBentryALTinterwordspacing
-H.~Chefer, S.~Gur, and L.~Wolf, ``Generic {Attention}-model {Explainability}
-  for {Interpreting} {Bi}-{Modal} and {Encoder}-{Decoder} {Transformers},'' in
-  \emph{2021 {IEEE}/{CVF} {International} {Conference} on {Computer} {Vision}
-  ({ICCV})}.\hskip 1em plus 0.5em minus 0.4em\relax Montreal, QC, Canada: IEEE,
-  Oct. 2021, pp. 387--396. [Online]. Available:
-  \url{https://ieeexplore.ieee.org/document/9710570/}
+J.~Gu, V.~Tresp, and Y.~Qin, ``\BIBforeignlanguage{en}{Are {Vision}
+  {Transformers} {Robust} to {Patch} {Perturbations}?}'' in
+  \emph{\BIBforeignlanguage{en}{Computer {Vision} – {ECCV} 2022}}, ser.
+  Lecture {Notes} in {Computer} {Science}, S.~Avidan, G.~Brostow, M.~Cissé,
+  G.~M. Farinella, and T.~Hassner, Eds.\hskip 1em plus 0.5em minus 0.4em\relax
+  Cham: Springer Nature Switzerland, 2022, vol. 13672, pp. 404--421. [Online].
+  Available:
+  \url{https://link.springer.com/chapter/10.1007/978-3-031-19775-8_24}
+\BIBentrySTDinterwordspacing
+
+\bibitem{sandler_mobilenetv2_2018}
+\BIBentryALTinterwordspacing
+M.~Sandler, A.~Howard, M.~Zhu, A.~Zhmoginov, and L.-C. Chen, ``{MobileNetV2}:
+  {Inverted} {Residuals} and {Linear} {Bottlenecks},'' in \emph{2018
+  {IEEE}/{CVF} {Conference} on {Computer} {Vision} and {Pattern}
+  {Recognition}}.\hskip 1em plus 0.5em minus 0.4em\relax Salt Lake City, UT:
+  IEEE, Jun. 2018, pp. 4510--4520. [Online]. Available:
+  \url{https://ieeexplore.ieee.org/document/8578572/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{polyakov_comparative_2026}
+\BIBentryALTinterwordspacing
+A.~Polyakov and V.~Polyakov, ``Comparative {Analysis} of {Robustness} of
+  {ResNet}-18 and {ResNet}-50 {Architectures} to {Noise} {Distortions} in
+  {Pneumonia} {Classification} from {Chest} {X}-ray {Images},'' Aug. 2026.
+  [Online]. Available: \url{https://www.ssrn.com/abstract=7233558}
+\BIBentrySTDinterwordspacing
+
+\bibitem{dosovitskiy_image_2020}
+\BIBentryALTinterwordspacing
+A.~Dosovitskiy, L.~Beyer, A.~Kolesnikov, D.~Weissenborn, X.~Zhai,
+  T.~Unterthiner, M.~Dehghani, M.~Minderer, G.~Heigold, S.~Gelly, J.~Uszkoreit,
+  and N.~Houlsby, ``An {Image} is {Worth} 16x16 {Words}: {Transformers} for
+  {Image} {Recognition} at {Scale},'' 2020, version Number: 2. [Online].
+  Available: \url{https://arxiv.org/abs/2010.11929}
+\BIBentrySTDinterwordspacing
+
+\bibitem{lundberg_unified_2017}
+\BIBentryALTinterwordspacing
+S.~Lundberg and S.-I. Lee, ``A {Unified} {Approach} to {Interpreting} {Model}
+  {Predictions},'' 2017, version Number: 2. [Online]. Available:
+  \url{https://arxiv.org/abs/1705.07874}
+\BIBentrySTDinterwordspacing
+
+\bibitem{selvaraju_grad-cam_2020}
+\BIBentryALTinterwordspacing
+R.~R. Selvaraju, M.~Cogswell, A.~Das, R.~Vedantam, D.~Parikh, and D.~Batra,
+  ``\BIBforeignlanguage{en}{Grad-{CAM}: {Visual} {Explanations} from {Deep}
+  {Networks} via {Gradient}-{Based} {Localization}},''
+  \emph{\BIBforeignlanguage{en}{International Journal of Computer Vision}},
+  vol. 128, no.~2, pp. 336--359, Feb. 2020. [Online]. Available:
+  \url{http://link.springer.com/10.1007/s11263-019-01228-7}
+\BIBentrySTDinterwordspacing
+
+\bibitem{abnar_quantifying_2020}
+\BIBentryALTinterwordspacing
+S.~Abnar and W.~Zuidema, ``\BIBforeignlanguage{en}{Quantifying {Attention}
+  {Flow} in {Transformers}},'' in \emph{\BIBforeignlanguage{en}{Proceedings of
+  the 58th {Annual} {Meeting} of the {Association} for {Computational}
+  {Linguistics}}}.\hskip 1em plus 0.5em minus 0.4em\relax Online: Association
+  for Computational Linguistics, 2020, pp. 4190--4197. [Online]. Available:
+  \url{https://www.aclweb.org/anthology/2020.acl-main.385}
+\BIBentrySTDinterwordspacing
+
+\bibitem{akiba_optuna_2019}
+\BIBentryALTinterwordspacing
+T.~Akiba, S.~Sano, T.~Yanase, T.~Ohta, and M.~Koyama,
+  ``\BIBforeignlanguage{en}{Optuna: {A} {Next}-generation {Hyperparameter}
+  {Optimization} {Framework}},'' in \emph{\BIBforeignlanguage{en}{Proceedings
+  of the 25th {ACM} {SIGKDD} {International} {Conference} on {Knowledge}
+  {Discovery} \& {Data} {Mining}}}.\hskip 1em plus 0.5em minus 0.4em\relax
+  Anchorage AK USA: ACM, Jul. 2019, pp. 2623--2631. [Online]. Available:
+  \url{https://dl.acm.org/doi/10.1145/3292500.3330701}
+\BIBentrySTDinterwordspacing
+
+\bibitem{wilcoxon_individual_1945}
+\BIBentryALTinterwordspacing
+F.~Wilcoxon, ``Individual {Comparisons} by {Ranking} {Methods},''
+  \emph{Biometrics Bulletin}, vol.~1, no.~6, p.~80, Dec. 1945. [Online].
+  Available: \url{https://www.jstor.org/stable/10.2307/3001968?origin=crossref}
+\BIBentrySTDinterwordspacing
+
+\bibitem{mcnemar_note_1947}
+\BIBentryALTinterwordspacing
+Q.~McNemar, ``\BIBforeignlanguage{en}{Note on the {Sampling} {Error} of the
+  {Difference} {Between} {Correlated} {Proportions} or {Percentages}},''
+  \emph{\BIBforeignlanguage{en}{Psychometrika}}, vol.~12, no.~2, pp. 153--157,
+  Jun. 1947. [Online]. Available:
+  \url{https://www.cambridge.org/core/product/identifier/S0033312300045178/type/journal_article}
 \BIBentrySTDinterwordspacing
 
 \end{thebibliography}
