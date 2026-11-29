@@ -2050,6 +2050,94 @@
       \verb https://dl.acm.org/doi/10.1145/3292500.3330701
       \endverb
     \endentry
+    \entry{bergstra2011algorithms}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=0bc66fe902c838c216bd3175dfeb045b}{%
+           family={Bergstra},
+           familyi={B\bibinitperiod},
+           given={James},
+           giveni={J\bibinitperiod}}}%
+        {{hash=54e0102029117aca9809348036388cf9}{%
+           family={Bardenet},
+           familyi={B\bibinitperiod},
+           given={Rémi},
+           giveni={R\bibinitperiod}}}%
+        {{hash=40a8e4774982146adc2688546f54efb2}{%
+           family={Bengio},
+           familyi={B\bibinitperiod},
+           given={Yoshua},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=8c0b75b51fab44f860838ecaa76c3ce1}{%
+           family={Kégl},
+           familyi={K\bibinitperiod},
+           given={Balázs},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{3dd3e1572748cb73912ad4467b93c74b}
+      \strng{fullhash}{32e09731d91a45b9d92d94246abb7fe7}
+      \strng{fullhashraw}{32e09731d91a45b9d92d94246abb7fe7}
+      \strng{bibnamehash}{32e09731d91a45b9d92d94246abb7fe7}
+      \strng{authorbibnamehash}{32e09731d91a45b9d92d94246abb7fe7}
+      \strng{authornamehash}{3dd3e1572748cb73912ad4467b93c74b}
+      \strng{authorfullhash}{32e09731d91a45b9d92d94246abb7fe7}
+      \strng{authorfullhashraw}{32e09731d91a45b9d92d94246abb7fe7}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Advances in Neural Information Processing Systems}
+      \field{title}{Algorithms for Hyper-Parameter Optimization}
+      \field{volume}{24}
+      \field{year}{2011}
+    \endentry
+    \entry{li2018hyperband}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=1f8dc2db3fb2bdd7a51ade713872affb}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Lisha},
+           giveni={L\bibinitperiod}}}%
+        {{hash=240fa0e010cb30dc1e40c10157f58276}{%
+           family={Jamieson},
+           familyi={J\bibinitperiod},
+           given={Kevin},
+           giveni={K\bibinitperiod}}}%
+        {{hash=c8aac6375fc368da68554e7a98cc4ae9}{%
+           family={DeSalvo},
+           familyi={D\bibinitperiod},
+           given={Giulia},
+           giveni={G\bibinitperiod}}}%
+        {{hash=7aef26bccf2dba53f4b3c49adfb2983e}{%
+           family={Rostamizadeh},
+           familyi={R\bibinitperiod},
+           given={Afshin},
+           giveni={A\bibinitperiod}}}%
+        {{hash=70e0fe957473b80f1b1b5dcb8e99d31e}{%
+           family={Talwalkar},
+           familyi={T\bibinitperiod},
+           given={Ameet},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{60c45ec23c5a0d5531344a38753d8d90}
+      \strng{fullhash}{5cff1402032f5d8014288fda8317ceda}
+      \strng{fullhashraw}{5cff1402032f5d8014288fda8317ceda}
+      \strng{bibnamehash}{5cff1402032f5d8014288fda8317ceda}
+      \strng{authorbibnamehash}{5cff1402032f5d8014288fda8317ceda}
+      \strng{authornamehash}{60c45ec23c5a0d5531344a38753d8d90}
+      \strng{authorfullhash}{5cff1402032f5d8014288fda8317ceda}
+      \strng{authorfullhashraw}{5cff1402032f5d8014288fda8317ceda}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Machine Learning Research}
+      \field{number}{185}
+      \field{title}{Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization}
+      \field{volume}{18}
+      \field{year}{2018}
+      \field{pages}{1\bibrangedash 52}
+      \range{pages}{52}
+    \endentry
     \entry{wilcoxon_individual_1945}{article}{}{}
       \name{author}{1}{}{%
         {{hash=405b308b1e8e33ef3275bf6cb9c9b281}{%

@@ -2462,8 +2462,10 @@
     <bcf:citekey order="82" intorder="1">isoiec_isoiec180042015_2015</bcf:citekey>
     <bcf:citekey order="83" intorder="1">trad_detecting_2025</bcf:citekey>
     <bcf:citekey order="84" intorder="1">akiba_optuna_2019</bcf:citekey>
-    <bcf:citekey order="85" intorder="1">wilcoxon_individual_1945</bcf:citekey>
-    <bcf:citekey order="86" intorder="1">mcnemar_note_1947</bcf:citekey>
+    <bcf:citekey order="85" intorder="1">bergstra2011algorithms</bcf:citekey>
+    <bcf:citekey order="86" intorder="1">li2018hyperband</bcf:citekey>
+    <bcf:citekey order="87" intorder="1">wilcoxon_individual_1945</bcf:citekey>
+    <bcf:citekey order="88" intorder="1">mcnemar_note_1947</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
