@@ -344,7 +344,7 @@ I am grateful to the members of the thesis defense panel for their time, constru
     
     \section{Modified Components}
     \begin{itemize}
-        \item \textit{Natural Adversarial Perturbation Concept}: Adapts the concept of "natural" adversarial examples \cite{zhao_generating_2017}---semantically meaningful modifications rather than imperceptible gradient noise---to QR codes via centered brand logos and codeword-level module inversions that preserve payload decodability.
+        \item \textit{Natural Adversarial Perturbation Concept} \cite{zhao_generating_2017}: Adapts the concept of "natural" adversarial examples (semantically meaningful modifications rather than imperceptible gradient noise) to QR codes via centered brand logos and codeword-level module inversions that preserve payload decodability.
 	\item \textit{ISO/IEC 18004 Version 13-L Error-Correction Bound}: Grounds error-perturbation budgets in the Version 13-L specification (ISO/IEC 18004, Tables 1, 7, and 9; Sections 7.5--7.6) \cite{isoiec_isoiec180042015_2015}:
 	\begin{itemize}
 		\item For Version 13 ($69\times69=4,761$ total modules), Table 1 specifies $B=438$ function-pattern modules and $C=67$ format- and version-information modules (505 overhead modules), 0 remainder bits, and $D = 4,256$ encoding-region modules representing 532 8-bit codewords (428 data codewords and 104 error-correction codewords under ECC Level L).
@@ -357,7 +357,7 @@ I am grateful to the members of the thesis defense panel for their time, constru
 		\[
 		52\text{ modules} \le M_{\mathrm{err}} \le 52 \times 8 = 416\text{ modules}
 		\]
-		(for perturbations restricted to the 428 data codewords / 3,424 data modules, at most 52 data codewords (and up to 416 data modules)—can be modified while preserving decodability).
+		(for perturbations restricted to the 428 data codewords / 3,424 data modules, at most 52 data codewords (and up to 416 data modules)---can be modified while preserving decodability).
 		\item Every perturbed matrix is verified with \texttt{zxingcpp} to confirm payload recovery.
 	\end{itemize}
         \item \textit{XAI Mapping}: Pairs SHAP (\texttt{TreeExplainer} / \texttt{LinearExplainer}) and class-conditional mean difference maps (for \texttt{Gaussian Naive Bayes}) with \texttt{Grad-CAM} (\texttt{ResNet-18} and \texttt{MobileNetV2}) and \texttt{Attention Rollout} (\texttt{ViT-Base/16}), projecting all maps onto a $69\times69$ Version 13 grid.
@@ -374,7 +374,7 @@ I am grateful to the members of the thesis defense panel for their time, constru
     \begin{enumerate}
     	\item \textbf{Preliminary Checks}: The serialized Version 13 ($69\times69$) dataset ($N = 9,987$: 5,005 benign and 4,982 phishing) is deserialized, padded with a four-module quiet zone, upscaled via OpenCV, and verified through digital decoding (\texttt{zxingcpp}) to confirm baseline decodability and class counts.
     	\item \textbf{Phase 1 (Foundation)}: Using a fixed 10-fold stratified cross-validation split (\texttt{seed=42}), six classical machine learning baselines (\texttt{Logistic Regression}, \texttt{Decision Tree}, \texttt{Random Forest}, \texttt{LightGBM}, \texttt{XGBoost}, and \texttt{Gaussian Naive Bayes}) and three Optuna-tuned deep learning architectures (\texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}) are trained on clean training folds to establish clean baseline performance.
-    	\item \textbf{Phase 2 (Adversarial Generation Loop)}: Clean QR matrices undergo either \emph{Centered Logo} injection (starting within a $55\times55$ bounding box and scaling down aspect-ratio-preservingly upon decoder failure) or \emph{Codeword Noise} perturbation (up to 52 codewords / 416 modules across Reed--Solomon blocks, reducing budget upon decoder failure), with every candidate verified via digital decoding to form the final perturbed test sets (\texttt{LOGO} and \texttt{NOISE}).
+    	\item \textbf{Phase 2 (Adversarial Generation Loop)}: Clean QR matrices undergo either \emph{Centered Logo} injection (starting within a $55\times55$ bounding box and scaling down aspect-ratio-preservingly upon decoder failure) or \emph{Codeword Noise} perturbation (52 codewords / 416 modules inverted at 13 codewords per Reed--Solomon block), with every perturbed matrix verified via digital decoding to form the final perturbed test sets (\texttt{LOGO} and \texttt{NOISE}).
     	\item \textbf{Phase 3 (Robustness and Transparency Implementation)}: Clean and perturbed predictions are evaluated for adversarial robustness and paired with model-appropriate XAI attribution maps---\texttt{SHAP} and supplementary white-box maps (\texttt{Class-Conditional Mean Difference} for \texttt{Gaussian Naive Bayes}, decision-split structure for \texttt{Decision Tree}, and coefficient weights for \texttt{Logistic Regression}), \texttt{Grad-CAM} for \texttt{ResNet-18} and \texttt{MobileNetV2}, and \texttt{Attention Rollout} for \texttt{ViT-Base/16}---including clean-versus-perturbed and $\hat{y}_{\text{clean}}$-stratified shift maps.
     	\item \textbf{Phase 4 (Metrics Comparison and Analysis)}: Classification metrics (Accuracy, Precision, Recall, F1-Score, and ROC-AUC), drop/retention rates, and paired statistical tests (Wilcoxon signed-rank and McNemar's tests) are compared across models and perturbations to synthesize robustness and spatial attribution findings.
     \end{enumerate}
@@ -389,7 +389,7 @@ I am grateful to the members of the thesis defense panel for their time, constru
 	    	\item \textbf{Spatial Attribution \& Shift Analysis}: Model-appropriate XAI maps (SHAP, Grad-CAM, and Attention Rollout) are projected onto the $69\times69$ Version 13 template across clean, perturbed, and Perturbed - Clean shift views to link predictive stability with internal spatial focus. 
 	    \end{enumerate}
    \fi
-    \begin{figure}[ht]
+    \begin{figure}[htbp]
             \centering
             \includegraphics[width=\columnwidth]{diagram.png}
             \caption{General Methodology Pipeline}
@@ -400,53 +400,55 @@ I am grateful to the members of the thesis defense panel for their time, constru
 \section{Adversarial Dataset Generation}
 	The study uses 9,987 clean Version 13 QR-code samples represented on a $69\times69$ module grid, consisting of 5,005 benign QR codes (class $0$) and 4,982 phishing QR codes (class $1$) from Trad and Chehab (2025) \cite{trad_detecting_2025}. The resulting QR codes contain ($69\times69$) 4,761 modules or pixels per sample. For payload decoding and visual preprocessing, module arrays are normalized to 8-bit grayscale representations and upscaled via nearest-neighbor interpolation with quiet-zone padding prior to barcode decoding.
 	
-	To evaluate model robustness under payload-preserving visual modifications, two adversarial test conditions are constructed from the clean dataset: a Centered Logo Perturbation (\texttt{LOGO}) and a Codeword Noise Perturbation (\texttt{NOISE}). The \texttt{LOGO} inserts a centrally positioned visual mark, while the \texttt{NOISE} does module inversions. A digital decoder is then used to verify that the resulting perturbed samples remain decodable. In both settings, candidate perturbations are accepted only when the decoder confirms that the modified QR code remains decodable and preserves the original payload.
+	To evaluate model robustness under payload-preserving visual modifications, two adversarial test conditions are constructed from the clean dataset: a Centered Logo Perturbation (\texttt{LOGO}) and a Codeword Noise Perturbation (\texttt{NOISE}). The \texttt{LOGO} inserts a centrally positioned visual mark, while the \texttt{NOISE} does module inversions. A digital decoder is then used to verify that the resulting perturbed samples remain decodable. In \texttt{LOGO}, candidate perturbations are accepted only when the decoder confirms that the modified QR code remains decodable and preserves the original payload, whereas \texttt{NOISE} inverts a fixed 52-codeword budget (13 per Reed--Solomon block) within the Version 13-L error-correction capacity and verifies decodability via \texttt{zxingcpp}.
 
 	\subsection{Perturbation Procedures}
-		The \texttt{LOGO} condition overlays a binarized and alpha-masked logo at the center of the $69\times69$ module matrix. Starting from an initial maximum bounding dimension (e.g., $55\times55$ modules, resulting from deducting the two $7\times7$ finder patterns), the algorithm iteratively scales down the logo while preserving its aspect ratio until payload decodability is verified, falling back to the unmodified sample if no valid scale succeeds. \autoref{alg:logo-perturbation} formalizes this procedure.
+		The \texttt{LOGO} perturbation overlays a binarized and alpha-masked logo at the center of the $69\times69$ module matrix. Starting from an initial maximum bounding dimension (e.g., $55\times55$ modules, resulting from deducting the two $7\times7$ finder patterns), the algorithm iteratively scales down the logo while preserving its aspect ratio until payload decodability is verified, falling back to the unmodified sample if no valid scale succeeds. \autoref{alg:logo-perturbation} formalizes this procedure.
 		
-		\begin{algorithm}[t]
+		\begin{algorithm}[htbp]
 			\caption{Centered Logo Perturbation}
 			\label{alg:logo-perturbation}
 			\begin{algorithmic}[1]
-				\Require Clean QR matrix $Q \in \{0,1\}^{69 \times 69}$, logo set $\mathcal{L}$, initial size $S_{\max}$, decoder $\mathcal{D}$
+				\Require Clean QR matrix $Q$, logo set $\mathcal{L}$, initial size $S_{\max}$, decoder $\mathcal{D}$
 				\Ensure Perturbed QR matrix $\tilde{Q}$
-				\State $Payload \gets \mathcal{D}(Q)$
-				\State Select logo $L \in \mathcal{L}$ and compute initial dimensions $(w, h)$ from $S_{\max}$ preserving aspect ratio
+				\State $\mathit{payload} \gets \mathcal{D}(Q)$
+				\State Select logo $L \in \mathcal{L}$ and initialize $(w, h)$ from $S_{\max}$ preserving $\mathrm{aspect}(L)$
 				\While{$w \ge 1 \land h \ge 1$}
-				\State $\tilde{Q}_{\text{candidate}} \gets \Call{OverlayCenter}{Q, L, w, h}$
-				\If{$\mathcal{D}(\tilde{Q}_{\text{candidate}}) = Payload$ \textbf{and} $Payload \neq \emptyset$}
-				\State \Return $\tilde{Q}_{\text{candidate}}$
+				\State $\tilde{Q}_{\mathrm{candidate}} \gets \Call{OverlayCenter}{Q, L, w, h}$
+				\If{$\mathcal{D}(\tilde{Q}_{\mathrm{candidate}}) = \mathit{payload}$}
+				\State \Return $\tilde{Q}_{\mathrm{candidate}}$
 				\EndIf
-				\State $(w, h) \gets \Call{ShrinkDimensions}{w, h, \text{aspect}(L)}$
+				\State $(w, h) \gets \Call{ShrinkDimensions}{w, h, \mathrm{aspect}(L)}$
 				\EndWhile
 				\State \Return $Q$
 			\end{algorithmic}
 		\end{algorithm}
 		
-		The \texttt{NOISE} condition targets non-structural module positions masked out from finder, alignment, timing, and format/version regions. Encoding-region modules are grouped into 8-bit codewords along the standard QR traversal path, distributed across four Reed--Solomon blocks, and inverted in candidate subsets up to a maximum block budget. If a given block-corruption level fails decoder verification across repeated sampling attempts, the block budget is decremented until a decodable perturbation is found, as formalized in \autoref{alg:noise-perturbation} (in empirical execution on Version 13-L, allocating $K_{\max}=52$ codewords evenly at $13$ codewords per block stays within each block's exact substitution capacity $t_b \le 13$, enabling single-pass decoding across all samples; see \autoref{app:pipeline_artifacts}).
+		The \texttt{NOISE} perturbation targets non-structural module positions masked out from finder, alignment, timing, and format/version regions. Encoding-region modules (4,256 unmasked coordinates) are grouped into 532 8-bit codewords along the standard two-column upward/downward QR traversal path and assigned round-robin ($j \bmod 4$) into four Reed--Solomon block buckets of 133 codewords each. For each sample $i$ (seeded with $42 + i$), a fixed quota of 13 codewords per block ($K_{\max}=52$ codewords, or 416 modules total) is sampled without replacement and inverted, staying within each block's exact substitution capacity ($t_b \le 13$) so single-pass decoding succeeds across all samples and is verified via \texttt{zxingcpp}, as formalized in \autoref{alg:noise-perturbation} (see \autoref{app:pipeline_artifacts}).
 		
-		\begin{algorithm}[t]
+		\begin{algorithm}[htbp]
 			\caption{Codeword Noise Perturbation}
 			\label{alg:noise-perturbation}
 			\begin{algorithmic}[1]
-				\Require Clean QR matrix $Q \in \{0,1\}^{69 \times 69}$, RS block groups $\{B_b\}_{b=0}^{3}$, max blocks $K_{\max}$, attempts $T$, decoder $\mathcal{D}$
+				\Require Clean QR matrix $Q$, max module value $v_{\max}$
 				\Ensure Perturbed QR matrix $\tilde{Q}$
-				\State $Payload \gets \mathcal{D}(Q)$
-				\For{$k \gets K_{\max}$ \textbf{downto} $1$}
-				\For{$t \gets 1$ \textbf{to} $T$}
-				\State Sample $k$ codewords across $\{B_b\}_{b=0}^{3}$ and invert their module values in $\tilde{Q}_{\text{candidate}}$ from $Q$
-				\If{$\mathcal{D}(\tilde{Q}_{\text{candidate}}) = Payload$ \textbf{and} $Payload \neq \emptyset$}
-				\State \Return $\tilde{Q}_{\text{candidate}}$
-				\EndIf
+				\State $\mathcal{W} \gets \Call{ExtractCodewords}{Q, 8}$ \Comment{532 unmasked 8-module codewords}
+				\State Partition $\mathcal{W}$ round-robin into 4 buckets $P_b \gets \{\mathcal{W}[i] \mid i \bmod 4 = b\}$ for $b \in \{0, 1, 2, 3\}$
+				\State $\tilde{Q} \gets Q$
+				\For{$b \gets 0$ \textbf{to} $3$}
+				\State Sample $S_b \subseteq P_b$ uniformly without replacement with $|S_b| = 13$
+				\ForAll{codeword $c \in S_b$}
+				\ForAll{module coordinate $(r, c_{\text{col}}) \in c$}
+				\State $\tilde{Q}[r, c_{\text{col}}] \gets v_{\max} - \tilde{Q}[r, c_{\text{col}}]$
 				\EndFor
 				\EndFor
-				\State \Return $Q$
+				\EndFor
+				\State \Return $\tilde{Q}$
 			\end{algorithmic}
 		\end{algorithm}
 		
 	\subsection{Perturbation Budget and ECC Scope}
-		Under ISO/IEC 18004 \cite{isoiec_isoiec180042015_2015} (Tables 1, 7, and 9; summarized in \autoref{tab:v13l_specs}), a Version 13 QR Code symbol ($69\times69=4,761$ modules) comprises $B = 438$ function pattern modules, $C = 67$ format and version information modules, 0 remainder bits, and $D = 4,256$ data modules in the encoding region, corresponding to 532 8-bit codewords (428 data codewords, 3,424 data bits, and 104 error correction codewords under error correction level L, with $p = 0$ and 4 blocks of $(c, k, r) = (133, 107, 13)$). Per Section 7.5.1, the number of erasures and errors correctable is $e + 2t \le d - p$, where e is the number of erasures, t is the number of errors, d is the number of error correction codewords, and p is the number of misdecode protection codewords. With $e = 0$, $p = 0$, and $r = 13$ error correction codewords per block, up to 13 codeword errors per block (52 codewords across the 4 blocks, or $9.77\%$ of the 532 total codewords) are within the error correction capacity.
+		Under ISO/IEC 18004 \cite{isoiec_isoiec180042015_2015} (Tables 1, 7, and 9; summarized in \autoref{tab:v13l_specs}), a Version 13 QR Code symbol ($69\times69=4,761$ modules) comprises $B = 438$ function pattern modules, $C = 67$ format and version information modules, 0 remainder bits, and $D = 4,256$ data modules in the encoding region, corresponding to 532 8-bit codewords (428 data codewords, 3,424 data bits, and 104 error correction codewords under error correction level L, with $p = 0$ and 4 blocks of $(c, k, r) = (133, 107, 13)$). Per Section 7.5.1, the number of erasures and errors correctable is $e + 2t \le d - p$, where e is the number of erasures, $t$ is the number of errors, $d$ is the number of error correction codewords, and $p$ is the number of misdecode protection codewords. With $e = 0$, $p = 0$, and $r = 13$ error correction codewords per block, up to 13 codeword errors per block (52 codewords across the 4 blocks) are within the error correction capacity.
 		
 		In this implementation, fixed structural and function regions are masked out and the remaining 4,256 unmasked coordinates are grouped along two-column upward and downward passes into 532 8-module codewords, assigned round-robin into four block buckets of 133 codewords each. With 52 codewords selected (13 per block) and all 8 modules of each selected codeword inverted, exactly 416 modules are modified per symbol, and each perturbed matrix is checked for decodability using \texttt{zxingcpp}.
 		
@@ -458,21 +460,22 @@ I am grateful to the members of the thesis defense panel for their time, constru
 				\toprule
 				\textbf{Parameter} & \textbf{Specification} & \textbf{Reference} \\
 				\midrule
-				No. of modules/side A) & $69\times69$ (4,761 modules) & Table 1 \\
+				No. of modules/side (A) & $69\times69$ (4,761 modules) & Table 1 \\
 				Function pattern modules (B) & 438 modules & Table 1 \\
 				Format and version info modules (C) & 67 modules & Table 1 \\
-				Data modules except (C) (D) & 4,256 modules (0 remainder bits) & Table 1 \\
-				Total number of codewords & 532 codewords (8 bits/codeword) & Tables 1, 7, 9 \\
-				Number of data codewords & 428 codewords (3,424 data bits) & Table 7 \\
+				Data modules (D) & 4,256 modules (0 remainder bits) & Table 1 \\
+				Total number of codewords & 532 codewords (8 bits/codeword) & Tables 1, 9 \\
+				Data capacity & 428 codewords (3,424 data bits) & Table 7 \\
 				Error correction codewords (d) & 104 codewords ($p = 0$) & Table 9 \\
+				Total number of codewords (c) & 133 codewords & Table 9 \\
+				Number of data codewords (k) & 107 codewords & Table 9 \\ 
+				Error correction capacity (r) & 13 per block (52 total) & Table 9 \\
 				Error correction code per block & 4 blocks of $(c, k, r) = (133, 107, 13)$ & Table 9 \\
-				Error correction capacity (r) & 13 per block (52 total; 9.77\%) & Table 9 \\
-				Modified modules ($e = 0$, full codewords) & 52 codewords $\times 8\text{ bits} = 416$ modules & Clauses 7.5--7.7 \\
 				\bottomrule
 			\end{tabularx}
 		\end{table}
 		
-		Applying the Reed--Solomon bound $e + 2t \le d - p$ (Clause 7.5.1) under pure substitution errors ($e=0$) confirms a capacity of $r = 13$ error codewords per block, establishing a strict symbol-level ceiling of 52 erroneous codewords ($4\times13$) and a module-level perturbation envelope of 52 to 416 modules (1 to 8 modules per affected codeword). Because practical decodability depends on how modified modules align with codeword boundaries and distribute across the 4 interleaved blocks (Clause 7.6), all generated QR codes are validated using \texttt{zxingcpp} to ensure every test sample remains within a decoder-verified regime.
+		Applying the Reed--Solomon bound $e + 2t \le d - p$ under pure substitution errors ($e=0$) confirms a capacity of $r = 13$ error codewords per block, establishing a strict symbol-level ceiling of 52 erroneous codewords ($4\times13$) and a module-level perturbation envelope of 52 to 416 modules (1 to 8 modules per affected codeword). Because practical decodability depends on how modified modules align with codeword boundaries and distribute across the 4 interleaved blocks, all generated QR codes are validated using \texttt{zxingcpp} to ensure every test sample remains decoder-verified.
 
 \subsection{Experimental Splits and Validation}
 	All training and evaluation experiments are executed on an NVIDIA GeForce RTX 4070 Ti GPU (12 GB VRAM; see \autoref{app:pipeline_artifacts}). Cross-validation splits, validation partitions, Optuna trials, and model training use a fixed random seed. To prevent leakage between clean and perturbed variants of the same underlying QR code, all robustness experiments use a 10-fold stratified cross-validation scheme (\texttt{StratifiedKFold}, shuffled with a random seed). In each fold, models are trained strictly on the clean training partition and evaluated out-of-fold on both the clean test partition and the corresponding perturbed test partition. For deep learning models, each fold's training split is further partitioned using a 15\% stratified validation split to track validation loss and apply early stopping.
@@ -480,7 +483,7 @@ I am grateful to the members of the thesis defense panel for their time, constru
 \section{Machine Learning Baselines}
 	To establish a baseline for QR code classification under perturbation, six classical machine learning algorithms were evaluated: \texttt{Decision Tree}, \texttt{Gaussian Naive Bayes}, \texttt{LightGBM}, \texttt{Logistic Regression}, \texttt{Random Forest}, and \texttt{XGBoost}. These models represent linear, tree-based, probabilistic, and gradient-boosting paradigms derived from Trad and Chehab (2025). This study adopts the hyperparameter configurations established by Trad and Chehab (2025), as summarized in \autoref{tab:ml_hyperparams} \cite{trad_detecting_2025}. The input features consist of flattened $69\times69$ pixel matrices, forming a one-dimensional feature vector of length $4,761$ per sample. Each algorithm is trained from scratch on the clean training partition of each fold and evaluated on both clean and perturbed out-of-fold test sets. Comparing these models against spatial deep networks helps separate coordinate-level decision boundaries from multi-scale 2D spatial representations.
 
-	\begin{table}[h]
+	\begin{table}[htbp]
 		\centering
 		\caption{Hyperparameter Configurations for Classical Machine Learning Baselines}
 		\label{tab:ml_hyperparams}
@@ -510,7 +513,7 @@ I am grateful to the members of the thesis defense panel for their time, constru
 	\end{itemize}
 	
 	\autoref{tab:dl_optuna_params} reports the resulting Optuna-selected hyperparameters that were carried into the 10-fold cross-validation robustness and explainability evaluations, where best validation-loss checkpoints were restored prior to testing on clean and perturbed QR code sets.
-	\begin{table}[ht]
+	\begin{table}[htbp]
 		\centering
 		\caption{Optuna-Selected Hyperparameters for Deep Learning Models}
 		\label{tab:dl_optuna_params}
@@ -536,9 +539,9 @@ I am grateful to the members of the thesis defense panel for their time, constru
 \section{XAI Application}
 	To inspect how models allocate spatial evidence under clean versus perturbed inputs, all attribution maps are normalized to a $69\times69$ grid and plotted over a neutral Version 13 structural template showing finder, timing, and alignment patterns:
 	\begin{itemize}
-		\item \textbf{Classical Baselines}: Mean absolute SHAP values (\texttt{Mean |SHAP|}) are computed across all 9,987 samples using \texttt{TreeExplainer} for \texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}, and \texttt{Decision Tree}, and \texttt{LinearExplainer} for \texttt{Logistic Regression}, providing an unsigned magnitude scale comparable to deep attribution maps. Because \texttt{Gaussian Naive Bayes} assumes conditional feature independence, it is interpreted via its class-conditional mean difference map.
-		\item \textbf{CNNs}: Grad-CAM saliency maps for \texttt{ResNet-18} and \texttt{MobileNetV2} are extracted and resized to $69\times69$ to localize convolutional regions driving predictions.
-		\item \textbf{Vision Transformer}: Attention Rollout averages attention heads across transformer layers, incorporates residual identity connections, multiplies layer-wise attention matrices, extracts \texttt{[CLS]}-to-patch weights over the $14\times14$ patch grid, and interpolates them to $69 \times 69$. 
+		\item \textbf{Classical Baselines}: Mean absolute \texttt{SHAP} values (\texttt{Mean |SHAP|}) are computed across all 9,987 samples using \texttt{TreeExplainer} for \texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}, and \texttt{Decision Tree}, and \texttt{LinearExplainer} for \texttt{Logistic Regression}, providing an unsigned magnitude scale comparable to deep attribution maps. Because \texttt{Gaussian Naive Bayes} assumes conditional feature independence, it is interpreted via its class-conditional mean difference map.
+		\item \textbf{CNNs}: \texttt{Grad-CAM} saliency maps for \texttt{ResNet-18} and \texttt{MobileNetV2} are extracted and resized to $69\times69$ to localize convolutional regions driving predictions.
+		\item \textbf{Vision Transformer}: \texttt{Attention Rollout} averages attention heads across transformer layers, incorporates residual identity connections, multiplies layer-wise attention matrices, extracts \texttt{[CLS]}-to-patch weights over the $14\times14$ patch grid, and interpolates them to $69 \times 69$. 
 	\end{itemize}
 	Comparing clean, perturbed, and $\text{Perturbed} - \text{Clean}$ shift maps reveals whether perturbations suppress intact structural/encoding evidence or hijack model attention toward modified modules.
 
@@ -560,7 +563,7 @@ I am grateful to the members of the thesis defense panel for their time, constru
 	Two payload-preserving adversarial test sets of 9,987 samples each were generated from the clean baseline and verified via digital decoding using \texttt{zxingcpp} after $10\times$ nearest-neighbor upscaling and four-module quiet-zone padding:
 	\begin{itemize}
 		\item \textbf{Centered Logo Perturbation}: Overlays a binarized, aspect-ratio-preserved visual logo at the center of the $69\times69$ matrix, iteratively scaling down when needed until payload decodability is confirmed by the decoder. This models real-world visual branding or central occlusion attacks applied to malicious or benign QR codes. Across all samples, logo overlays affected between 137 and 359 modules (mean 227.98, median 225.0), or 2.88\% to 7.54\% of the $69\times69$ grid (mean 4.79\%, median 4.73\%), as summarized in \autoref{tab:logo_perturbed_dataset}.
-		\begin{table}[t]
+		\begin{table}[htbp]
 			\centering
 			\caption{Logo perturbation summary statistics. All samples were decoded without fallback (100.0\% decodable, 0 fallbacks).}
 			\label{tab:logo_perturbed_dataset}
@@ -584,7 +587,7 @@ I am grateful to the members of the thesis defense panel for their time, constru
 		
 		\item \textbf{Codeword Noise Perturbation}: Targets encoding-region modules organized into 8-bit codewords across Reed--Solomon blocks, and inverts a fixed budget of 52 codewords (13 per block; 416 modules total) per sample under decoder verification. Under ISO/IEC 18004 for Version 13-L (532 total codewords; 428 data and 104 error correction codewords with $p = 0$), 52 codewords corresponds to $t \le 52$ under $e + 2t \le d - p$ (at $e=0$), representing 9.77\% of total codewords (12.15\% of data codewords, or 8.74\% of all 4,761 grid modules), as reported in \autoref{tab:noise_perturbed_dataset}.
 		
-		\begin{table}[t]
+		\begin{table}[htbp]
 			\centering
 			\caption{Codeword noise perturbation summary statistics. All metrics are identical across both classes, and samples were decoded without fallback (100.0\% decodable, 0 fallbacks).}
 			\label{tab:noise_perturbed_dataset}
@@ -616,42 +619,42 @@ I am grateful to the members of the thesis defense panel for their time, constru
 	
 	\subsection{Centered Logo Perturbation (\texttt{LOGO})}
 		Under centered brand-logo overlays, all three architectures maintain high overall discriminative capability, though each experiences a statistically significant shift in error distribution relative to clean inputs (\autoref{tab:dl_logo_class_mets} and \autoref{tab:dl_logo_statsig}).
-		\begin{table}[!t]
+		\begin{table}[htbp]
 			\centering
 			\caption{Deep Learning Classification Metrics Under Centered Logo Perturbation (\texttt{LOGO}, 10-Fold Mean)}
 			\label{tab:dl_logo_class_mets}
-			\resizebox{\textwidth}{!}{
-				\begin{tabular}{llccccc}
-					\toprule
-					\textbf{Architecture} & \textbf{Condition} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{ROC-AUC} \\
-					\midrule
-					ResNet-18 & Clean & 81.32\% & 0.8335 & 0.7864 & 0.8069 & 0.9018 \\
-					ResNet-18 & LOGO & 79.29\% & 0.7764 & 0.8298 & 0.7998 & 0.8871 \\
-					\addlinespace
-					MobileNetV2 & Clean & 81.22\% & 0.8286 & 0.7894 & 0.8072 & 0.8995 \\
-					MobileNetV2 & LOGO & 79.83\% & 0.7801 & 0.8362 & 0.8055 & 0.8895 \\
-					\addlinespace
-					ViT-Base/16 & Clean & 80.77\% & 0.8266 & 0.7784 & 0.8015 & 0.8921 \\
-					ViT-Base/16 & LOGO & 79.65\% & 0.7698 & 0.8467 & 0.8060 & 0.8882 \\
-					\bottomrule
-				\end{tabular}
-			}
+			\footnotesize
+			\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l c c c c c @{}}
+				\toprule
+				\textbf{Architecture} & \textbf{Condition} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{ROC-AUC} \\
+				\midrule
+				ResNet-18 & Clean & 81.32\% & 0.8335 & 0.7864 & 0.8069 & 0.9018 \\
+				ResNet-18 & \texttt{LOGO} & 79.29\% & 0.7764 & 0.8298 & 0.7998 & 0.8871 \\
+				\addlinespace
+				MobileNetV2 & Clean & 81.22\% & 0.8286 & 0.7894 & 0.8072 & 0.8995 \\
+				MobileNetV2 & \texttt{LOGO} & 79.83\% & 0.7801 & 0.8362 & 0.8055 & 0.8895 \\
+				\addlinespace
+				ViT-Base/16 & Clean & 80.77\% & 0.8266 & 0.7784 & 0.8015 & 0.8921 \\
+				ViT-Base/16 & \texttt{LOGO} & 79.65\% & 0.7698 & 0.8467 & 0.8060 & 0.8882 \\
+				\bottomrule
+			\end{tabular*}
 		\end{table}
-		\begin{table}[!t]
+		\begin{table}[htbp]
 			\centering
 			\caption{Deep Learning Accuracy and Statistical Significance Under Centered Logo Perturbation}
 			\label{tab:dl_logo_statsig}
-			\resizebox{\textwidth}{!}{
-				\begin{tabular}{lccccccc}
-					\toprule
-					\textbf{Architecture} & \textbf{Clean Acc} & \textbf{\texttt{LOGO} Acc} & \textbf{Acc. Drop} & \textbf{Acc. Retention} & \textbf{Wilcoxon $p$} & \textbf{McNemar $n_{10} / n_{01}$} & \textbf{McNemar $p$} \\
-					\midrule
-					ResNet-18   & $81.32\%^{\mathrm{a}}$ & $79.29\%^{\mathrm{b}}$ & $+2.02\%$ & $97.51\%$ & $0.0020$ & $524 / 322$ & $4.83 \times 10^{-12}$ \\
-					MobileNetV2 & $81.22\%^{\mathrm{a}}$ & $79.83\%^{\mathrm{b}}$ & $+1.38\%$ & $98.30\%$ & $0.0137$ & $445 / 307$ & $5.86 \times 10^{-7}$ \\
-					ViT-Base/16 & $80.77\%^{\mathrm{a}}$ & $79.65\%^{\mathrm{b}}$ & $+1.12\%$ & $98.61\%$ & $0.0156$ & $459 / 347$ & $9.24 \times 10^{-5}$ \\
-					\bottomrule
-				\end{tabular}
-			}
+			\footnotesize
+			\setlength{\tabcolsep}{0pt}
+			\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l c c c c c c c @{}}
+				\toprule
+				\textbf{Architecture} & \textbf{Clean Acc} & \textbf{\texttt{LOGO} Acc} & \textbf{Acc. Drop} & \textbf{Acc. Retention} & \textbf{Wilcoxon $p$} & \textbf{McNemar $n_{10} / n_{01}$} & \textbf{McNemar $p$} \\
+				\midrule
+				ResNet-18   & $81.32\%^{\mathrm{a}}$ & $79.29\%^{\mathrm{b}}$ & $+2.02\%$ & $97.51\%$ & $0.0020$ & $524 / 322$ & $4.83 \times 10^{-12}$ \\
+				MobileNetV2 & $81.22\%^{\mathrm{a}}$ & $79.83\%^{\mathrm{b}}$ & $+1.38\%$ & $98.30\%$ & $0.0137$ & $445 / 307$ & $5.86 \times 10^{-7}$ \\
+				ViT-Base/16 & $80.77\%^{\mathrm{a}}$ & $79.65\%^{\mathrm{b}}$ & $+1.12\%$ & $98.61\%$ & $0.0156$ & $459 / 347$ & $9.24 \times 10^{-5}$ \\
+				\bottomrule
+			\end{tabular*}
+			\vspace{2pt}
 			\parbox{\textwidth}{\scriptsize \textit{Note:} Within each row, Clean and \texttt{LOGO} accuracies with dissimilar superscript letters ($\mathrm{a, b}$) differ significantly at $\alpha = 0.05$ according to both the paired Wilcoxon signed-rank test and McNemar's test ($n_{10}$: Clean correct, \texttt{LOGO} incorrect; $n_{01}$: Clean incorrect, \texttt{LOGO} correct).}
 		\end{table}
 		
@@ -661,42 +664,42 @@ I am grateful to the members of the thesis defense panel for their time, constru
 		
 	\subsection{Codeword Noise Perturbation (\texttt{NOISE})}
 		Distributed 52-codeword (416-module) inversions show stronger degradation than centered logos across all three architectures, with Wilcoxon $p = 0.0020$ across every model (see \autoref{tab:dl_noise_class_mets} and \autoref{tab:dl_noise_statsig}).
-		\begin{table}[!t]
+		\begin{table}[htbp]
 			\centering
 			\caption{Deep Learning Classification Metrics Under Codeword Noise Perturbation (\texttt{NOISE}, 10-Fold Mean)}
 			\label{tab:dl_noise_class_mets}
-			\resizebox{\textwidth}{!}{
-				\begin{tabular}{llccccc}
-					\toprule
-					\textbf{Architecture} & \textbf{Condition} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{ROC-AUC} \\
-					\midrule
-					ResNet-18   & Clean & 81.32\% & 0.8335 & 0.7864 & 0.8069 & 0.9018 \\
-					ResNet-18   & NOISE & 75.55\% & 0.7202 & 0.8579 & 0.7790 & 0.8696 \\
-					\addlinespace
-					MobileNetV2 & Clean & 81.22\% & 0.8286 & 0.7894 & 0.8072 & 0.8995 \\
-					MobileNetV2 & NOISE & 77.77\% & 0.7609 & 0.8155 & 0.7857 & 0.8726 \\
-					\addlinespace
-					ViT-Base/16 & Clean & 80.77\% & 0.8266 & 0.7784 & 0.8015 & 0.8921 \\
-					ViT-Base/16 & NOISE & 70.94\% & 0.6522 & 0.9004 & 0.7560 & 0.8491 \\
-					\bottomrule
-				\end{tabular}
-			}
+			\footnotesize
+			\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l c c c c c @{}}
+				\toprule
+				\textbf{Architecture} & \textbf{Condition} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{ROC-AUC} \\
+				\midrule
+				ResNet-18   & Clean & 81.32\% & 0.8335 & 0.7864 & 0.8069 & 0.9018 \\
+				ResNet-18   & \texttt{NOISE} & 75.55\% & 0.7202 & 0.8579 & 0.7790 & 0.8696 \\
+				\addlinespace
+				MobileNetV2 & Clean & 81.22\% & 0.8286 & 0.7894 & 0.8072 & 0.8995 \\
+				MobileNetV2 & \texttt{NOISE} & 77.77\% & 0.7609 & 0.8155 & 0.7857 & 0.8726 \\
+				\addlinespace
+				ViT-Base/16 & Clean & 80.77\% & 0.8266 & 0.7784 & 0.8015 & 0.8921 \\
+				ViT-Base/16 & \texttt{NOISE} & 70.94\% & 0.6522 & 0.9004 & 0.7560 & 0.8491 \\
+				\bottomrule
+			\end{tabular*}
 		\end{table}
-		\begin{table}[!t]
+		\begin{table}[htbp]
 			\centering
 			\caption{Deep Learning Accuracy and Statistical Significance Under Codeword Noise Perturbation}
 			\label{tab:dl_noise_statsig}
-			\resizebox{\textwidth}{!}{
-				\begin{tabular}{lccccccc}
-					\toprule
-					\textbf{Architecture} & \textbf{Clean Acc} & \textbf{\texttt{NOISE} Acc} & \textbf{Acc. Drop} & \textbf{Acc. Retention} & \textbf{Wilcoxon $p$} & \textbf{McNemar $n_{10} / n_{01}$} & \textbf{McNemar $p$} \\
-					\midrule
-					ResNet-18   & $81.32\%^{\mathrm{a}}$ & $75.55\%^{\mathrm{b}}$ & $+5.77\%$ & $92.91\%$ & $0.0020$ & $1,098 / 522$ & $2.68 \times 10^{-46}$ \\
-					MobileNetV2 & $81.22\%^{\mathrm{a}}$ & $77.77\%^{\mathrm{b}}$ & $+3.44\%$ & $95.76\%$ & $0.0020$ & $754 / 410$     & $8.87 \times 10^{-24}$ \\
-					ViT-Base/16 & $80.77\%^{\mathrm{a}}$ & $70.94\%^{\mathrm{b}}$ & $+9.83\%$ & $87.83\%$ & $0.0020$ & $1,687 / 705$ & $1.72 \times 10^{-89}$ \\
-					\bottomrule
-				\end{tabular}
-			}
+			\footnotesize
+			\setlength{\tabcolsep}{0pt}
+			\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l c c c c c c c @{}}
+				\toprule
+				\textbf{Architecture} & \textbf{Clean Acc} & \textbf{\texttt{NOISE} Acc} & \textbf{Acc. Drop} & \textbf{Acc. Retention} & \textbf{Wilcoxon $p$} & \textbf{McNemar $n_{10} / n_{01}$} & \textbf{McNemar $p$} \\
+				\midrule
+				ResNet-18   & $81.32\%^{\mathrm{a}}$ & $75.55\%^{\mathrm{b}}$ & $+5.77\%$ & $92.91\%$ & $0.0020$ & $1,098 / 522$ & $2.68 \times 10^{-46}$ \\
+				MobileNetV2 & $81.22\%^{\mathrm{a}}$ & $77.77\%^{\mathrm{b}}$ & $+3.44\%$ & $95.76\%$ & $0.0020$ & $754 / 410$     & $8.87 \times 10^{-24}$ \\
+				ViT-Base/16 & $80.77\%^{\mathrm{a}}$ & $70.94\%^{\mathrm{b}}$ & $+9.83\%$ & $87.83\%$ & $0.0020$ & $1,687 / 705$ & $1.72 \times 10^{-89}$ \\
+				\bottomrule
+			\end{tabular*}
+			\vspace{2pt}
 			\parbox{\textwidth}{\scriptsize \textit{Note:} Within each row, Clean and \texttt{NOISE} accuracies with dissimilar superscript letters ($\mathrm{a, b}$) differ significantly at $\alpha = 0.05$ according to both the paired Wilcoxon signed-rank test and McNemar's test ($n_{10}$: Clean correct, \texttt{NOISE} incorrect; $n_{01}$: Clean incorrect, \texttt{NOISE} correct).}
 		\end{table}
 		
@@ -710,38 +713,38 @@ I am grateful to the members of the thesis defense panel for their time, constru
 				alongside predicted probability confidence (see \autoref{fig:resnet18_probability_distribution} for 	\texttt{ResNet-18}, \autoref{fig:mobilenetV2_probability_distribution} for \texttt{MobileNetV2}, and \autoref{fig:vitbase16_probability_distribution} for \texttt{ViT-Base/16})
 			\fi
 			clarify why Recall increases while Precision and Accuracy decline. Visual disruptions, whether \texttt{LOGO} or \texttt{NOISE}, introduce high-frequency visual modifications that shift benign probability densities rightward (FP rising by +474 in \texttt{MobileNetV2}, +932 in \texttt{ResNet-18}, and +1,590 in \texttt{ViT-Base/16} under \texttt{NOISE}).
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{resnet18_noise-logo_confusion_matrix.png}
 				\caption{ResNet-18 Confusion Matrices}
 				\label{fig:resnet18_confusion_matrices}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{mobilenetv2_noise-logo_confusion_matrix.png}
 				\caption{MobileNetV2 Confusion Matrices}
 				\label{fig:mobilenetV2_confusion_matrices}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{vit-base16_noise-logo_confusion_matrix.png}
 				\caption{ViT-Base/16 Confusion Matrices}
 				\label{fig:vitbase16_confusion_matrices}
 			\end{figure}
 			\iffalse
-				\begin{figure}[ht]
+				\begin{figure}[htbp]
 					\centering
 					\includegraphics[width=\columnwidth]{resnet18_probability_distribution.png}
 					\caption{ResNet-18 Probability Distributions}
 					\label{fig:resnet18_probability_distribution}
 				\end{figure}
-				\begin{figure}[ht]
+				\begin{figure}[htbp]
 					\centering
 					\includegraphics[width=\columnwidth]{mobilenetv2_probability_distribution.png}
 					\caption{MobileNetV2 Probability Distributions}
 					\label{fig:mobilenetV2_probability_distribution}
 				\end{figure}
-				\begin{figure}[ht]
+				\begin{figure}[htbp]
 					\centering
 					\includegraphics[width=\columnwidth]{vit-base16_probability_distribution.png}
 					\caption{ViT-Base/16 Probability Distributions}
@@ -764,37 +767,37 @@ I am grateful to the members of the thesis defense panel for their time, constru
 	\subsection{Centered Logo Perturbation (\texttt{LOGO}) Leaderboard}
 		Under centered logo perturbation, the tree-based ensemble baselines achieve the highest perturbed accuracy and lowest degradation across all nine classifiers (\autoref{tab:clean_logo_robustness} and \autoref{tab:f1_roc_auc_logo}; see \autoref{fig:logo_cross_model_comparison} for cross-model accuracy comparisons).
 		
-		\begin{table}[!t]
+		\begin{table}[htbp]
 			\centering
 			\caption{Comparison of Clean and \texttt{LOGO} Accuracies, Robustness Metrics, and Significance Tests (\texttt{LOGO}, $N=9,987$)}
 			\label{tab:clean_logo_robustness}
-			\resizebox{\textwidth}{!}{
-				\begin{tabular}{r l r r r r r r}
-					\toprule
-					\textbf{Rank} & \textbf{Model} & \textbf{Clean Acc} & \textbf{\texttt{LOGO} Acc} & \textbf{Acc. Drop} & \textbf{Acc. Retention} & \textbf{Wilcoxon $p$} & \textbf{McNemar $p$} \\
-					\midrule
-					1 & XGBoost & $83.73\%^{\mathrm{a}}$ & $83.96\%^{\mathrm{a}}$ & $-0.23\%$ & $100.28\%$ & $0.4375$ & $0.1262$ \\
-					2 & LightGBM & $83.73\%^{\mathrm{a}}$ & $83.76\%^{\mathrm{a}}$ & $-0.03\%$ & $100.04\%$ & $0.7500$ & $0.8939$ \\
-					3 & Random Forest & $80.78\%^{\mathrm{a}}$ & $81.10\%^{\mathrm{a}}$ & $-0.32\%$ & $100.40\%$ & $0.4336$ & $0.2743$ \\
-					4 & MobileNetV2 & $81.22\%^{\mathrm{a}}$ & $79.83\%^{\mathrm{b}}$ & $+1.38\%$ & $98.30\%$ & $0.0137$ & $5.86 \times 10^{-7}$ \\
-					5 & ViT-Base/16 & $80.77\%^{\mathrm{a}}$ & $79.65\%^{\mathrm{b}}$ & $+1.12\%$ & $98.61\%$ & $0.0156$ & $9.24 \times 10^{-5}$ \\
-					6 & ResNet-18 & $81.32\%^{\mathrm{a}}$ & $79.29\%^{\mathrm{b}}$ & $+2.02\%$ & $97.51\%$ & $0.0020$ & $4.83 \times 10^{-12}$ \\
-					7 & Logistic Regression & $80.16\%^{\mathrm{a}}$ & $78.07\%^{\mathrm{b}}$ & $+2.09\%$ & $97.39\%$ & $0.0020$ & $2.84 \times 10^{-11}$ \\
-					8 & Decision Tree & $76.64\%^{\mathrm{a}}$ & $76.64\%^{\mathrm{a}}$ & $0.00\%$ & $100.00\%$ & $1.0000$ & $1.0000$ \\
-					9 & Gaussian Naive Bayes & $64.10\%^{\mathrm{a}}$ & $52.14\%^{\mathrm{b}}$ & $+11.97\%$ & $81.33\%$ & $0.0020$ & $1.57 \times 10^{-46}$ \\
-					\bottomrule
-				\end{tabular}
-			}
-			\parbox{\columnwidth}{\scriptsize \textit{Note:} Within each row, Clean and \texttt{LOGO} accuracies with dissimilar superscript letters ($\mathrm{a, b}$) differ significantly at $\alpha = 0.05$ according to both the paired Wilcoxon signed-rank test and McNemar's test.}
+			\footnotesize
+			\setlength{\tabcolsep}{4pt}
+			\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} r l r r r r r r @{}}
+				\toprule
+				\textbf{Rank} & \textbf{Model} & \textbf{Clean Acc} & \textbf{\texttt{LOGO} Acc} & \textbf{Acc. Drop} & \textbf{Acc. Retention} & \textbf{Wilcoxon $p$} & \textbf{McNemar $p$} \\
+				\midrule
+				1 & XGBoost & $83.73\%^{\mathrm{a}}$ & $83.96\%^{\mathrm{a}}$ & $-0.23\%$ & $100.28\%$ & $0.4375$ & $0.1262$ \\
+				2 & LightGBM & $83.73\%^{\mathrm{a}}$ & $83.76\%^{\mathrm{a}}$ & $-0.03\%$ & $100.04\%$ & $0.7500$ & $0.8939$ \\
+				3 & Random Forest & $80.78\%^{\mathrm{a}}$ & $81.10\%^{\mathrm{a}}$ & $-0.32\%$ & $100.40\%$ & $0.4336$ & $0.2743$ \\
+				4 & MobileNetV2 & $81.22\%^{\mathrm{a}}$ & $79.83\%^{\mathrm{b}}$ & $+1.38\%$ & $98.30\%$ & $0.0137$ & $5.86 \times 10^{-7}$ \\
+				5 & ViT-Base/16 & $80.77\%^{\mathrm{a}}$ & $79.65\%^{\mathrm{b}}$ & $+1.12\%$ & $98.61\%$ & $0.0156$ & $9.24 \times 10^{-5}$ \\
+				6 & ResNet-18 & $81.32\%^{\mathrm{a}}$ & $79.29\%^{\mathrm{b}}$ & $+2.02\%$ & $97.51\%$ & $0.0020$ & $4.83 \times 10^{-12}$ \\
+				7 & Logistic Regression & $80.16\%^{\mathrm{a}}$ & $78.07\%^{\mathrm{b}}$ & $+2.09\%$ & $97.39\%$ & $0.0020$ & $2.84 \times 10^{-11}$ \\
+				8 & Decision Tree & $76.64\%^{\mathrm{a}}$ & $76.64\%^{\mathrm{a}}$ & $0.00\%$ & $100.00\%$ & $1.0000$ & $1.0000$ \\
+				9 & Gaussian Naive Bayes & $64.10\%^{\mathrm{a}}$ & $52.14\%^{\mathrm{b}}$ & $+11.97\%$ & $81.33\%$ & $0.0020$ & $1.57 \times 10^{-46}$ \\
+				\bottomrule
+			\end{tabular*}
+			\vspace{2pt}
+			\parbox{\textwidth}{\scriptsize \textit{Note:} Within each row, Clean and \texttt{LOGO} accuracies with dissimilar superscript letters ($\mathrm{a, b}$) differ significantly at $\alpha = 0.05$ according to both the paired Wilcoxon signed-rank test and McNemar's test.}
 		\end{table}
 		
-		\begin{table}[!t]
+		\begin{table}[htbp]
 			\centering
 			\caption{Other Robustness Indicators Under Centered Logo Perturbation (\texttt{LOGO})}
 			\label{tab:f1_roc_auc_logo}
 			\footnotesize
-			\setlength{\tabcolsep}{3.5pt}
-			\begin{tabular}{r l r r r r}
+			\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} r l r r r r @{}}
 				\toprule
 				\textbf{Rank} & \textbf{Model} & \textbf{Clean F1} & \textbf{\texttt{LOGO} F1} & \textbf{Clean ROC-AUC} & \textbf{\texttt{LOGO} ROC-AUC} \\
 				\midrule
@@ -808,10 +811,10 @@ I am grateful to the members of the thesis defense panel for their time, constru
 				8 & Decision Tree & 0.7745 & 0.7745 & 0.8275 & 0.8266 \\
 				9 & Gaussian Naive Bayes & 0.4692 & 0.6513 & 0.6745 & 0.5228 \\
 				\bottomrule
-			\end{tabular}
+			\end{tabular*}
 		\end{table}
 		
-		\begin{figure}[ht]
+		\begin{figure}[htbp]
 			\centering
 			\includegraphics[width=\columnwidth]{logo_cross_model_comparison.png}
 			\caption{Comparison of clean and centered-logo (\texttt{LOGO}) classification accuracy across all nine models ranked by \texttt{LOGO} accuracy (10-fold stratified CV, $N=9,987$).}
@@ -825,37 +828,37 @@ I am grateful to the members of the thesis defense panel for their time, constru
 	\subsection{Codeword Noise Perturbation (\texttt{NOISE}) Leaderboard}
 		Under distributed 52-codeword (416-module) noise, every model suffers statistically significant intra-model degradation ($p = 0.0020$ on Wilcoxon tests; $p \le 8.87 \times 10^{-24}$ on McNemar's tests), and the relative ranking between convolutional networks and classical baselines reverses (\autoref{tab:clean_noise_robustness} and \autoref{tab:f1_roc_auc_noise}; see \autoref{fig:noise_cross_model_comparison}).
 		
-		\begin{table}[!t]
+		\begin{table}[htbp]
 			\centering
 			\caption{Comparison of Clean and \texttt{NOISE} Accuracies, Robustness Metrics, and Significance Tests (\texttt{NOISE}, $N=9,987$)}
 			\label{tab:clean_noise_robustness}
-			\resizebox{\textwidth}{!}{
-				\begin{tabular}{r l r r r r r r}
-					\toprule
-					\textbf{Rank} & \textbf{Model} & \textbf{Clean Acc} & \textbf{\texttt{NOISE} Acc} & \textbf{Acc. Drop} & \textbf{Acc. Retention} & \textbf{Wilcoxon $p$} & \textbf{McNemar $p$} \\
-					\midrule
-					1 & MobileNetV2 & $81.22\%^{\mathrm{a}}$ & $77.77\%^{\mathrm{b}}$ & $+3.44\%$ & $95.76\%$ & $0.0020$ & $8.87 \times 10^{-24}$ \\
-					2 & ResNet-18 & $81.32\%^{\mathrm{a}}$ & $75.55\%^{\mathrm{b}}$ & $+5.77\%$ & $92.91\%$ & $0.0020$ & $2.68 \times 10^{-46}$ \\
-					3 & XGBoost & $83.73\%^{\mathrm{a}}$ & $74.27\%^{\mathrm{b}}$ & $+9.46\%$ & $88.70\%$ & $0.0020$ & $2.01 \times 10^{-97}$ \\
-					4 & ViT-Base/16 & $80.77\%^{\mathrm{a}}$ & $70.94\%^{\mathrm{b}}$ & $+9.83\%$ & $87.83\%$ & $0.0020$ & $1.72 \times 10^{-89}$ \\
-					5 & Logistic Regression & $80.16\%^{\mathrm{a}}$ & $70.32\%^{\mathrm{b}}$ & $+9.84\%$ & $87.72\%$ & $0.0020$ & $1.13 \times 10^{-90}$ \\
-					6 & LightGBM & $83.73\%^{\mathrm{a}}$ & $69.61\%^{\mathrm{b}}$ & $+14.12\%$ & $83.14\%$ & $0.0020$ & $1.23 \times 10^{-162}$ \\
-					7 & Random Forest & $80.78\%^{\mathrm{a}}$ & $69.16\%^{\mathrm{b}}$ & $+11.63\%$ & $85.61\%$ & $0.0020$ & $4.76 \times 10^{-95}$ \\
-					8 & Decision Tree & $76.64\%^{\mathrm{a}}$ & $68.68\%^{\mathrm{b}}$ & $+7.96\%$ & $89.61\%$ & $0.0020$ & $3.63 \times 10^{-90}$ \\
-					9 & Gaussian Naive Bayes & $64.10\%^{\mathrm{a}}$ & $49.88\%^{\mathrm{b}}$ & $+14.22\%$ & $77.82\%$ & $0.0020$ & $2.81 \times 10^{-55}$ \\
-					\bottomrule
-				\end{tabular}
-			}
-			\parbox{\columnwidth}{\scriptsize \textit{Note:} Within each row, Clean and \texttt{NOISE} accuracies with dissimilar superscript letters ($\mathrm{a, b}$) differ significantly at $\alpha = 0.05$ according to both the paired Wilcoxon signed-rank test and McNemar's test.}
+			\footnotesize
+			\setlength{\tabcolsep}{4pt}
+			\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} r l r r r r r r @{}}
+				\toprule
+				\textbf{Rank} & \textbf{Model} & \textbf{Clean Acc} & \textbf{\texttt{NOISE} Acc} & \textbf{Acc. Drop} & \textbf{Acc. Retention} & \textbf{Wilcoxon $p$} & \textbf{McNemar $p$} \\
+				\midrule
+				1 & MobileNetV2 & $81.22\%^{\mathrm{a}}$ & $77.77\%^{\mathrm{b}}$ & $+3.44\%$ & $95.76\%$ & $0.0020$ & $8.87 \times 10^{-24}$ \\
+				2 & ResNet-18 & $81.32\%^{\mathrm{a}}$ & $75.55\%^{\mathrm{b}}$ & $+5.77\%$ & $92.91\%$ & $0.0020$ & $2.68 \times 10^{-46}$ \\
+				3 & XGBoost & $83.73\%^{\mathrm{a}}$ & $74.27\%^{\mathrm{b}}$ & $+9.46\%$ & $88.70\%$ & $0.0020$ & $2.01 \times 10^{-97}$ \\
+				4 & ViT-Base/16 & $80.77\%^{\mathrm{a}}$ & $70.94\%^{\mathrm{b}}$ & $+9.83\%$ & $87.83\%$ & $0.0020$ & $1.72 \times 10^{-89}$ \\
+				5 & Logistic Regression & $80.16\%^{\mathrm{a}}$ & $70.32\%^{\mathrm{b}}$ & $+9.84\%$ & $87.72\%$ & $0.0020$ & $1.13 \times 10^{-90}$ \\
+				6 & LightGBM & $83.73\%^{\mathrm{a}}$ & $69.61\%^{\mathrm{b}}$ & $+14.12\%$ & $83.14\%$ & $0.0020$ & $1.23 \times 10^{-162}$ \\
+				7 & Random Forest & $80.78\%^{\mathrm{a}}$ & $69.16\%^{\mathrm{b}}$ & $+11.63\%$ & $85.61\%$ & $0.0020$ & $4.76 \times 10^{-95}$ \\
+				8 & Decision Tree & $76.64\%^{\mathrm{a}}$ & $68.68\%^{\mathrm{b}}$ & $+7.96\%$ & $89.61\%$ & $0.0020$ & $3.63 \times 10^{-90}$ \\
+				9 & Gaussian Naive Bayes & $64.10\%^{\mathrm{a}}$ & $49.88\%^{\mathrm{b}}$ & $+14.22\%$ & $77.82\%$ & $0.0020$ & $2.81 \times 10^{-55}$ \\
+				\bottomrule
+			\end{tabular*}
+			\vspace{2pt}
+			\parbox{\textwidth}{\scriptsize \textit{Note:} Within each row, Clean and \texttt{NOISE} accuracies with dissimilar superscript letters ($\mathrm{a, b}$) differ significantly at $\alpha = 0.05$ according to both the paired Wilcoxon signed-rank test and McNemar's test.}
 		\end{table}
 		
-		\begin{table}[!t]
+		\begin{table}[htbp]
 			\centering
 			\caption{Other Robustness Indicators Under Codeword Noise Perturbation (\texttt{NOISE})}
 			\label{tab:f1_roc_auc_noise}
 			\footnotesize
-			\setlength{\tabcolsep}{3.5pt}
-			\begin{tabular}{r l r r r r}
+			\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} r l r r r r @{}}
 				\toprule
 				\textbf{Rank} & \textbf{Model} & \textbf{Clean F1} & \textbf{\texttt{NOISE} F1} & \textbf{Clean ROC-AUC} & \textbf{\texttt{NOISE} ROC-AUC} \\
 				\midrule
@@ -869,10 +872,10 @@ I am grateful to the members of the thesis defense panel for their time, constru
 				8 & Decision Tree & 0.7745 & 0.7208 & 0.8275 & 0.7671 \\
 				9 & Gaussian Naive Bayes & 0.4692 & 0.6656 & 0.6745 & 0.5000 \\
 				\bottomrule
-			\end{tabular}
+			\end{tabular*}
 		\end{table}
 		
-		\begin{figure}[ht]
+		\begin{figure}[htbp]
 			\centering
 			\includegraphics[width=\columnwidth]{noise_cross_model_comparison.png}
 			\caption{Comparison of clean and codeword-noise (\texttt{NOISE}) classification accuracy across all nine models ranked by \texttt{NOISE} accuracy (10-fold stratified CV, $N=9,987$).}
@@ -896,7 +899,7 @@ I am grateful to the members of the thesis defense panel for their time, constru
 	\label{sec:xai_analysis}
 	Model-appropriate Explainable AI (XAI) techniques were applied across all evaluated architectures to examine \textit{where} classifiers attend within the Version 13 QR matrix and how spatial attributions shift under centered-logo (\texttt{LOGO}) and codeword-noise (\texttt{NOISE}) perturbations. For \texttt{SHAP}-compatible classical models (\texttt{XGBoost}, \texttt{LightGBM}, \texttt{Decision Tree}, \texttt{Random Forest}, and \texttt{Logistic Regression}), \texttt{SHAP} attribution serves as the primary analytical lens, supported by white-box structural diagnostics as supplementary detail. For \texttt{Gaussian Naive Bayes}, exact class-conditional mean difference inspection is used directly in place of \texttt{SHAP}. For deep learning architectures, \texttt{Grad-CAM} was applied to the final convolutional layers of \texttt{ResNet-18} and \texttt{MobileNetV2}, and \texttt{Attention Rollout} was aggregated across self-attention heads for \texttt{ViT-Base/16}. To isolate decision-flip behavior without label leakage, attribution shifts were further stratified by each model's clean-predicted class (Clean-Predicted Benign vs.\ Clean-Predicted Phishing). \autoref{tab:xai_spatial_shifts} summarizes the XAI methods and qualitative spatial shift patterns across paradigms.
 	
-	\begin{table}[!t]
+	\begin{table}[htbp]
 		\centering
 		\caption{Explainability (XAI) Lenses and Spatial Shift Summary Across \texttt{LOGO} and \texttt{NOISE} Perturbations}
 		\label{tab:xai_spatial_shifts}
@@ -906,11 +909,11 @@ I am grateful to the members of the thesis defense panel for their time, constru
 			\toprule
 			\textbf{Model / Family} & \textbf{Primary XAI Lens} & \textbf{Supplementary / Alt. XAI} & \textbf{Visual \texttt{LOGO} Shift (Perturbed $-$ Clean)} & \textbf{Visual \texttt{NOISE} Shift (Perturbed $-$ Clean)} \\
 			\midrule
-			\texttt{XGBoost} & TreeSHAP (Mean $|$SHAP$|$) & Split-importance structure & Nearly blank shift map; minimal localized shifts outside core splits & Scattered green (hijacked) shifts across encoding coordinates, especially in $\hat{y}_{\text{clean}}=0$ \\
-			\texttt{LightGBM} & TreeSHAP (Mean $|$SHAP$|$) & Split-importance structure & Nearly blank shift map across both $\hat{y}_{\text{clean}}=0$ and $\hat{y}_{\text{clean}}=1$, with minimal central green speckles & Scattered green (hijacked) and purple (suppressed) speckles across encoding and right-region modules across both clean-predicted strata \\
-			\texttt{Decision Tree} & TreeSHAP ($|$SHAP$|$) & Depth-3 decision split tree ($\le 0.5$) & Unchanged split-path routing outside the central logo zone & Direct bit inversions alter split routing across branches \\
-			\texttt{Random Forest} & TreeSHAP (Mean $|$SHAP$|$) & Ensemble split dispersion & Faint, isolated central speckles; negligible shift overall & Faint green (hijacked) and purple (suppressed) speckles dispersed across encoding and right-margin coordinates \\
-			\texttt{Logistic Regression} & Linear SHAP ($|$SHAP$|$) & Learned coefficient weights (Red/Blue) & Modest occlusion of centrally weighted encoding modules & Broad cumulative shifts across inverted encoding modules (Red/Blue) \\
+			\texttt{XGBoost} & TreeSHAP (Mean $|\text{SHAP}|$) & Split-importance structure & Nearly blank shift map; minimal localized shifts outside core splits & Scattered green (hijacked) shifts across encoding coordinates, especially in $\hat{y}_{\text{clean}}=0$ \\
+			\texttt{LightGBM} & TreeSHAP (Mean $|\text{SHAP}|$) & Split-importance structure & Nearly blank shift map across both $\hat{y}_{\text{clean}}=0$ and $\hat{y}_{\text{clean}}=1$, with minimal central green speckles & Scattered green (hijacked) and purple (suppressed) speckles across encoding and right-region modules across both clean-predicted strata \\
+			\texttt{Decision Tree} & TreeSHAP (Mean $|\text{SHAP}|$) & Depth-3 decision split tree ($\le 0.5$) & Unchanged split-path routing outside the central logo zone & Direct bit inversions alter split routing across branches \\
+			\texttt{Random Forest} & TreeSHAP (Mean $|\text{SHAP}|$) & Ensemble split dispersion & Faint, isolated central speckles; negligible shift overall & Faint green (hijacked) and purple (suppressed) speckles dispersed across encoding and right-margin coordinates \\
+			\texttt{Logistic Regression} & LinearSHAP (Mean $|\text{SHAP}|$) & Learned coefficient weights (Red/Blue) & Modest occlusion of centrally weighted encoding modules & Broad cumulative shifts across inverted encoding modules (Red/Blue) \\
 			\texttt{Gaussian Naive Bayes} & Class-Conditional Mean Diff. & Per-coordinate likelihood ratio behavior & Strong likelihood saturation shifting benign mass toward Phishing & Complete posterior saturation classifying all inputs as Phishing \\
 			\texttt{ResNet-18} & Grad-CAM (Final Conv) & Stratified $\hat{y}_{\text{clean}}$ saliency maps & Prominent green (hijacked) central logo hotspot, especially in $\hat{y}_{\text{clean}}=0$ & Broad mid-right and central-right hijacking in $\hat{y}_{\text{clean}}=0$ \\
 			\texttt{MobileNetV2} & Grad-CAM (Final Conv) & Stratified $\hat{y}_{\text{clean}}$ saliency maps & Localized green shift along the upper-central logo perimeter & Faint, low-contrast distributed shifts across the grid \\
@@ -922,25 +925,25 @@ I am grateful to the members of the thesis defense panel for their time, constru
 	\subsection{Classical Machine Learning Attribution}
 		\begin{itemize}
 			\item \textbf{\texttt{XGBoost}}: Global \texttt{Mean |SHAP|} heatmaps (see \autoref{fig:logo_xgboost_global_mean_shap} and \autoref{fig:noise_xgboost_global_mean_shap}) show that \texttt{XGBoost} concentrates attribution on sparse, bright encoding coordinates situated outside the central alignment pattern while assigning zero importance to static finder and timing structures. Under \texttt{LOGO}, the $\text{Perturbed} - \text{Clean}$ shift panel remains almost entirely blank across both Clean-Predicted Benign and Clean-Predicted Phishing subsets (see \autoref{fig:logo_xgboost_predicted_class_shift}), visually confirming why centered logo overlays leave the \texttt{XGBoost} decision boundary almost undisturbed. Under \texttt{NOISE}, green (hijacked) speckles emerge across encoding coordinates---particularly within the Clean-Predicted Benign subset (see \autoref{fig:noise_xgboost_predicted_class_shift})---showing how scattered codeword inversions disrupt high-gain split features.
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_xgboost_global_shap_comparison.png}
 				\caption{\texttt{LOGO} XGBoost Global Mean SHAP}
 				\label{fig:logo_xgboost_global_mean_shap}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_xgboost_global_shap_comparison.png}
 				\caption{\texttt{NOISE} XGBoost Global Mean SHAP}
 				\label{fig:noise_xgboost_global_mean_shap}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_xgboost_clean_predicted_class_shap_shift.png}
 				\caption{\texttt{LOGO} XGBoost Predicted Class Shift}
 				\label{fig:logo_xgboost_predicted_class_shift}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_xgboost_clean_predicted_class_shap_shift.png}
 				\caption{\texttt{NOISE} XGBoost Predicted Class Shift}
@@ -948,25 +951,25 @@ I am grateful to the members of the thesis defense panel for their time, constru
 			\end{figure}
 			
 			\item \textbf{\texttt{LightGBM}}: Global \texttt{Mean |SHAP|} heatmaps (see \autoref{fig:logo_lightgbm_global_mean_shap} and \autoref{fig:noise_lightgbm_global_mean_shap}) show that \texttt{LightGBM} concentrates attribution on sparse, bright encoding coordinates outside the central zone while assigning negligible importance to static finder and timing patterns. Under \texttt{LOGO}, both the global shift map and the clean-predicted stratified maps remain almost blank---with faint green (hijacked) points near the center across the Clean-Predicted Benign and Clean-Predicted Phishing subsets (see \autoref{fig:logo_lightgbm_predicted_class_shift})---visually explaining why centered logos barely alter the predictions of \texttt{LightGBM}. Under \texttt{NOISE}, scattered green (hijacked) and purple (suppressed) speckles disperse across encoding and right-region coordinates in both Clean-Predicted Benign and Clean-Predicted Phishing strata (see \autoref{fig:noise_lightgbm_predicted_class_shift}), illustrating how codeword bit inversions disrupt high-gain leaf splits.
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_LightGBM_4_global_shap_comparison.png}
 				\caption{\texttt{LOGO} LightGBM Global Mean SHAP}
 				\label{fig:logo_lightgbm_global_mean_shap}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_LightGBM_4_global_shap_comparison.png}
 				\caption{\texttt{NOISE} LightGBM Global Mean SHAP}
 				\label{fig:noise_lightgbm_global_mean_shap}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_LightGBM_5_clean_predicted_class_shap_shift.png}
 				\caption{\texttt{LOGO} LightGBM Predicted Class Shift}
 				\label{fig:logo_lightgbm_predicted_class_shift}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_LightGBM_5_clean_predicted_class_shap_shift.png}
 				\caption{\texttt{NOISE} LightGBM Predicted Class Shift}
@@ -974,31 +977,31 @@ I am grateful to the members of the thesis defense panel for their time, constru
 			\end{figure}
 			
 			\item \textbf{\texttt{Decision Tree}}: Under \texttt{TreeSHAP}, attribution is concentrated on a handful of discrete split coordinates outside the central alignment region (see \autoref{fig:logo_decision_tree_global_mean_shap} and \autoref{fig:noise_decision_tree_global_mean_shap}). Under \texttt{LOGO}, the $\text{Perturbed} - \text{Clean}$ shift panels are completely blank across both Clean-Predicted Benign and Clean-Predicted Phishing subsets, visually demonstrating zero path disruption when only the center is occluded (see \autoref{fig:logo_decision_tree_predicted_class_shift}). Under \texttt{NOISE}, isolated green (hijacked) and purple (suppressed) coordinate shifts emerge in both clean-predicted subsets wherever bit inversions flip primary split modules and reroute samples across decision branches (see \autoref{fig:noise_decision_tree_predicted_class_shift}). The depth-3 global split tree (see \autoref{fig:decision_tree_whitebox_xai}) corroborates this behavior by showing sequential binary thresholds ($\le 0.5$) evaluated on discrete module indices ($x[36]$, $x[1032]$, $x[919]$, $x[1079]$, $x[1485]$, and $x[3066]$) situated outside the centered logo perturbation.
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_decision_tree_global_shap_comparison.png}
 				\caption{\texttt{LOGO} Decision Tree Global Mean SHAP}
 				\label{fig:logo_decision_tree_global_mean_shap}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_decision_tree_global_shap_comparison.png}
 				\caption{\texttt{NOISE} Decision Tree Global Mean SHAP}
 				\label{fig:noise_decision_tree_global_mean_shap}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_decision_tree_clean_predicted_class_shap_shift.png}
 				\caption{\texttt{LOGO} Decision Tree Predicted Class Shift}
 				\label{fig:logo_decision_tree_predicted_class_shift}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_decision_tree_clean_predicted_class_shap_shift.png}
 				\caption{\texttt{NOISE} Decision Tree Predicted Class Shift}
 				\label{fig:noise_decision_tree_predicted_class_shift}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{decision_tree_whitebox_xai.png}
 				\caption{Decision Tree White-Box XAI}
@@ -1006,25 +1009,25 @@ I am grateful to the members of the thesis defense panel for their time, constru
 			\end{figure}
 			
 			\item \textbf{\texttt{Random Forest}}: Because \texttt{Random Forest} distributes split decisions across an ensemble of decorrelated trees, its \texttt{Mean |SHAP|} maps display low-intensity, scattered speckles rather than concentrated hotspots (see \autoref{fig:logo_random_forest_global_mean_shap} and \autoref{fig:noise_random_forest_global_mean_shap}). Under \texttt{LOGO}, the shift map shows only faint, isolated central speckles, leaving ensemble predictions stable (see \autoref{fig:logo_random_forest_predicted_class_shift}). Under \texttt{NOISE}, faint green (hijacked) and purple (suppressed) speckles disperse widely across encoding and right-margin regions across both clean-predicted subsets (see \autoref{fig:noise_random_forest_predicted_class_shift}), reflecting cumulative drift across numerous weak tree splits.
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_random_forest_global_shap_comparison.png}
 				\caption{\texttt{LOGO} Random Forest Global Mean SHAP}
 				\label{fig:logo_random_forest_global_mean_shap}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_random_forest_global_shap_comparison.png}
 				\caption{\texttt{NOISE} Random Forest Global Mean SHAP}
 				\label{fig:noise_random_forest_global_mean_shap}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_random_forest_clean_predicted_class_shap_shift.png}
 				\caption{\texttt{LOGO} Random Forest Predicted Class Shift}
 				\label{fig:logo_random_forest_predicted_class_shift}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_random_forest_clean_predicted_class_shap_shift.png}
 				\caption{\texttt{NOISE} Random Forest Predicted Class Shift}
@@ -1032,31 +1035,31 @@ I am grateful to the members of the thesis defense panel for their time, constru
 			\end{figure}
 			
 			\item \textbf{\texttt{Logistic Regression}}: Under the \texttt{LinearSHAP} formulation, each module's attribution scales directly with its learned linear weight and deviation from the clean feature mean (see \autoref{fig:logo_logistic_regression_global_mean_shap} and \autoref{fig:noise_logistic_regression_global_mean_shap}). Under \texttt{LOGO}, the $\text{Perturbed} - \text{Clean}$ shift map shows faint green (hijacked) speckles confined to the central logo zone within the Clean-Predicted Benign subset---explaining the modest rise in false positives---while Clean-Predicted Phishing attributions remain visually unchanged (see \autoref{fig:logo_logistic_regression_predicted_class_shift}). Under \texttt{NOISE}, scattered codeword inversions produce widespread green (hijacked) and purple (suppressed) speckles across data-encoding coordinates in both Clean-Predicted Benign and Clean-Predicted Phishing subsets, reflecting broad additive drifts (see \autoref{fig:noise_logistic_regression_predicted_class_shift}). The learned coefficient weight map (see \autoref{fig:logistic_regression_whitebox_xai}) confirms this pattern directly, showing a dense mosaic of red (phishing-indicative) and blue (benign-indicative) weights distributed across data-encoding regions and neutral white cells over static finder and timing patterns. Centered logos occlude only a small subset of centrally located weighted cells, whereas codeword noise flips hundreds of red and blue cells simultaneously across the matrix.
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_logistic_regression_global_shap_comparison.png}
 				\caption{\texttt{LOGO} Logistic Regression Global Mean SHAP}
 				\label{fig:logo_logistic_regression_global_mean_shap}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_logistic_regression_global_shap_comparison.png}
 				\caption{\texttt{NOISE} Logistic Regression Global Mean SHAP}
 				\label{fig:noise_logistic_regression_global_mean_shap}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_logistic_regression_clean_predicted_class_shap_shift.png}
 				\caption{\texttt{LOGO} Logistic Regression Predicted Class Shift}
 				\label{fig:logo_logistic_regression_predicted_class_shift}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_logistic_regression_clean_predicted_class_shap_shift.png}
 				\caption{\texttt{NOISE} Logistic Regression Predicted Class Shift}
 				\label{fig:noise_logistic_regression_predicted_class_shift}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=0.5\textwidth]{logistic_regression_whitebox_xai.png}
 				\caption{Logistic Regression White-Box XAI}
@@ -1064,7 +1067,7 @@ I am grateful to the members of the thesis defense panel for their time, constru
 			\end{figure}
 			
 			\item \textbf{\texttt{Gaussian Naive Bayes}}: \texttt{SHAP} was intentionally omitted because unlike black-box ensembles or neural networks that require post-hoc surrogate approximations to explain predictions, \texttt{Gaussian Naive Bayes} is a fully transparent generative model whose decision rule is closed-form and completely determined by its per-coordinate class-conditional Gaussian parameters. Because it lacks tree or linear discriminative structure, applying \texttt{SHAP} would require model-agnostic \texttt{KernelSHAP}---which estimates marginal contributions via thousands of coalition permutations across all input coordinates---introducing unnecessary approximation variance and high CPU permutation overhead when exact analytical feature contributions can be inspected directly. Inspecting the per-coordinate Class-Conditional Mean Difference heatmap (see \autoref{fig:naive_bayes_whitebox_xai}) directly reveals alternating green (phishing-indicative) and purple (benign-indicative) modules distributed across the entire encoding grid. Under the conditional independence assumption of \texttt{Gaussian Naive Bayes}, simultaneous module perturbations compound multiplicatively across per-pixel likelihoods---pushing posterior probabilities heavily toward Phishing under \texttt{LOGO} and saturating them entirely into single-class Phishing predictions under \texttt{NOISE}.
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=0.5\textwidth]{naive_bayes_whitebox_xai.png}
 				\caption{Gaussian Naive Bayes White-Box XAI}
@@ -1075,25 +1078,25 @@ I am grateful to the members of the thesis defense panel for their time, constru
 	\subsection{Deep Learning Attribution}
 		\begin{itemize}
 			\item \textbf{\texttt{ResNet-18}}: On clean QR matrices, \texttt{ResNet-18} concentrates warm yellow-white saliency along a vertical band covering the right-hand encoding columns. Under \texttt{LOGO} (see \autoref{fig:logo_resnet18_global_mean_gradcam}), a vivid green (hijacked) hotspot forms near the centered logo overlay, paired with mild pinkish suppression along the far-left margin. Stratifying by clean prediction (see \autoref{fig:logo_resnet18_predicted_class_shift}) reveals a sharp behavioral split: Clean-Predicted Benign samples exhibit a dark green central hijacking blob where the logo appears---visually explaining why benign codes drift into false positives---whereas Clean-Predicted Phishing samples show slight pink central dimming while preserving their bright right-column phishing activation. Under \texttt{NOISE} (see \autoref{fig:noise_resnet18_global_mean_gradcam}), green hijacking broadens across the mid-right and central-right encoding regions, again driven almost entirely by Clean-Predicted Benign samples acquiring phishing-like right-column activation (see \autoref{fig:noise_resnet18_predicted_class_shift}), while Clean-Predicted Phishing saliency remains visually unchanged.
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_resnet18_global_gradcam_comparison.png}
 				\caption{\texttt{LOGO} ResNet-18 Global Mean Grad-CAM}
 				\label{fig:logo_resnet18_global_mean_gradcam}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_resnet18_clean_predicted_class_gradcam_shift.png}
 				\caption{\texttt{LOGO} ResNet-18 Predicted Class Shift}
 				\label{fig:logo_resnet18_predicted_class_shift}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_resnet18_global_gradcam_comparison.png}
 				\caption{\texttt{NOISE} ResNet-18 Global Mean Grad-CAM}
 				\label{fig:noise_resnet18_global_mean_gradcam}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_resnet18_clean_predicted_class_gradcam_shift.png}
 				\caption{\texttt{NOISE} ResNet-18 Predicted Class Shift}
@@ -1101,25 +1104,25 @@ I am grateful to the members of the thesis defense panel for their time, constru
 			\end{figure}
 		
 			\item \textbf{\texttt{MobileNetV2}}: On clean inputs, \texttt{MobileNetV2} exhibits a broad, diffuse yellow saliency region spanning the central-to-upper-mid portion of the QR code. Under \texttt{LOGO} (see \autoref{fig:logo_mobilenetV2_global_mean_gradcam}), green hijacking concentrates along the upper-central and left-center boundary of the logo overlay, appearing predominantly in the Clean-Predicted Benign subset (see \autoref{fig:logo_mobilenetV2_predicted_class_shift}), while Clean-Predicted Phishing samples show moderate pink suppression across the occluded center. Under \texttt{NOISE} (see \autoref{fig:noise_mobilenetv2_global_mean_gradcam}), \texttt{MobileNetV2} exhibits a low-contrast shift map displaying faint green and purple shading across both clean-predicted subsets (see \autoref{fig:noise_mobilenetv2_predicted_class_shift}). Visually, the compact depthwise separable convolutional filters smooth out isolated single-module bit flips before spatial aggregation, preventing the strong right-column saliency hijacking observed in \texttt{ResNet-18}.
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_mobilenetv2_global_gradcam_comparison.png}
 				\caption{\texttt{LOGO} MobileNetV2 Global Mean Grad-CAM}
 				\label{fig:logo_mobilenetV2_global_mean_gradcam}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_mobilenetv2_clean_predicted_class_gradcam_shift.png}
 				\caption{\texttt{LOGO} MobileNetV2 Predicted Class Shift}
 				\label{fig:logo_mobilenetV2_predicted_class_shift}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_mobilenetv2_global_gradcam_comparison.png}
 				\caption{\texttt{NOISE} MobileNetV2 Global Mean Grad-CAM}
 				\label{fig:noise_mobilenetv2_global_mean_gradcam}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_mobilenetv2_clean_predicted_class_gradcam_shift.png}
 				\caption{\texttt{NOISE} MobileNetV2 Predicted Class Shift}
@@ -1127,25 +1130,25 @@ I am grateful to the members of the thesis defense panel for their time, constru
 			\end{figure}
 			
 			\item \textbf{\texttt{ViT-Base/16}}: \texttt{Attention Rollout} maps for \texttt{ViT-Base/16} visually contrast how patch-based self-attention responds to localized central occlusion versus grid-wide bit inversions. On clean inputs, \texttt{ViT-Base/16} distributes patch-level rollout attention across multiple encoding and structural hotspots throughout the matrix (see \autoref{fig:logo_vitbase16_global_mean_attention_rollout}). Under \texttt{LOGO}, green (hijacked) attention shift is tightly confined to a compact central cluster overlapping the logo perturbation across both Clean-Predicted Benign and Clean-Predicted Phishing subsets, leaving surrounding patches nearly white (unchanged) (see \autoref{fig:logo_vitbase16_predicted_class_shift}). Because global self-attention continues integrating unoccluded patches, overall classification remains stable. Under \texttt{NOISE} (see \autoref{fig:noise_vitbase16_global_mean_attention_rollout}), the shift map transforms into a checkerboard-like mosaic of purple (suppressed) and green (hijacked) patches distributed across the entire QR code in both clean-predicted subsets (see \autoref{fig:noise_vitbase16_predicted_class_shift}). Because each transformer patch token aggregates a local block of QR modules, scattered codeword inversions alter token representations across virtually every patch simultaneously, disrupting global self-attention interactions and driving widespread false-positive drift.
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_vitbase16_global_rollout_comparison.png}
 				\caption{\texttt{LOGO} ViT-Base/16 Global Mean Attention Rollout}
 				\label{fig:logo_vitbase16_global_mean_attention_rollout}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{logo_vitbase16_clean_predicted_class_rollout_shift.png}
 				\caption{\texttt{LOGO} ViT-Base/16 Predicted Class Shift}
 				\label{fig:logo_vitbase16_predicted_class_shift}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_vitbase16_global_rollout_comparison.png}
 				\caption{\texttt{NOISE} ViT-Base/16 Global Mean Attention Rollout}
 				\label{fig:noise_vitbase16_global_mean_attention_rollout}
 			\end{figure}
-			\begin{figure}[ht]
+			\begin{figure}[htbp]
 				\centering
 				\includegraphics[width=\columnwidth]{noise_vitbase16_clean_predicted_class_rollout_shift.png}
 				\caption{\texttt{NOISE} ViT-Base/16 Predicted Class Shift}
@@ -1180,7 +1183,7 @@ To translate these findings into stronger quishing defenses and guide future res
 	\item While global clean-versus-perturbed and $\text{Perturbed} - \text{Clean}$ shift maps stratified by clean prediction provide clear visual insight, future work can apply quantitative region-level attribution metrics to measure saliency hijacking in greater depth.
 \end{enumerate}
 	
-\printbibliography
+\printbibliography[heading=bibintoc,title={References}]
 
 \appendix
 \chapter{Supplementary Deep Learning Training and Evaluation Diagnostics}
@@ -1609,12 +1612,21 @@ This appendix documents the hardware/software execution environment and reproduc
 	\centering
 	\caption{Key Pipeline Scripts and Corresponding Evaluation Outputs}
 	\label{tab:app_pipeline_scripts}
-	\begin{tabularx}{\textwidth}{lX}
+	\footnotesize
+	\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X}
 		\toprule
-		\textbf{Script / Stage} & \textbf{Primary Role and Output Artifacts} \\
+		\textbf{Script (\texttt{implementations/})} & \textbf{Primary Role and Output Artifacts} \\
 		\midrule
-		\texttt{logo\_perturbation.py} & Generates decoder-verified centered logo (\texttt{LOGO}) QR matrices \\
-		\texttt{noise-codeword\_perturbation.py} & Generates decoder-verified 52-codeword (416-module) \texttt{NOISE} matrices \\
+		\texttt{dataset\_verification.py} & Unmasks Version 13-L format/mode bits and verifies 100\% baseline decodability via \texttt{zxingcpp} \\
+		\texttt{centered\_logo\_perturbation.py} & Generates decoder-verified centered logo (\texttt{LOGO}) QR matrices (\texttt{RANDOM\_SEED = 1}) \\
+		\texttt{codeword\_noise\_perturbation.py} & Generates Reed--Solomon block-balanced 52-codeword (416-module) \texttt{NOISE} matrices (\texttt{SEED = 42}) \\
+		\texttt{machine\_learning.py} & Runs 10-fold stratified CV, Wilcoxon/McNemar tests, \texttt{SHAP}, and white-box XAI for the six classical baselines \\
+		\texttt{resnet18\_optuna\_hyperparameter\_tuning.py} & Runs 100-trial Optuna TPE search with median pruning on Fold 1 clean split for \texttt{ResNet-18} \\
+		\texttt{mobilenetv2\_optuna\_hyperparameter\_tuning.py} & Runs 100-trial Optuna TPE search with median pruning on Fold 1 clean split for \texttt{MobileNetV2} \\
+		\texttt{vitbase16\_optuna\_hyperparameter\_tuning.py} & Runs 100-trial Optuna TPE search with median pruning on Fold 1 clean split for \texttt{ViT-Base/16} \\
+		\texttt{resnet18.py} & Executes 10-fold CV robustness evaluation and out-of-fold \texttt{Grad-CAM} extraction for \texttt{ResNet-18} \\
+		\texttt{mobilenetv2.py} & Executes 10-fold CV robustness evaluation and out-of-fold \texttt{Grad-CAM} extraction for \texttt{MobileNetV2} \\
+		\texttt{vitbase16.py} & Executes 10-fold CV robustness evaluation and out-of-fold \texttt{Attention Rollout} extraction for \texttt{ViT-Base/16} \\
 		\iffalse
 			DL Training \& Optuna Scripts & Runs 100-trial Optuna tuning and 10-fold CV for \texttt{ResNet-18}, \texttt{MobileNetV2}, \texttt{ViT-Base/16} \\
 			Classical ML Benchmark Scripts & Runs 10-fold CV for \texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}, \texttt{LogReg}, \texttt{Decision Tree}, \texttt{Naive Bayes} \\
@@ -1648,8 +1660,8 @@ This appendix documents the hardware/software execution environment and reproduc
 \section{Listing of Perturbation Script (Reference)}
 	\label{app:code_listing}
 	
-	\autoref{lst:logo_perturbation} presents the Python implementation (\texttt{logo\_perturbation.py}) used to generate the decoder-verified centered logo perturbation dataset. The script deterministically samples transparent PNG logos (\texttt{RANDOM\_SEED = 1}), scales each overlay downward from an initial $55\times55$ bounding box while preserving aspect ratio, and validates payload preservation via \texttt{zxingcpp} after nearest-neighbor upscaling and four-module quiet-zone padding.
-	\begin{lstlisting}[style=pythonthesis, caption={Centered logo perturbation dataset generator (\texttt{logo\_perturbation.py}).}, label={lst:logo_perturbation}]
+	\autoref{lst:logo_perturbation} presents the Python implementation (\texttt{centered\_logo\_perturbation.py}) used to generate the decoder-verified centered logo perturbation dataset. The script deterministically samples transparent PNG logos (\texttt{RANDOM\_SEED = 1}), scales each overlay downward from an initial $55\times55$ bounding box while preserving aspect ratio, and validates payload preservation via \texttt{zxingcpp} after nearest-neighbor upscaling and four-module quiet-zone padding.
+	\begin{lstlisting}[style=pythonthesis, caption={Centered logo perturbation dataset generator (\texttt{centered\_logo\_perturbation.py}).}, label={lst:logo_perturbation}]
 		"""
 		Centered Logo Perturbation Dataset Generator.
 		Purpose:
@@ -1825,9 +1837,9 @@ This appendix documents the hardware/software execution environment and reproduc
 		generate_adversarial_dataset()
 	\end{lstlisting}
 	
-	\autoref{lst:noise_perturbation} presents the Python implementation used to generate the codeword-noise perturbation dataset (\texttt{NOISE}). After masking out fixed Version 13 ($69\times69$) structural and function modules, the script groups remaining encoding coordinates into 8-bit codewords along a column-pair traversal, distributes flips evenly across four Reed--Solomon blocks up to \texttt{MAX\_THEORETICAL\_BLOCKS = 52} (416 modules total), inverts module intensities, and logs \texttt{zxingcpp} decodability.
+	\autoref{lst:noise_perturbation} presents the Python implementation (\texttt{codeword\_noise\_perturbation.py}) used to generate the codeword-noise perturbation dataset (\texttt{NOISE}). After masking out fixed Version 13 ($69\times69$) structural and function modules, the script groups remaining encoding coordinates into 8-bit codewords along a column-pair traversal, distributes flips evenly across four Reed--Solomon blocks up to \texttt{MAX\_THEORETICAL\_BLOCKS = 52} (416 modules total), inverts module intensities, and logs \texttt{zxingcpp} decodability.
 	
-	\begin{lstlisting}[style=pythonthesis, caption={Codeword-based noise perturbation dataset generator (\texttt{NOISE}).}, label={lst:noise_perturbation}]
+	\begin{lstlisting}[style=pythonthesis, caption={Codeword-based noise perturbation dataset generator (\texttt{codeword\_noise\_perturbation.py}).}, label={lst:noise_perturbation}]
 		"""
 		Codeword-Based Random Noise Perturbation Dataset Generator
 		Purpose:

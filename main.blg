@@ -1,15 +1,15 @@
 [0] Config.pm:329> INFO - This is Biber 2.22
 [0] Config.pm:332> INFO - Logfile is 'main.blg'
-[86] biber:342> INFO - === Sun Nov 29, 2026, 08:07:20
-[107] Biber.pm:421> INFO - Reading 'main.bcf'
-[190] Biber.pm:1002> INFO - Found 42 citekeys in bib section 0
-[205] Biber.pm:4487> INFO - Processing section 0
-[217] Biber.pm:4680> INFO - Looking for bibtex file 'references.bib' for section 0
-[219] bibtex.pm:1713> INFO - LaTeX decoding ...
-[267] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
-[726] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[726] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[726] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
-[726] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
-[756] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[777] bbl.pm:779> INFO - Output to main.bbl
+[40] biber:342> INFO - === Sun Nov 29, 2026, 10:14:18
+[52] Biber.pm:421> INFO - Reading 'main.bcf'
+[90] Biber.pm:1002> INFO - Found 42 citekeys in bib section 0
+[96] Biber.pm:4487> INFO - Processing section 0
+[102] Biber.pm:4680> INFO - Looking for bibtex file 'references.bib' for section 0
+[104] bibtex.pm:1713> INFO - LaTeX decoding ...
+[126] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[352] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[352] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[352] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[352] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[372] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[383] bbl.pm:779> INFO - Output to main.bbl
