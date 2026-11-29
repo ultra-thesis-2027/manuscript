@@ -54,11 +54,13 @@
 \contentsline {chapter}{References}{63}{chapter*.70}%
 \contentsline {chapter}{\numberline {A}Supplementary Deep Learning Training and Evaluation Diagnostics}{68}{chapter.A}%
 \contentsline {section}{\numberline {A.1}Optuna Hyperparameter Optimization Diagnostics}{68}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Fold-Level Training and Validation Loss Trajectories}{68}{section.A.2}%
-\contentsline {section}{\numberline {A.3}Threshold-Independent ROC and Precision--Recall Curves}{68}{section.A.3}%
-\contentsline {chapter}{\numberline {B}Supplementary Classical Machine Learning Diagnostics}{72}{chapter.B}%
-\contentsline {section}{\numberline {B.1}Classical Machine Learning Diagnostic Plots}{72}{section.B.1}%
-\contentsline {chapter}{\numberline {C}Experimental Environment, Pipeline Scripts, and Summary Artifacts}{76}{chapter.C}%
-\contentsline {section}{\numberline {C.1}Hardware and Software Execution Environment}{76}{section.C.1}%
-\contentsline {section}{\numberline {C.2}Reproducible Pipeline Scripts and Output Artifacts}{76}{section.C.2}%
-\contentsline {section}{\numberline {C.3}Listing of Perturbation Script (Reference)}{76}{section.C.3}%
+\contentsline {section}{\numberline {A.2}Fold-Level Training and Validation Loss Trajectories}{72}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Threshold-Independent ROC and Precision--Recall Curves}{72}{section.A.3}%
+\contentsline {section}{\numberline {A.4}Fold-Level Classification Metrics}{72}{section.A.4}%
+\contentsline {chapter}{\numberline {B}Supplementary Classical Machine Learning Diagnostics}{75}{chapter.B}%
+\contentsline {section}{\numberline {B.1}Classical Machine Learning Diagnostic Plots}{75}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Fold-Level Classification Metrics}{78}{section.B.2}%
+\contentsline {chapter}{\numberline {C}Experimental Environment, Pipeline Scripts, and Summary Artifacts}{83}{chapter.C}%
+\contentsline {section}{\numberline {C.1}Hardware and Software Execution Environment}{83}{section.C.1}%
+\contentsline {section}{\numberline {C.2}Reproducible Pipeline Scripts and Output Artifacts}{83}{section.C.2}%
+\contentsline {section}{\numberline {C.3}Listing of Perturbation Script (Reference)}{83}{section.C.3}%

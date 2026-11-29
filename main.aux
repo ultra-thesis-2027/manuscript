@@ -412,10 +412,6 @@
 \newlabel{app:optuna_diagnostics}{{A.1}{68}{Optuna Hyperparameter Optimization Diagnostics}{section.A.1}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {A.1}{\ignorespaces Optimization history across 100 Optuna TPE trials for \texttt  {MobileNetV2}, \texttt  {ResNet-18}, and \texttt  {ViT-Base/16}, highlighting completed trials, pruned trials, the best-so-far validation loss trajectory, and the winning trial.}}{68}{figure.caption.71}\protected@file@percent }
 \newlabel{fig:app_optuna_history}{{A.1}{68}{Optimization history across 100 Optuna TPE trials for \texttt {MobileNetV2}, \texttt {ResNet-18}, and \texttt {ViT-Base/16}, highlighting completed trials, pruned trials, the best-so-far validation loss trajectory, and the winning trial}{figure.caption.71}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {A.2}Fold-Level Training and Validation Loss Trajectories}{68}{section.A.2}\protected@file@percent }
-\newlabel{app:dl_loss_curves}{{A.2}{68}{Fold-Level Training and Validation Loss Trajectories}{section.A.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {A.3}Threshold-Independent ROC and Precision--Recall Curves}{68}{section.A.3}\protected@file@percent }
-\newlabel{app:dl_roc_pr}{{A.3}{68}{Threshold-Independent ROC and Precision--Recall Curves}{section.A.3}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {A.2}{\ignorespaces Relative hyperparameter importance across \texttt  {MobileNetV2}, \texttt  {ResNet-18}, and \texttt  {ViT-Base/16} from the 100-trial Optuna hyperparameter search.}}{69}{figure.caption.72}\protected@file@percent }
 \newlabel{fig:app_optuna_importance}{{A.2}{69}{Relative hyperparameter importance across \texttt {MobileNetV2}, \texttt {ResNet-18}, and \texttt {ViT-Base/16} from the 100-trial Optuna hyperparameter search}{figure.caption.72}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {A.3}{\ignorespaces Parallel coordinate plots relating hyperparameter configurations to validation loss across all trials for \texttt  {MobileNetV2}, \texttt  {ResNet-18}, and \texttt  {ViT-Base/16}, with the best trial highlighted in red.}}{69}{figure.caption.73}\protected@file@percent }
@@ -432,54 +428,98 @@
 \newlabel{fig:app_mobilenetv2_roc_pr}{{A.8}{71}{Out-of-fold ROC and Precision--Recall curves for \texttt {MobileNetV2} under \texttt {LOGO} and \texttt {NOISE} perturbations}{figure.caption.78}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {A.9}{\ignorespaces Out-of-fold ROC and Precision--Recall curves for \texttt  {ViT-Base/16} under \texttt  {LOGO} and \texttt  {NOISE} perturbations.}}{71}{figure.caption.79}\protected@file@percent }
 \newlabel{fig:app_vitbase16_roc_pr}{{A.9}{71}{Out-of-fold ROC and Precision--Recall curves for \texttt {ViT-Base/16} under \texttt {LOGO} and \texttt {NOISE} perturbations}{figure.caption.79}{}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {B}Supplementary Classical Machine Learning Diagnostics}{72}{chapter.B}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A.2}Fold-Level Training and Validation Loss Trajectories}{72}{section.A.2}\protected@file@percent }
+\newlabel{app:dl_loss_curves}{{A.2}{72}{Fold-Level Training and Validation Loss Trajectories}{section.A.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {A.3}Threshold-Independent ROC and Precision--Recall Curves}{72}{section.A.3}\protected@file@percent }
+\newlabel{app:dl_roc_pr}{{A.3}{72}{Threshold-Independent ROC and Precision--Recall Curves}{section.A.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {A.4}Fold-Level Classification Metrics}{72}{section.A.4}\protected@file@percent }
+\newlabel{app:dl_fold_metrics}{{A.4}{72}{Fold-Level Classification Metrics}{section.A.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A.1}{\ignorespaces Fold-Level Clean and \texttt  {LOGO} Classification Metrics for \texttt  {ResNet-18} Under Centered Logo Perturbation (10-Fold Stratified CV)}}{72}{table.caption.80}\protected@file@percent }
+\newlabel{tab:app_resnet18_logo_folds}{{A.1}{72}{Fold-Level Clean and \texttt {LOGO} Classification Metrics for \texttt {ResNet-18} Under Centered Logo Perturbation (10-Fold Stratified CV)}{table.caption.80}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A.2}{\ignorespaces Fold-Level Clean and \texttt  {NOISE} Classification Metrics for \texttt  {ResNet-18} Under Codeword Noise Perturbation (10-Fold Stratified CV)}}{72}{table.caption.81}\protected@file@percent }
+\newlabel{tab:app_resnet18_noise_folds}{{A.2}{72}{Fold-Level Clean and \texttt {NOISE} Classification Metrics for \texttt {ResNet-18} Under Codeword Noise Perturbation (10-Fold Stratified CV)}{table.caption.81}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A.3}{\ignorespaces Fold-Level Clean and \texttt  {LOGO} Classification Metrics for \texttt  {MobileNetV2} Under Centered Logo Perturbation (10-Fold Stratified CV)}}{73}{table.caption.82}\protected@file@percent }
+\newlabel{tab:app_mobilenetv2_logo_folds}{{A.3}{73}{Fold-Level Clean and \texttt {LOGO} Classification Metrics for \texttt {MobileNetV2} Under Centered Logo Perturbation (10-Fold Stratified CV)}{table.caption.82}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A.4}{\ignorespaces Fold-Level Clean and \texttt  {NOISE} Classification Metrics for \texttt  {MobileNetV2} Under Codeword Noise Perturbation (10-Fold Stratified CV)}}{73}{table.caption.83}\protected@file@percent }
+\newlabel{tab:app_mobilenetv2_noise_folds}{{A.4}{73}{Fold-Level Clean and \texttt {NOISE} Classification Metrics for \texttt {MobileNetV2} Under Codeword Noise Perturbation (10-Fold Stratified CV)}{table.caption.83}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A.5}{\ignorespaces Fold-Level Clean and \texttt  {LOGO} Classification Metrics for \texttt  {ViT-Base/16} Under Centered Logo Perturbation (10-Fold Stratified CV)}}{73}{table.caption.84}\protected@file@percent }
+\newlabel{tab:app_vitbase16_logo_folds}{{A.5}{73}{Fold-Level Clean and \texttt {LOGO} Classification Metrics for \texttt {ViT-Base/16} Under Centered Logo Perturbation (10-Fold Stratified CV)}{table.caption.84}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A.6}{\ignorespaces Fold-Level Clean and \texttt  {NOISE} Classification Metrics for \texttt  {ViT-Base/16} Under Codeword Noise Perturbation (10-Fold Stratified CV)}}{74}{table.caption.85}\protected@file@percent }
+\newlabel{tab:app_vitbase16_noise_folds}{{A.6}{74}{Fold-Level Clean and \texttt {NOISE} Classification Metrics for \texttt {ViT-Base/16} Under Codeword Noise Perturbation (10-Fold Stratified CV)}{table.caption.85}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {B}Supplementary Classical Machine Learning Diagnostics}{75}{chapter.B}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{app:classical_ml_diagnostics}{{B}{72}{Supplementary Classical Machine Learning Diagnostics}{chapter.B}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {B.1}Classical Machine Learning Diagnostic Plots}{72}{section.B.1}\protected@file@percent }
-\newlabel{app:cml_plots}{{B.1}{72}{Classical Machine Learning Diagnostic Plots}{section.B.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {B.1}{\ignorespaces Confusion matrices for \texttt  {Decision Tree} across clean, \texttt  {LOGO}, and \texttt  {NOISE} conditions.}}{72}{figure.caption.80}\protected@file@percent }
-\newlabel{fig:app_decision_tree_cm}{{B.1}{72}{Confusion matrices for \texttt {Decision Tree} across clean, \texttt {LOGO}, and \texttt {NOISE} conditions}{figure.caption.80}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {B.2}{\ignorespaces Confusion matrices for \texttt  {LightGBM} across clean, \texttt  {LOGO}, and \texttt  {NOISE} conditions.}}{72}{figure.caption.81}\protected@file@percent }
-\newlabel{fig:app_lightgbm_cm}{{B.2}{72}{Confusion matrices for \texttt {LightGBM} across clean, \texttt {LOGO}, and \texttt {NOISE} conditions}{figure.caption.81}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {B.3}{\ignorespaces Confusion matrices for \texttt  {Logistic Regression} across clean, \texttt  {LOGO}, and \texttt  {NOISE} conditions.}}{73}{figure.caption.82}\protected@file@percent }
-\newlabel{fig:app_logistic_regression_cm}{{B.3}{73}{Confusion matrices for \texttt {Logistic Regression} across clean, \texttt {LOGO}, and \texttt {NOISE} conditions}{figure.caption.82}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {B.4}{\ignorespaces Confusion matrices for \texttt  {Gaussian Naive Bayes} across clean, \texttt  {LOGO}, and \texttt  {NOISE} conditions.}}{73}{figure.caption.83}\protected@file@percent }
-\newlabel{fig:app_naive_bayes_cm}{{B.4}{73}{Confusion matrices for \texttt {Gaussian Naive Bayes} across clean, \texttt {LOGO}, and \texttt {NOISE} conditions}{figure.caption.83}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {B.5}{\ignorespaces Confusion matrices for \texttt  {Random Forest} across clean, \texttt  {LOGO}, and \texttt  {NOISE} conditions.}}{73}{figure.caption.84}\protected@file@percent }
-\newlabel{fig:app_random_forest_cm}{{B.5}{73}{Confusion matrices for \texttt {Random Forest} across clean, \texttt {LOGO}, and \texttt {NOISE} conditions}{figure.caption.84}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {B.6}{\ignorespaces Confusion matrices for \texttt  {XGBoost} across clean, \texttt  {LOGO}, and \texttt  {NOISE} conditions.}}{73}{figure.caption.85}\protected@file@percent }
-\newlabel{fig:app_xgboost_cm}{{B.6}{73}{Confusion matrices for \texttt {XGBoost} across clean, \texttt {LOGO}, and \texttt {NOISE} conditions}{figure.caption.85}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {B.7}{\ignorespaces ROC and Precision--Recall curves for \texttt  {Decision Tree} under \texttt  {LOGO} and \texttt  {NOISE} perturbations.}}{74}{figure.caption.86}\protected@file@percent }
-\newlabel{fig:app_decision_tree_roc_pr}{{B.7}{74}{ROC and Precision--Recall curves for \texttt {Decision Tree} under \texttt {LOGO} and \texttt {NOISE} perturbations}{figure.caption.86}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {B.8}{\ignorespaces ROC and Precision--Recall curves for \texttt  {LightGBM} under \texttt  {LOGO} and \texttt  {NOISE} perturbations.}}{74}{figure.caption.87}\protected@file@percent }
-\newlabel{fig:app_lightgbm_roc_pr}{{B.8}{74}{ROC and Precision--Recall curves for \texttt {LightGBM} under \texttt {LOGO} and \texttt {NOISE} perturbations}{figure.caption.87}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {B.9}{\ignorespaces ROC and Precision--Recall curves for \texttt  {Logistic Regression} under \texttt  {LOGO} and \texttt  {NOISE} perturbations.}}{74}{figure.caption.88}\protected@file@percent }
-\newlabel{fig:app_logistic_regression_roc_pr}{{B.9}{74}{ROC and Precision--Recall curves for \texttt {Logistic Regression} under \texttt {LOGO} and \texttt {NOISE} perturbations}{figure.caption.88}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {B.10}{\ignorespaces ROC and Precision--Recall curves for \texttt  {Gaussian Naive Bayes} under \texttt  {LOGO} and \texttt  {NOISE} perturbations.}}{74}{figure.caption.89}\protected@file@percent }
-\newlabel{fig:app_naive_bayes_roc_pr}{{B.10}{74}{ROC and Precision--Recall curves for \texttt {Gaussian Naive Bayes} under \texttt {LOGO} and \texttt {NOISE} perturbations}{figure.caption.89}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {B.11}{\ignorespaces ROC and Precision--Recall curves for \texttt  {Random Forest} under \texttt  {LOGO} and \texttt  {NOISE} perturbations.}}{75}{figure.caption.90}\protected@file@percent }
-\newlabel{fig:app_random_forest_roc_pr}{{B.11}{75}{ROC and Precision--Recall curves for \texttt {Random Forest} under \texttt {LOGO} and \texttt {NOISE} perturbations}{figure.caption.90}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {B.12}{\ignorespaces ROC and Precision--Recall curves for \texttt  {XGBoost} under \texttt  {LOGO} and \texttt  {NOISE} perturbations.}}{75}{figure.caption.91}\protected@file@percent }
-\newlabel{fig:app_xgboost_roc_pr}{{B.12}{75}{ROC and Precision--Recall curves for \texttt {XGBoost} under \texttt {LOGO} and \texttt {NOISE} perturbations}{figure.caption.91}{}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {C}Experimental Environment, Pipeline Scripts, and Summary Artifacts}{76}{chapter.C}\protected@file@percent }
+\newlabel{app:classical_ml_diagnostics}{{B}{75}{Supplementary Classical Machine Learning Diagnostics}{chapter.B}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B.1}Classical Machine Learning Diagnostic Plots}{75}{section.B.1}\protected@file@percent }
+\newlabel{app:cml_plots}{{B.1}{75}{Classical Machine Learning Diagnostic Plots}{section.B.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.1}{\ignorespaces Confusion matrices for \texttt  {Decision Tree} across clean, \texttt  {LOGO}, and \texttt  {NOISE} conditions.}}{75}{figure.caption.86}\protected@file@percent }
+\newlabel{fig:app_decision_tree_cm}{{B.1}{75}{Confusion matrices for \texttt {Decision Tree} across clean, \texttt {LOGO}, and \texttt {NOISE} conditions}{figure.caption.86}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.2}{\ignorespaces Confusion matrices for \texttt  {LightGBM} across clean, \texttt  {LOGO}, and \texttt  {NOISE} conditions.}}{75}{figure.caption.87}\protected@file@percent }
+\newlabel{fig:app_lightgbm_cm}{{B.2}{75}{Confusion matrices for \texttt {LightGBM} across clean, \texttt {LOGO}, and \texttt {NOISE} conditions}{figure.caption.87}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.3}{\ignorespaces Confusion matrices for \texttt  {Logistic Regression} across clean, \texttt  {LOGO}, and \texttt  {NOISE} conditions.}}{76}{figure.caption.88}\protected@file@percent }
+\newlabel{fig:app_logistic_regression_cm}{{B.3}{76}{Confusion matrices for \texttt {Logistic Regression} across clean, \texttt {LOGO}, and \texttt {NOISE} conditions}{figure.caption.88}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.4}{\ignorespaces Confusion matrices for \texttt  {Gaussian Naive Bayes} across clean, \texttt  {LOGO}, and \texttt  {NOISE} conditions.}}{76}{figure.caption.89}\protected@file@percent }
+\newlabel{fig:app_naive_bayes_cm}{{B.4}{76}{Confusion matrices for \texttt {Gaussian Naive Bayes} across clean, \texttt {LOGO}, and \texttt {NOISE} conditions}{figure.caption.89}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.5}{\ignorespaces Confusion matrices for \texttt  {Random Forest} across clean, \texttt  {LOGO}, and \texttt  {NOISE} conditions.}}{76}{figure.caption.90}\protected@file@percent }
+\newlabel{fig:app_random_forest_cm}{{B.5}{76}{Confusion matrices for \texttt {Random Forest} across clean, \texttt {LOGO}, and \texttt {NOISE} conditions}{figure.caption.90}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.6}{\ignorespaces Confusion matrices for \texttt  {XGBoost} across clean, \texttt  {LOGO}, and \texttt  {NOISE} conditions.}}{76}{figure.caption.91}\protected@file@percent }
+\newlabel{fig:app_xgboost_cm}{{B.6}{76}{Confusion matrices for \texttt {XGBoost} across clean, \texttt {LOGO}, and \texttt {NOISE} conditions}{figure.caption.91}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.7}{\ignorespaces ROC and Precision--Recall curves for \texttt  {Decision Tree} under \texttt  {LOGO} and \texttt  {NOISE} perturbations.}}{77}{figure.caption.92}\protected@file@percent }
+\newlabel{fig:app_decision_tree_roc_pr}{{B.7}{77}{ROC and Precision--Recall curves for \texttt {Decision Tree} under \texttt {LOGO} and \texttt {NOISE} perturbations}{figure.caption.92}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.8}{\ignorespaces ROC and Precision--Recall curves for \texttt  {LightGBM} under \texttt  {LOGO} and \texttt  {NOISE} perturbations.}}{77}{figure.caption.93}\protected@file@percent }
+\newlabel{fig:app_lightgbm_roc_pr}{{B.8}{77}{ROC and Precision--Recall curves for \texttt {LightGBM} under \texttt {LOGO} and \texttt {NOISE} perturbations}{figure.caption.93}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.9}{\ignorespaces ROC and Precision--Recall curves for \texttt  {Logistic Regression} under \texttt  {LOGO} and \texttt  {NOISE} perturbations.}}{77}{figure.caption.94}\protected@file@percent }
+\newlabel{fig:app_logistic_regression_roc_pr}{{B.9}{77}{ROC and Precision--Recall curves for \texttt {Logistic Regression} under \texttt {LOGO} and \texttt {NOISE} perturbations}{figure.caption.94}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.10}{\ignorespaces ROC and Precision--Recall curves for \texttt  {Gaussian Naive Bayes} under \texttt  {LOGO} and \texttt  {NOISE} perturbations.}}{77}{figure.caption.95}\protected@file@percent }
+\newlabel{fig:app_naive_bayes_roc_pr}{{B.10}{77}{ROC and Precision--Recall curves for \texttt {Gaussian Naive Bayes} under \texttt {LOGO} and \texttt {NOISE} perturbations}{figure.caption.95}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.11}{\ignorespaces ROC and Precision--Recall curves for \texttt  {Random Forest} under \texttt  {LOGO} and \texttt  {NOISE} perturbations.}}{78}{figure.caption.96}\protected@file@percent }
+\newlabel{fig:app_random_forest_roc_pr}{{B.11}{78}{ROC and Precision--Recall curves for \texttt {Random Forest} under \texttt {LOGO} and \texttt {NOISE} perturbations}{figure.caption.96}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.12}{\ignorespaces ROC and Precision--Recall curves for \texttt  {XGBoost} under \texttt  {LOGO} and \texttt  {NOISE} perturbations.}}{78}{figure.caption.97}\protected@file@percent }
+\newlabel{fig:app_xgboost_roc_pr}{{B.12}{78}{ROC and Precision--Recall curves for \texttt {XGBoost} under \texttt {LOGO} and \texttt {NOISE} perturbations}{figure.caption.97}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B.2}Fold-Level Classification Metrics}{78}{section.B.2}\protected@file@percent }
+\newlabel{app:cml_fold_metrics}{{B.2}{78}{Fold-Level Classification Metrics}{section.B.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.1}{\ignorespaces Fold-Level Clean and \texttt  {LOGO} Classification Metrics for \texttt  {Decision Tree} Under Centered Logo Perturbation (10-Fold Stratified CV)}}{78}{table.caption.98}\protected@file@percent }
+\newlabel{tab:app_decision_tree_logo_folds}{{B.1}{78}{Fold-Level Clean and \texttt {LOGO} Classification Metrics for \texttt {Decision Tree} Under Centered Logo Perturbation (10-Fold Stratified CV)}{table.caption.98}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.2}{\ignorespaces Fold-Level Clean and \texttt  {NOISE} Classification Metrics for \texttt  {Decision Tree} Under Codeword Noise Perturbation (10-Fold Stratified CV)}}{79}{table.caption.99}\protected@file@percent }
+\newlabel{tab:app_decision_tree_noise_folds}{{B.2}{79}{Fold-Level Clean and \texttt {NOISE} Classification Metrics for \texttt {Decision Tree} Under Codeword Noise Perturbation (10-Fold Stratified CV)}{table.caption.99}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.3}{\ignorespaces Fold-Level Clean and \texttt  {LOGO} Classification Metrics for \texttt  {LightGBM} Under Centered Logo Perturbation (10-Fold Stratified CV)}}{79}{table.caption.100}\protected@file@percent }
+\newlabel{tab:app_lightgbm_logo_folds}{{B.3}{79}{Fold-Level Clean and \texttt {LOGO} Classification Metrics for \texttt {LightGBM} Under Centered Logo Perturbation (10-Fold Stratified CV)}{table.caption.100}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.4}{\ignorespaces Fold-Level Clean and \texttt  {NOISE} Classification Metrics for \texttt  {LightGBM} Under Codeword Noise Perturbation (10-Fold Stratified CV)}}{79}{table.caption.101}\protected@file@percent }
+\newlabel{tab:app_lightgbm_noise_folds}{{B.4}{79}{Fold-Level Clean and \texttt {NOISE} Classification Metrics for \texttt {LightGBM} Under Codeword Noise Perturbation (10-Fold Stratified CV)}{table.caption.101}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.5}{\ignorespaces Fold-Level Clean and \texttt  {LOGO} Classification Metrics for \texttt  {Logistic Regression} Under Centered Logo Perturbation (10-Fold Stratified CV)}}{80}{table.caption.102}\protected@file@percent }
+\newlabel{tab:app_logistic_regression_logo_folds}{{B.5}{80}{Fold-Level Clean and \texttt {LOGO} Classification Metrics for \texttt {Logistic Regression} Under Centered Logo Perturbation (10-Fold Stratified CV)}{table.caption.102}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.6}{\ignorespaces Fold-Level Clean and \texttt  {NOISE} Classification Metrics for \texttt  {Logistic Regression} Under Codeword Noise Perturbation (10-Fold Stratified CV)}}{80}{table.caption.103}\protected@file@percent }
+\newlabel{tab:app_logistic_regression_noise_folds}{{B.6}{80}{Fold-Level Clean and \texttt {NOISE} Classification Metrics for \texttt {Logistic Regression} Under Codeword Noise Perturbation (10-Fold Stratified CV)}{table.caption.103}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.7}{\ignorespaces Fold-Level Clean and \texttt  {LOGO} Classification Metrics for \texttt  {Gaussian Naive Bayes} Under Centered Logo Perturbation (10-Fold Stratified CV)}}{80}{table.caption.104}\protected@file@percent }
+\newlabel{tab:app_naive_bayes_logo_folds}{{B.7}{80}{Fold-Level Clean and \texttt {LOGO} Classification Metrics for \texttt {Gaussian Naive Bayes} Under Centered Logo Perturbation (10-Fold Stratified CV)}{table.caption.104}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.8}{\ignorespaces Fold-Level Clean and \texttt  {NOISE} Classification Metrics for \texttt  {Gaussian Naive Bayes} Under Codeword Noise Perturbation (10-Fold Stratified CV)}}{81}{table.caption.105}\protected@file@percent }
+\newlabel{tab:app_naive_bayes_noise_folds}{{B.8}{81}{Fold-Level Clean and \texttt {NOISE} Classification Metrics for \texttt {Gaussian Naive Bayes} Under Codeword Noise Perturbation (10-Fold Stratified CV)}{table.caption.105}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.9}{\ignorespaces Fold-Level Clean and \texttt  {LOGO} Classification Metrics for \texttt  {Random Forest} Under Centered Logo Perturbation (10-Fold Stratified CV)}}{81}{table.caption.106}\protected@file@percent }
+\newlabel{tab:app_random_forest_logo_folds}{{B.9}{81}{Fold-Level Clean and \texttt {LOGO} Classification Metrics for \texttt {Random Forest} Under Centered Logo Perturbation (10-Fold Stratified CV)}{table.caption.106}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.10}{\ignorespaces Fold-Level Clean and \texttt  {NOISE} Classification Metrics for \texttt  {Random Forest} Under Codeword Noise Perturbation (10-Fold Stratified CV)}}{81}{table.caption.107}\protected@file@percent }
+\newlabel{tab:app_random_forest_noise_folds}{{B.10}{81}{Fold-Level Clean and \texttt {NOISE} Classification Metrics for \texttt {Random Forest} Under Codeword Noise Perturbation (10-Fold Stratified CV)}{table.caption.107}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.11}{\ignorespaces Fold-Level Clean and \texttt  {LOGO} Classification Metrics for \texttt  {XGBoost} Under Centered Logo Perturbation (10-Fold Stratified CV)}}{82}{table.caption.108}\protected@file@percent }
+\newlabel{tab:app_xgboost_logo_folds}{{B.11}{82}{Fold-Level Clean and \texttt {LOGO} Classification Metrics for \texttt {XGBoost} Under Centered Logo Perturbation (10-Fold Stratified CV)}{table.caption.108}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {B.12}{\ignorespaces Fold-Level Clean and \texttt  {NOISE} Classification Metrics for \texttt  {XGBoost} Under Codeword Noise Perturbation (10-Fold Stratified CV)}}{82}{table.caption.109}\protected@file@percent }
+\newlabel{tab:app_xgboost_noise_folds}{{B.12}{82}{Fold-Level Clean and \texttt {NOISE} Classification Metrics for \texttt {XGBoost} Under Codeword Noise Perturbation (10-Fold Stratified CV)}{table.caption.109}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {C}Experimental Environment, Pipeline Scripts, and Summary Artifacts}{83}{chapter.C}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{app:pipeline_artifacts}{{C}{76}{Experimental Environment, Pipeline Scripts, and Summary Artifacts}{chapter.C}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {C.1}Hardware and Software Execution Environment}{76}{section.C.1}\protected@file@percent }
-\newlabel{app:env_specs}{{C.1}{76}{Hardware and Software Execution Environment}{section.C.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {C.1}{\ignorespaces Hardware and Software Environment Used for Training, Perturbation, and XAI Evaluation}}{76}{table.caption.92}\protected@file@percent }
-\newlabel{tab:app_env_specs}{{C.1}{76}{Hardware and Software Environment Used for Training, Perturbation, and XAI Evaluation}{table.caption.92}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {C.2}Reproducible Pipeline Scripts and Output Artifacts}{76}{section.C.2}\protected@file@percent }
-\newlabel{app:pipeline_scripts}{{C.2}{76}{Reproducible Pipeline Scripts and Output Artifacts}{section.C.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {C.3}Listing of Perturbation Script (Reference)}{76}{section.C.3}\protected@file@percent }
-\newlabel{app:code_listing}{{C.3}{76}{Listing of Perturbation Script (Reference)}{section.C.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {C.2}{\ignorespaces Key Pipeline Scripts and Corresponding Evaluation Outputs}}{77}{table.caption.93}\protected@file@percent }
-\newlabel{tab:app_pipeline_scripts}{{C.2}{77}{Key Pipeline Scripts and Corresponding Evaluation Outputs}{table.caption.93}{}}
-\newlabel{lst:logo_perturbation}{{C.1}{77}{Centered logo perturbation dataset generator (\texttt {centered\_logo\_perturbation.py})}{lstlisting.C.1}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {C.1}{\ignorespaces Centered logo perturbation dataset generator (\texttt  {centered\_logo\_perturbation.py}).}}{77}{lstlisting.C.1}\protected@file@percent }
-\newlabel{lst:noise_perturbation}{{C.2}{81}{Codeword-based noise perturbation dataset generator (\texttt {codeword\_noise\_perturbation.py})}{lstlisting.C.2}{}}
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {C.2}{\ignorespaces Codeword-based noise perturbation dataset generator (\texttt  {codeword\_noise\_perturbation.py}).}}{81}{lstlisting.C.2}\protected@file@percent }
+\newlabel{app:pipeline_artifacts}{{C}{83}{Experimental Environment, Pipeline Scripts, and Summary Artifacts}{chapter.C}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C.1}Hardware and Software Execution Environment}{83}{section.C.1}\protected@file@percent }
+\newlabel{app:env_specs}{{C.1}{83}{Hardware and Software Execution Environment}{section.C.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {C.1}{\ignorespaces Hardware and Software Environment Used for Training, Perturbation, and XAI Evaluation}}{83}{table.caption.110}\protected@file@percent }
+\newlabel{tab:app_env_specs}{{C.1}{83}{Hardware and Software Environment Used for Training, Perturbation, and XAI Evaluation}{table.caption.110}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C.2}Reproducible Pipeline Scripts and Output Artifacts}{83}{section.C.2}\protected@file@percent }
+\newlabel{app:pipeline_scripts}{{C.2}{83}{Reproducible Pipeline Scripts and Output Artifacts}{section.C.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C.3}Listing of Perturbation Script (Reference)}{83}{section.C.3}\protected@file@percent }
+\newlabel{app:code_listing}{{C.3}{83}{Listing of Perturbation Script (Reference)}{section.C.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {C.2}{\ignorespaces Key Pipeline Scripts and Corresponding Evaluation Outputs}}{84}{table.caption.111}\protected@file@percent }
+\newlabel{tab:app_pipeline_scripts}{{C.2}{84}{Key Pipeline Scripts and Corresponding Evaluation Outputs}{table.caption.111}{}}
+\newlabel{lst:logo_perturbation}{{C.1}{84}{Centered logo perturbation dataset generator (\texttt {centered\_logo\_perturbation.py})}{lstlisting.C.1}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {C.1}{\ignorespaces Centered logo perturbation dataset generator (\texttt  {centered\_logo\_perturbation.py}).}}{84}{lstlisting.C.1}\protected@file@percent }
+\newlabel{lst:noise_perturbation}{{C.2}{88}{Codeword-based noise perturbation dataset generator (\texttt {codeword\_noise\_perturbation.py})}{lstlisting.C.2}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {C.2}{\ignorespaces Codeword-based noise perturbation dataset generator (\texttt  {codeword\_noise\_perturbation.py}).}}{88}{lstlisting.C.2}\protected@file@percent }
 \abx@aux@read@bbl@mdfivesum{B8F43F49C993CA34627324E6A672FD92}
 \abx@aux@defaultrefcontext{0}{basker_raising_2012}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{brown_history_2001}{none/global//global/global/global}
@@ -523,4 +563,4 @@
 \abx@aux@defaultrefcontext{0}{li2018hyperband}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{wilcoxon_individual_1945}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{mcnemar_note_1947}{none/global//global/global/global}
-\gdef \@abspage@last{88}
+\gdef \@abspage@last{95}
