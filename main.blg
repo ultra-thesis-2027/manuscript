@@ -1,56 +1,15 @@
-This is BibTeX, Version 0.99d (TeX Live 2023)
-Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
-The top-level auxiliary file: main.aux
-The style file: IEEEtran.bst
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Database file #1: references.bib
--- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
--- http://www.michaelshell.org/tex/ieeetran/bibtex/
--- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
-
-Done.
-You've used 36 entries,
-            4087 wiz_defined-function locations,
-            1058 strings with 16897 characters,
-and the built_in function-call counts, 25458 in all, are:
-= -- 1981
-> -- 673
-< -- 129
-+ -- 347
-- -- 135
-* -- 1345
-:= -- 3958
-add.period$ -- 84
-call.type$ -- 36
-change.case$ -- 50
-chr.to.int$ -- 309
-cite$ -- 36
-duplicate$ -- 1858
-empty$ -- 2117
-format.name$ -- 164
-if$ -- 5797
-int.to.chr$ -- 0
-int.to.str$ -- 36
-missing$ -- 402
-newline$ -- 203
-num.names$ -- 37
-pop$ -- 1057
-preamble$ -- 1
-purify$ -- 0
-quote$ -- 2
-skip$ -- 1818
-stack$ -- 0
-substring$ -- 800
-swap$ -- 1449
-text.length$ -- 26
-text.prefix$ -- 0
-top$ -- 5
-type$ -- 36
-warning$ -- 0
-while$ -- 90
-width$ -- 38
-write$ -- 439
+[0] Config.pm:329> INFO - This is Biber 2.22
+[0] Config.pm:332> INFO - Logfile is 'main.blg'
+[40] biber:342> INFO - === Sun Nov 29, 2026, 12:28:12
+[50] Biber.pm:421> INFO - Reading 'main.bcf'
+[89] Biber.pm:1002> INFO - Found 42 citekeys in bib section 0
+[95] Biber.pm:4487> INFO - Processing section 0
+[101] Biber.pm:4680> INFO - Looking for bibtex file 'references.bib' for section 0
+[102] bibtex.pm:1713> INFO - LaTeX decoding ...
+[124] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[451] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[451] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[451] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[452] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[469] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[480] bbl.pm:779> INFO - Output to main.bbl
