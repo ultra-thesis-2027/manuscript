@@ -540,15 +540,44 @@
 	Comparing clean, perturbed, and $\text{Perturbed} - \text{Clean}$ shift maps reveals whether perturbations suppress intact structural/encoding evidence or hijack model attention toward modified modules.
 
 \section{Evaluation}
-	All classical baselines and fine-tuned deep learning models are evaluated on identical $10$-fold stratified splits under random seed 42, trained on clean samples and tested on both clean and perturbed counterparts. Predictive performance is measured using Accuracy, Precision, Recall, F1-Score, and ROC-AUC, while adversarial robustness is quantified through absolute Accuracy Drop ($\text{Accuracy}_{\text{clean}} - \text{Accuracy}_{\text{perturbed}}$) and Accuracy Retention ($\text{Accuracy}_{\text{perturbed}} / \text{Accuracy}_{\text{clean}} \times 100\%$).
+	All classical baselines and fine-tuned deep learning models are evaluated on identical $10$-fold stratified splits under a random seed (42), trained on clean samples and tested on both clean and perturbed counterparts. Predictive performance is measured using Accuracy, Precision, Recall, F1-Score, and ROC-AUC, while adversarial robustness is quantified through absolute Accuracy Drop and Accuracy Retention.
+	
+	Let $TP$, $TN$, $FP$, and $FN$ denote true positives (phishing QR codes predicted as phishing), true negatives (benign QR codes predicted as benign), false positives (benign QR codes predicted as phishing), and false negatives (phishing QR codes predicted as benign), respectively, over an evaluation partition of size $N = TP + TN + FP + FN$. Standard threshold-based classification metrics are formally defined as:
+	\begin{equation}
+		\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+		\label{eq:accuracy}
+	\end{equation}
+	\begin{equation}
+		\text{Precision} = \frac{TP}{TP + FP}
+		\label{eq:precision}
+	\end{equation}
+	\begin{equation}
+		\text{Recall} = \frac{TP}{TP + FN}
+		\label{eq:recall}
+	\end{equation}
+	\begin{equation}
+		\text{F1-Score} = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}} = \frac{2TP}{2TP + FP + FN}
+		\label{eq:f1-score}
+	\end{equation}
+	
+	For threshold-independent ranking evaluation, $\text{ROC-AUC}$ denotes the area under the Receiver Operating Characteristic curve---which plots the True Positive Rate ($\text{TPR} = \frac{TP}{TP + FN}$) against the False Positive Rate ($\text{FPR} = \frac{FP}{FP + TN}$) across decision thresholds---representing the probability that a randomly selected phishing sample is assigned a higher predicted score than a randomly selected benign sample.
+	
+	To measure robustness under clean-to-perturbed distribution shifts, let $\text{Accuracy}_{\text{clean}}$ and $\text{Accuracy}_{\text{perturbed}}$ denote a model's accuracy on clean and perturbed test inputs, respectively (computed from unrounded 10-fold mean values prior to rounding). Adversarial robustness is formally quantified by:
+	\begin{equation}
+		\text{Accuracy Drop} = \text{Accuracy}_{\text{clean}} - \text{Accuracy}_{\text{perturbed}}
+		\label{eq:accuracy-drop}
+	\end{equation}
+	\begin{equation}
+		\text{Accuracy Retention}(\%) = \frac{\text{Accuracy}_{\text{perturbed}}}{\text{Accuracy}_{\text{clean}}} \times 100\%
+	\end{equation}
 
-	To assess whether performance shifts between clean and perturbed QR codes are statistically significant within each model ($\alpha = 0.05$), two two-sided non-parametric paired tests are conducted across identical 10-fold stratified cross-validation splits:
+	To assess whether performance shifts between clean and perturbed QR codes are statistically significant within each model ($\alpha = 0.05$) without assuming normal distributions across folds or paired sample outcomes, two two-sided non-parametric paired tests are conducted across 10-fold stratified cross-validation splits:
 	\begin{itemize}
-		\item \textbf{Wilcoxon Signed-Rank Test} \cite{wilcoxon_individual_1945}: Evaluates paired fold-level differences in accuracy across the 10 folds using zero-rank splitting (\texttt{zsplit}) and exact sign-permutation $p$-values to determine whether clean-to-perturbed changes reflect a consistent shift across folds rather than isolated split variance.
+		\item \textbf{Wilcoxon Signed-Rank Test} \cite{wilcoxon_individual_1945}: Evaluates paired fold-level differences in accuracy across the 10 folds to determine whether clean-to-perturbed changes reflect a consistent shift across folds rather than isolated split variance.
 		\item \textbf{McNemar's Test} \cite{mcnemar_note_1947}: Evaluates paired sample-level prediction changes across all 9,987 QR codes using Edwards' continuity-corrected chi-square statistic, $\chi^2 = (|n_{10} - n_{01}| - 1)^2 / (n_{10} + n_{01})$ ($\text{df} = 1$), comparing discordant outcomes---samples correctly classified on clean inputs but misclassified under perturbation ($n_{10}$) against those misclassified when clean but correctly classified under perturbation ($n_{01}$).
 	\end{itemize}
 
-	For cross-model comparison, architectures are compared and ranked by 10-fold mean Perturbed Accuracy alongside F1-Score, ROC-AUC, Accuracy Drop, Accuracy Retention, and each significance outcome of the model whether clean-to-perturbed change is statistically significant ($p < 0.05$) or non-significant ($p \ge 0.05$) under the paired Wilcoxon signed-rank and McNemar tests.
+	For cross-model comparison, architectures are compared and ranked by 10-fold mean Perturbed Accuracy alongside F1-Score, ROC-AUC, Accuracy Drop, Accuracy Retention, and each significance outcome of the model---whether clean-to-perturbed change is statistically significant ($p < 0.05$) or non-significant ($p \ge 0.05$) under the paired Wilcoxon signed-rank and McNemar tests.
 
 \chapter{Results and Discussions}
 \section{Decodable Perturbed QR Dataset Generation}
