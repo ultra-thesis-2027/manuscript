@@ -574,7 +574,10 @@
 	To assess whether performance shifts between clean and perturbed QR codes are statistically significant within each model ($\alpha = 0.05$) without assuming normal distributions across folds or paired sample outcomes, two two-sided non-parametric paired tests are conducted across 10-fold stratified cross-validation splits:
 	\begin{itemize}
 		\item \textbf{Wilcoxon Signed-Rank Test} \cite{wilcoxon_individual_1945}: Evaluates paired fold-level differences in accuracy across the 10 folds to determine whether clean-to-perturbed changes reflect a consistent shift across folds rather than isolated split variance.
-		\item \textbf{McNemar's Test} \cite{mcnemar_note_1947}: Evaluates paired sample-level prediction changes across all 9,987 QR codes using Edwards' continuity-corrected chi-square statistic, $\chi^2 = (|n_{10} - n_{01}| - 1)^2 / (n_{10} + n_{01})$ ($\text{df} = 1$), comparing discordant outcomes---samples correctly classified on clean inputs but misclassified under perturbation ($n_{10}$) against those misclassified when clean but correctly classified under perturbation ($n_{01}$).
+		\item \textbf{McNemar's Test} \cite{mcnemar_note_1947}: Evaluates paired sample-level prediction changes across all 9,987 QR codes, where $n_{10}$ is the count of samples predicted correctly on Clean but incorrectly on Perturbed, and $n_{01}$ is the count predicted incorrectly on Clean but correctly on Perturbed:
+		\begin{equation}
+			\chi^2 = \frac{(|n_{10}-n_{01}|-1)^2}{n_{10}+n_{01}}, \text{df} = 1
+		\end{equation}
 	\end{itemize}
 
 	For cross-model comparison, architectures are compared and ranked by 10-fold mean Perturbed Accuracy alongside F1-Score, ROC-AUC, Accuracy Drop, Accuracy Retention, and each significance outcome of the model---whether clean-to-perturbed change is statistically significant ($p < 0.05$) or non-significant ($p \ge 0.05$) under the paired Wilcoxon signed-rank and McNemar tests.
