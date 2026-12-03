@@ -685,6 +685,109 @@
       \verb https://www.usenix.org/conference/usenixsecurity23/presentation/han-xing
       \endverb
     \endentry
+    \entry{akram_qris_2025}{misc}{}{}
+      \name{author}{3}{}{%
+        {{hash=6e6f1d468528c10b381df75681268286}{%
+           family={Akram},
+           familyi={A\bibinitperiod},
+           given={Muhammad\bibnamedelima Wahid},
+           giveni={M\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=6f3ea65473ab9523857628a0eca3cbde}{%
+           family={Sood},
+           familyi={S\bibinitperiod},
+           given={Keshav},
+           giveni={K\bibinitperiod}}}%
+        {{hash=b4897bda6f391d07ed9429a10764ae4f}{%
+           family={Hassan},
+           familyi={H\bibinitperiod},
+           given={Muneeb\bibnamedelima Ul},
+           giveni={M\bibinitperiod\bibinitdelim U\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{d196c0f5901f7dc4fb93c54ca10bec92}
+      \strng{fullhash}{b7420725201648e9ba3636199d004718}
+      \strng{fullhashraw}{b7420725201648e9ba3636199d004718}
+      \strng{bibnamehash}{b7420725201648e9ba3636199d004718}
+      \strng{authorbibnamehash}{b7420725201648e9ba3636199d004718}
+      \strng{authornamehash}{d196c0f5901f7dc4fb93c54ca10bec92}
+      \strng{authorfullhash}{b7420725201648e9ba3636199d004718}
+      \strng{authorfullhashraw}{b7420725201648e9ba3636199d004718}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{month}{10}
+      \field{note}{arXiv:2510.17175}
+      \field{shorttitle}{{QRïS}}
+      \field{title}{{QRïS}: A Preemptive Novel Method for Quishing Detection Through Structural Features of {QR}}
+      \field{year}{2025}
+      \verb{doi}
+      \verb 10.48550/ARXIV.2510.17175
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2510.17175
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2510.17175
+      \endverb
+    \endentry
+    \entry{akram_alfa_2026}{misc}{}{}
+      \name{author}{4}{}{%
+        {{hash=6e6f1d468528c10b381df75681268286}{%
+           family={Akram},
+           familyi={A\bibinitperiod},
+           given={Muhammad\bibnamedelima Wahid},
+           giveni={M\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=6f3ea65473ab9523857628a0eca3cbde}{%
+           family={Sood},
+           familyi={S\bibinitperiod},
+           given={Keshav},
+           giveni={K\bibinitperiod}}}%
+        {{hash=b4897bda6f391d07ed9429a10764ae4f}{%
+           family={Hassan},
+           familyi={H\bibinitperiod},
+           given={Muneeb\bibnamedelima Ul},
+           giveni={M\bibinitperiod\bibinitdelim U\bibinitperiod}}}%
+        {{hash=0d5a14ce95c78fd78cb9a93a2113b285}{%
+           family={Thiruvady},
+           familyi={T\bibinitperiod},
+           given={Dhananjay},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{d196c0f5901f7dc4fb93c54ca10bec92}
+      \strng{fullhash}{65f4de99176029f1fb03578c9eef3d7d}
+      \strng{fullhashraw}{65f4de99176029f1fb03578c9eef3d7d}
+      \strng{bibnamehash}{65f4de99176029f1fb03578c9eef3d7d}
+      \strng{authorbibnamehash}{65f4de99176029f1fb03578c9eef3d7d}
+      \strng{authornamehash}{d196c0f5901f7dc4fb93c54ca10bec92}
+      \strng{authorfullhash}{65f4de99176029f1fb03578c9eef3d7d}
+      \strng{authorfullhashraw}{65f4de99176029f1fb03578c9eef3d7d}
+      \field{extraname}{2}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{month}{1}
+      \field{note}{arXiv:2601.06768}
+      \field{shorttitle}{{ALFA}}
+      \field{title}{{ALFA}: A Safe-by-Design Approach to Mitigate Quishing Attacks Launched via Fancy {QR} Codes}
+      \field{year}{2026}
+      \verb{doi}
+      \verb 10.48550/ARXIV.2601.06768
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2601.06768
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2601.06768
+      \endverb
+    \endentry
     \entry{trad_detecting_2025}{inproceedings}{}{}
       \name{author}{2}{}{%
         {{hash=456894672eae19e713040f71794e81e5}{%
@@ -729,6 +832,35 @@
       \endverb
       \verb{url}
       \verb https://arxiv.org/abs/2505.03451
+      \endverb
+    \endentry
+    \entry{noauthor_qr_2026}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=fd7b082e1dd6145702ebcfb7b0a20071}{%
+           family={{QRCodeKIT}},
+           familyi={Q\bibinitperiod}}}%
+      }
+      \strng{namehash}{fd7b082e1dd6145702ebcfb7b0a20071}
+      \strng{fullhash}{fd7b082e1dd6145702ebcfb7b0a20071}
+      \strng{fullhashraw}{fd7b082e1dd6145702ebcfb7b0a20071}
+      \strng{bibnamehash}{fd7b082e1dd6145702ebcfb7b0a20071}
+      \strng{authorbibnamehash}{fd7b082e1dd6145702ebcfb7b0a20071}
+      \strng{authornamehash}{fd7b082e1dd6145702ebcfb7b0a20071}
+      \strng{authorfullhash}{fd7b082e1dd6145702ebcfb7b0a20071}
+      \strng{authorfullhashraw}{fd7b082e1dd6145702ebcfb7b0a20071}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{QRCodeKIT}
+      \field{month}{5}
+      \field{title}{{QR} code trends for 2026: What to expect}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://qrcodekit.com/news/qr-code-trends/
+      \endverb
+      \verb{url}
+      \verb https://qrcodekit.com/news/qr-code-trends/
       \endverb
     \endentry
     \entry{alaca_cyber_2023}{article}{}{}
@@ -777,258 +909,6 @@
       \verb https://linkinghub.elsevier.com/retrieve/pii/S0167404822004576
       \endverb
     \endentry
-    \entry{akram_alfa_2026}{misc}{}{}
-      \name{author}{4}{}{%
-        {{hash=6e6f1d468528c10b381df75681268286}{%
-           family={Akram},
-           familyi={A\bibinitperiod},
-           given={Muhammad\bibnamedelima Wahid},
-           giveni={M\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
-        {{hash=6f3ea65473ab9523857628a0eca3cbde}{%
-           family={Sood},
-           familyi={S\bibinitperiod},
-           given={Keshav},
-           giveni={K\bibinitperiod}}}%
-        {{hash=b4897bda6f391d07ed9429a10764ae4f}{%
-           family={Hassan},
-           familyi={H\bibinitperiod},
-           given={Muneeb\bibnamedelima Ul},
-           giveni={M\bibinitperiod\bibinitdelim U\bibinitperiod}}}%
-        {{hash=0d5a14ce95c78fd78cb9a93a2113b285}{%
-           family={Thiruvady},
-           familyi={T\bibinitperiod},
-           given={Dhananjay},
-           giveni={D\bibinitperiod}}}%
-      }
-      \list{publisher}{1}{%
-        {arXiv}%
-      }
-      \strng{namehash}{d196c0f5901f7dc4fb93c54ca10bec92}
-      \strng{fullhash}{65f4de99176029f1fb03578c9eef3d7d}
-      \strng{fullhashraw}{65f4de99176029f1fb03578c9eef3d7d}
-      \strng{bibnamehash}{65f4de99176029f1fb03578c9eef3d7d}
-      \strng{authorbibnamehash}{65f4de99176029f1fb03578c9eef3d7d}
-      \strng{authornamehash}{d196c0f5901f7dc4fb93c54ca10bec92}
-      \strng{authorfullhash}{65f4de99176029f1fb03578c9eef3d7d}
-      \strng{authorfullhashraw}{65f4de99176029f1fb03578c9eef3d7d}
-      \field{extraname}{1}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{shorttitle}
-      \field{month}{1}
-      \field{note}{arXiv:2601.06768}
-      \field{shorttitle}{{ALFA}}
-      \field{title}{{ALFA}: A Safe-by-Design Approach to Mitigate Quishing Attacks Launched via Fancy {QR} Codes}
-      \field{year}{2026}
-      \verb{doi}
-      \verb 10.48550/ARXIV.2601.06768
-      \endverb
-      \verb{urlraw}
-      \verb https://arxiv.org/abs/2601.06768
-      \endverb
-      \verb{url}
-      \verb https://arxiv.org/abs/2601.06768
-      \endverb
-    \endentry
-    \entry{noauthor_qr_2026}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=fd7b082e1dd6145702ebcfb7b0a20071}{%
-           family={{QRCodeKIT}},
-           familyi={Q\bibinitperiod}}}%
-      }
-      \strng{namehash}{fd7b082e1dd6145702ebcfb7b0a20071}
-      \strng{fullhash}{fd7b082e1dd6145702ebcfb7b0a20071}
-      \strng{fullhashraw}{fd7b082e1dd6145702ebcfb7b0a20071}
-      \strng{bibnamehash}{fd7b082e1dd6145702ebcfb7b0a20071}
-      \strng{authorbibnamehash}{fd7b082e1dd6145702ebcfb7b0a20071}
-      \strng{authornamehash}{fd7b082e1dd6145702ebcfb7b0a20071}
-      \strng{authorfullhash}{fd7b082e1dd6145702ebcfb7b0a20071}
-      \strng{authorfullhashraw}{fd7b082e1dd6145702ebcfb7b0a20071}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{QRCodeKIT}
-      \field{month}{5}
-      \field{title}{{QR} code trends for 2026: What to expect}
-      \field{year}{2026}
-      \verb{urlraw}
-      \verb https://qrcodekit.com/news/qr-code-trends/
-      \endverb
-      \verb{url}
-      \verb https://qrcodekit.com/news/qr-code-trends/
-      \endverb
-    \endentry
-    \entry{hendrycks_natural_2019}{misc}{}{}
-      \name{author}{5}{}{%
-        {{hash=86d0b4ecd6b6066d49e7aecde6e5e630}{%
-           family={Hendrycks},
-           familyi={H\bibinitperiod},
-           given={Dan},
-           giveni={D\bibinitperiod}}}%
-        {{hash=af56123c887290eb5efb38f0f768cb6a}{%
-           family={Zhao},
-           familyi={Z\bibinitperiod},
-           given={Kevin},
-           giveni={K\bibinitperiod}}}%
-        {{hash=35f72302a7aebfd095414ce218b8fb5d}{%
-           family={Basart},
-           familyi={B\bibinitperiod},
-           given={Steven},
-           giveni={S\bibinitperiod}}}%
-        {{hash=fe7a7e80c1857d185d3ab01f15fe584d}{%
-           family={Steinhardt},
-           familyi={S\bibinitperiod},
-           given={Jacob},
-           giveni={J\bibinitperiod}}}%
-        {{hash=d458d5f9b64652055bd81d57e4777b22}{%
-           family={Song},
-           familyi={S\bibinitperiod},
-           given={Dawn},
-           giveni={D\bibinitperiod}}}%
-      }
-      \list{publisher}{1}{%
-        {arXiv}%
-      }
-      \strng{namehash}{f461c117afa272374439d2db3ee67282}
-      \strng{fullhash}{0da5afde2a910cbe6d9fbb9a80990eb1}
-      \strng{fullhashraw}{0da5afde2a910cbe6d9fbb9a80990eb1}
-      \strng{bibnamehash}{0da5afde2a910cbe6d9fbb9a80990eb1}
-      \strng{authorbibnamehash}{0da5afde2a910cbe6d9fbb9a80990eb1}
-      \strng{authornamehash}{f461c117afa272374439d2db3ee67282}
-      \strng{authorfullhash}{0da5afde2a910cbe6d9fbb9a80990eb1}
-      \strng{authorfullhashraw}{0da5afde2a910cbe6d9fbb9a80990eb1}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{month}{7}
-      \field{note}{arXiv:1907.07174}
-      \field{title}{Natural Adversarial Examples}
-      \field{urlday}{5}
-      \field{urlmonth}{4}
-      \field{urlyear}{2026}
-      \field{year}{2019}
-      \field{urldateera}{ce}
-      \verb{doi}
-      \verb 10.48550/ARXIV.1907.07174
-      \endverb
-      \verb{urlraw}
-      \verb https://arxiv.org/abs/1907.07174
-      \endverb
-      \verb{url}
-      \verb https://arxiv.org/abs/1907.07174
-      \endverb
-    \endentry
-    \entry{zhao_generating_2017}{misc}{}{}
-      \name{author}{3}{}{%
-        {{hash=0f393f940a8749f7ad2878f38663cc44}{%
-           family={Zhao},
-           familyi={Z\bibinitperiod},
-           given={Zhengli},
-           giveni={Z\bibinitperiod}}}%
-        {{hash=eea1505410ff15d1a2b081186aad5dbb}{%
-           family={Dua},
-           familyi={D\bibinitperiod},
-           given={Dheeru},
-           giveni={D\bibinitperiod}}}%
-        {{hash=0b9694812f0dc77974d99bb875a76d48}{%
-           family={Singh},
-           familyi={S\bibinitperiod},
-           given={Sameer},
-           giveni={S\bibinitperiod}}}%
-      }
-      \list{publisher}{1}{%
-        {arXiv}%
-      }
-      \strng{namehash}{ab386b5c44d158732fdfec17c8b359cf}
-      \strng{fullhash}{3742f2096dfc1e63d0e7259c2e3a1296}
-      \strng{fullhashraw}{3742f2096dfc1e63d0e7259c2e3a1296}
-      \strng{bibnamehash}{3742f2096dfc1e63d0e7259c2e3a1296}
-      \strng{authorbibnamehash}{3742f2096dfc1e63d0e7259c2e3a1296}
-      \strng{authornamehash}{ab386b5c44d158732fdfec17c8b359cf}
-      \strng{authorfullhash}{3742f2096dfc1e63d0e7259c2e3a1296}
-      \strng{authorfullhashraw}{3742f2096dfc1e63d0e7259c2e3a1296}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{month}{10}
-      \field{note}{arXiv:1710.11342}
-      \field{title}{Generating Natural Adversarial Examples}
-      \field{urlday}{5}
-      \field{urlmonth}{4}
-      \field{urlyear}{2026}
-      \field{year}{2017}
-      \field{urldateera}{ce}
-      \verb{doi}
-      \verb 10.48550/ARXIV.1710.11342
-      \endverb
-      \verb{urlraw}
-      \verb https://arxiv.org/abs/1710.11342
-      \endverb
-      \verb{url}
-      \verb https://arxiv.org/abs/1710.11342
-      \endverb
-    \endentry
-    \entry{alshomrani_explainable_2025}{article}{}{}
-      \name{author}{4}{}{%
-        {{hash=2ad1efa3850a7738724c16e480648b06}{%
-           family={Alshomrani},
-           familyi={A\bibinitperiod},
-           given={Mohammed},
-           giveni={M\bibinitperiod}}}%
-        {{hash=bbf2a439733c3a477e4da468314560d6}{%
-           family={Albeshri},
-           familyi={A\bibinitperiod},
-           given={Aiiad},
-           giveni={A\bibinitperiod}}}%
-        {{hash=8cfbd59226c5ef5ba50bfca06316f8e6}{%
-           family={Alsulami},
-           familyi={A\bibinitperiod},
-           given={Abdulaziz\bibnamedelima A.},
-           giveni={A\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
-        {{hash=620d2d5f4fe220842b6f15aeea74aded}{%
-           family={Alturki},
-           familyi={A\bibinitperiod},
-           given={Badraddin},
-           giveni={B\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {en}%
-      }
-      \strng{namehash}{1727052e049052e7ea2f32703c700e8c}
-      \strng{fullhash}{5535475857c784e6eb1b325786f5d494}
-      \strng{fullhashraw}{5535475857c784e6eb1b325786f5d494}
-      \strng{bibnamehash}{5535475857c784e6eb1b325786f5d494}
-      \strng{authorbibnamehash}{5535475857c784e6eb1b325786f5d494}
-      \strng{authornamehash}{1727052e049052e7ea2f32703c700e8c}
-      \strng{authorfullhash}{5535475857c784e6eb1b325786f5d494}
-      \strng{authorfullhashraw}{5535475857c784e6eb1b325786f5d494}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{issn}{1424-8220}
-      \field{journaltitle}{Sensors}
-      \field{month}{7}
-      \field{number}{15}
-      \field{title}{An Explainable Hybrid {CNN}--{Transformer} Architecture for Visual Malware Classification}
-      \field{volume}{25}
-      \field{year}{2025}
-      \field{pages}{4581}
-      \range{pages}{1}
-      \verb{doi}
-      \verb 10.3390/s25154581
-      \endverb
-      \verb{urlraw}
-      \verb https://www.mdpi.com/1424-8220/25/15/4581
-      \endverb
-      \verb{url}
-      \verb https://www.mdpi.com/1424-8220/25/15/4581
-      \endverb
-    \endentry
     \entry{salzberg_c45_1994}{article}{}{}
       \name{author}{1}{}{%
         {{hash=77807756bbb6060dfad8032265d5333d}{%
@@ -1051,8 +931,8 @@
       \strng{authornamehash}{77807756bbb6060dfad8032265d5333d}
       \strng{authorfullhash}{77807756bbb6060dfad8032265d5333d}
       \strng{authorfullhashraw}{77807756bbb6060dfad8032265d5333d}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{shorttitle}
       \field{issn}{0885-6125, 1573-0565}
@@ -1436,57 +1316,6 @@
       \verb https://arxiv.org/abs/2010.11929
       \endverb
     \endentry
-    \entry{ghosal_are_2024}{article}{}{}
-      \name{author}{2}{}{%
-        {{hash=2e246f99bb5962ade15e6700dd7def05}{%
-           family={Ghosal},
-           familyi={G\bibinitperiod},
-           given={Soumya\bibnamedelima Suvra},
-           giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
-        {{hash=06f816641758a5f532df3e6f297cfc97}{%
-           family={Li},
-           familyi={L\bibinitperiod},
-           given={Yixuan},
-           giveni={Y\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {en}%
-      }
-      \strng{namehash}{5c3c51be05029504ded41c211deb54ea}
-      \strng{fullhash}{5c3c51be05029504ded41c211deb54ea}
-      \strng{fullhashraw}{5c3c51be05029504ded41c211deb54ea}
-      \strng{bibnamehash}{5c3c51be05029504ded41c211deb54ea}
-      \strng{authorbibnamehash}{5c3c51be05029504ded41c211deb54ea}
-      \strng{authornamehash}{5c3c51be05029504ded41c211deb54ea}
-      \strng{authorfullhash}{5c3c51be05029504ded41c211deb54ea}
-      \strng{authorfullhashraw}{5c3c51be05029504ded41c211deb54ea}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{issn}{0920-5691}
-      \field{journaltitle}{International Journal of Computer Vision}
-      \field{month}{3}
-      \field{number}{3}
-      \field{title}{Are Vision {Transformers} Robust to Spurious Correlations?}
-      \field{urlday}{28}
-      \field{urlmonth}{11}
-      \field{urlyear}{2026}
-      \field{volume}{132}
-      \field{year}{2024}
-      \field{urldateera}{ce}
-      \field{pages}{689\bibrangedash 709}
-      \range{pages}{21}
-      \verb{doi}
-      \verb 10.1007/s11263-023-01916-5
-      \endverb
-      \verb{urlraw}
-      \verb https://link.springer.com/10.1007/s11263-023-01916-5
-      \endverb
-      \verb{url}
-      \verb https://link.springer.com/10.1007/s11263-023-01916-5
-      \endverb
-    \endentry
     \entry{mauricio_comparing_2023}{article}{}{}
       \name{author}{3}{}{%
         {{hash=6857df6af31e2ec9cd57697f964e88c1}{%
@@ -1542,6 +1371,172 @@
       \endverb
       \verb{url}
       \verb https://www.mdpi.com/2076-3417/13/9/5521
+      \endverb
+    \endentry
+    \entry{lundberg_unified_2017}{misc}{}{}
+      \name{author}{2}{}{%
+        {{hash=b659ebc88023a12a732b4db9afdede3d}{%
+           family={Lundberg},
+           familyi={L\bibinitperiod},
+           given={Scott},
+           giveni={S\bibinitperiod}}}%
+        {{hash=ee964079d93879aaef2382a5fff343d3}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Su-In},
+           giveni={S\bibinithyphendelim I\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{92d799a71ca7ae2c3ebec3ec87e85189}
+      \strng{fullhash}{92d799a71ca7ae2c3ebec3ec87e85189}
+      \strng{fullhashraw}{92d799a71ca7ae2c3ebec3ec87e85189}
+      \strng{bibnamehash}{92d799a71ca7ae2c3ebec3ec87e85189}
+      \strng{authorbibnamehash}{92d799a71ca7ae2c3ebec3ec87e85189}
+      \strng{authornamehash}{92d799a71ca7ae2c3ebec3ec87e85189}
+      \strng{authorfullhash}{92d799a71ca7ae2c3ebec3ec87e85189}
+      \strng{authorfullhashraw}{92d799a71ca7ae2c3ebec3ec87e85189}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{arXiv:1705.07874}
+      \field{title}{A Unified Approach to Interpreting Model Predictions}
+      \field{urlday}{24}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2017}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.48550/ARXIV.1705.07874
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/1705.07874
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/1705.07874
+      \endverb
+    \endentry
+    \entry{selvaraju_grad-cam_2020}{article}{}{}
+      \name{author}{6}{}{%
+        {{hash=2bb65ae1ae492d8a5f0410b495e608cf}{%
+           family={Selvaraju},
+           familyi={S\bibinitperiod},
+           given={Ramprasaath\bibnamedelima R.},
+           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=615d55ccf6f32ec74ad65001e3a4ebbb}{%
+           family={Cogswell},
+           familyi={C\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+        {{hash=95fdc805087b8b7c1bb60f09d4ee2641}{%
+           family={Das},
+           familyi={D\bibinitperiod},
+           given={Abhishek},
+           giveni={A\bibinitperiod}}}%
+        {{hash=485265d172ca1779fa9691a5b6091cc8}{%
+           family={Vedantam},
+           familyi={V\bibinitperiod},
+           given={Ramakrishna},
+           giveni={R\bibinitperiod}}}%
+        {{hash=d0ab7a4601951a0c59352f1dcb531afb}{%
+           family={Parikh},
+           familyi={P\bibinitperiod},
+           given={Devi},
+           giveni={D\bibinitperiod}}}%
+        {{hash=d0a408119272ca1bd49b625e3b927d05}{%
+           family={Batra},
+           familyi={B\bibinitperiod},
+           given={Dhruv},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{44b36a9d8aed667d91631e9717a56509}
+      \strng{fullhash}{aa15df90de6a99f6dc73b935fda62089}
+      \strng{fullhashraw}{aa15df90de6a99f6dc73b935fda62089}
+      \strng{bibnamehash}{aa15df90de6a99f6dc73b935fda62089}
+      \strng{authorbibnamehash}{aa15df90de6a99f6dc73b935fda62089}
+      \strng{authornamehash}{44b36a9d8aed667d91631e9717a56509}
+      \strng{authorfullhash}{aa15df90de6a99f6dc73b935fda62089}
+      \strng{authorfullhashraw}{aa15df90de6a99f6dc73b935fda62089}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{issn}{0920-5691}
+      \field{journaltitle}{International Journal of Computer Vision}
+      \field{month}{2}
+      \field{number}{2}
+      \field{shorttitle}{{Grad-CAM}}
+      \field{title}{{Grad-CAM}: Visual Explanations from Deep Networks via Gradient-Based Localization}
+      \field{volume}{128}
+      \field{year}{2020}
+      \field{pages}{336\bibrangedash 359}
+      \range{pages}{24}
+      \verb{doi}
+      \verb 10.1007/s11263-019-01228-7
+      \endverb
+      \verb{urlraw}
+      \verb http://link.springer.com/10.1007/s11263-019-01228-7
+      \endverb
+      \verb{url}
+      \verb http://link.springer.com/10.1007/s11263-019-01228-7
+      \endverb
+    \endentry
+    \entry{abnar_quantifying_2020}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=f975fd62621fc055339fdf5f3f64d41d}{%
+           family={Abnar},
+           familyi={A\bibinitperiod},
+           given={Samira},
+           giveni={S\bibinitperiod}}}%
+        {{hash=44ad51ff065eed44fec5244bbae59fd4}{%
+           family={Zuidema},
+           familyi={Z\bibinitperiod},
+           given={Willem},
+           giveni={W\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \list{location}{1}{%
+        {Online}%
+      }
+      \list{publisher}{1}{%
+        {Association for Computational Linguistics}%
+      }
+      \strng{namehash}{0c514d65ea282376df5c6895d9467080}
+      \strng{fullhash}{0c514d65ea282376df5c6895d9467080}
+      \strng{fullhashraw}{0c514d65ea282376df5c6895d9467080}
+      \strng{bibnamehash}{0c514d65ea282376df5c6895d9467080}
+      \strng{authorbibnamehash}{0c514d65ea282376df5c6895d9467080}
+      \strng{authornamehash}{0c514d65ea282376df5c6895d9467080}
+      \strng{authorfullhash}{0c514d65ea282376df5c6895d9467080}
+      \strng{authorfullhashraw}{0c514d65ea282376df5c6895d9467080}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics ({ACL})}
+      \field{title}{Quantifying Attention Flow in {Transformers}}
+      \field{urlday}{24}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2020}
+      \field{urldateera}{ce}
+      \field{pages}{4190\bibrangedash 4197}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.18653/v1/2020.acl-main.385
+      \endverb
+      \verb{urlraw}
+      \verb https://www.aclweb.org/anthology/2020.acl-main.385
+      \endverb
+      \verb{url}
+      \verb https://www.aclweb.org/anthology/2020.acl-main.385
       \endverb
     \endentry
     \entry{zhang_demystifying_2025}{inproceedings}{}{}
@@ -1668,8 +1663,8 @@
       \strng{authornamehash}{f8aed5099528c18ff55113d302e0eb78}
       \strng{authorfullhash}{92282a0dbcae417746954f19b230870d}
       \strng{authorfullhashraw}{92282a0dbcae417746954f19b230870d}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issn}{1526-1506}
@@ -1771,308 +1766,167 @@
       \verb https://arxiv.org/abs/2602.09015
       \endverb
     \endentry
-    \entry{akram_qris_2025}{misc}{}{}
-      \name{author}{3}{}{%
-        {{hash=6e6f1d468528c10b381df75681268286}{%
-           family={Akram},
-           familyi={A\bibinitperiod},
-           given={Muhammad\bibnamedelima Wahid},
-           giveni={M\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
-        {{hash=6f3ea65473ab9523857628a0eca3cbde}{%
-           family={Sood},
-           familyi={S\bibinitperiod},
-           given={Keshav},
-           giveni={K\bibinitperiod}}}%
-        {{hash=b4897bda6f391d07ed9429a10764ae4f}{%
-           family={Hassan},
+    \entry{hendrycks_natural_2019}{misc}{}{}
+      \name{author}{5}{}{%
+        {{hash=86d0b4ecd6b6066d49e7aecde6e5e630}{%
+           family={Hendrycks},
            familyi={H\bibinitperiod},
-           given={Muneeb\bibnamedelima Ul},
-           giveni={M\bibinitperiod\bibinitdelim U\bibinitperiod}}}%
+           given={Dan},
+           giveni={D\bibinitperiod}}}%
+        {{hash=af56123c887290eb5efb38f0f768cb6a}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Kevin},
+           giveni={K\bibinitperiod}}}%
+        {{hash=35f72302a7aebfd095414ce218b8fb5d}{%
+           family={Basart},
+           familyi={B\bibinitperiod},
+           given={Steven},
+           giveni={S\bibinitperiod}}}%
+        {{hash=fe7a7e80c1857d185d3ab01f15fe584d}{%
+           family={Steinhardt},
+           familyi={S\bibinitperiod},
+           given={Jacob},
+           giveni={J\bibinitperiod}}}%
+        {{hash=d458d5f9b64652055bd81d57e4777b22}{%
+           family={Song},
+           familyi={S\bibinitperiod},
+           given={Dawn},
+           giveni={D\bibinitperiod}}}%
       }
       \list{publisher}{1}{%
         {arXiv}%
       }
-      \strng{namehash}{d196c0f5901f7dc4fb93c54ca10bec92}
-      \strng{fullhash}{b7420725201648e9ba3636199d004718}
-      \strng{fullhashraw}{b7420725201648e9ba3636199d004718}
-      \strng{bibnamehash}{b7420725201648e9ba3636199d004718}
-      \strng{authorbibnamehash}{b7420725201648e9ba3636199d004718}
-      \strng{authornamehash}{d196c0f5901f7dc4fb93c54ca10bec92}
-      \strng{authorfullhash}{b7420725201648e9ba3636199d004718}
-      \strng{authorfullhashraw}{b7420725201648e9ba3636199d004718}
-      \field{extraname}{2}
+      \strng{namehash}{f461c117afa272374439d2db3ee67282}
+      \strng{fullhash}{0da5afde2a910cbe6d9fbb9a80990eb1}
+      \strng{fullhashraw}{0da5afde2a910cbe6d9fbb9a80990eb1}
+      \strng{bibnamehash}{0da5afde2a910cbe6d9fbb9a80990eb1}
+      \strng{authorbibnamehash}{0da5afde2a910cbe6d9fbb9a80990eb1}
+      \strng{authornamehash}{f461c117afa272374439d2db3ee67282}
+      \strng{authorfullhash}{0da5afde2a910cbe6d9fbb9a80990eb1}
+      \strng{authorfullhashraw}{0da5afde2a910cbe6d9fbb9a80990eb1}
       \field{sortinit}{5}
       \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
-      \field{labeltitlesource}{shorttitle}
-      \field{month}{10}
-      \field{note}{arXiv:2510.17175}
-      \field{shorttitle}{{QRïS}}
-      \field{title}{{QRïS}: A Preemptive Novel Method for Quishing Detection Through Structural Features of {QR}}
-      \field{year}{2025}
-      \verb{doi}
-      \verb 10.48550/ARXIV.2510.17175
-      \endverb
-      \verb{urlraw}
-      \verb https://arxiv.org/abs/2510.17175
-      \endverb
-      \verb{url}
-      \verb https://arxiv.org/abs/2510.17175
-      \endverb
-    \endentry
-    \entry{polyakov_comparative_2026}{misc}{}{}
-      \name{author}{2}{}{%
-        {{hash=23f8c7e2b630c507f886dfb9f473b06b}{%
-           family={Polyakov},
-           familyi={P\bibinitperiod},
-           given={Andrey},
-           giveni={A\bibinitperiod}}}%
-        {{hash=21be775aa341631b5dad7249451b334e}{%
-           family={Polyakov},
-           familyi={P\bibinitperiod},
-           given={Vladimir},
-           giveni={V\bibinitperiod}}}%
-      }
-      \list{publisher}{1}{%
-        {SSRN}%
-      }
-      \strng{namehash}{bbb4da8083211f7b13bd9f2631e79e58}
-      \strng{fullhash}{bbb4da8083211f7b13bd9f2631e79e58}
-      \strng{fullhashraw}{bbb4da8083211f7b13bd9f2631e79e58}
-      \strng{bibnamehash}{bbb4da8083211f7b13bd9f2631e79e58}
-      \strng{authorbibnamehash}{bbb4da8083211f7b13bd9f2631e79e58}
-      \strng{authornamehash}{bbb4da8083211f7b13bd9f2631e79e58}
-      \strng{authorfullhash}{bbb4da8083211f7b13bd9f2631e79e58}
-      \strng{authorfullhashraw}{bbb4da8083211f7b13bd9f2631e79e58}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
-      \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{month}{8}
-      \field{title}{Comparative Analysis of Robustness of {ResNet-18} and {ResNet-50} Architectures to Noise Distortions in Pneumonia Classification from Chest {X}-ray Images}
-      \field{urlday}{24}
-      \field{urlmonth}{11}
+      \field{month}{7}
+      \field{note}{arXiv:1907.07174}
+      \field{title}{Natural Adversarial Examples}
+      \field{urlday}{5}
+      \field{urlmonth}{4}
       \field{urlyear}{2026}
-      \field{year}{2026}
+      \field{year}{2019}
       \field{urldateera}{ce}
       \verb{doi}
-      \verb 10.2139/ssrn.7233558
+      \verb 10.48550/ARXIV.1907.07174
       \endverb
       \verb{urlraw}
-      \verb https://www.ssrn.com/abstract=7233558
+      \verb https://arxiv.org/abs/1907.07174
       \endverb
       \verb{url}
-      \verb https://www.ssrn.com/abstract=7233558
+      \verb https://arxiv.org/abs/1907.07174
       \endverb
     \endentry
-    \entry{ndayisabye_phishvit_2026}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=de9ff228ba8fe8227e7b5268e3bbc8e7}{%
-           family={Ndayisabye},
-           familyi={N\bibinitperiod},
-           given={Jean\bibnamedelima Chrysostome},
-           giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {en}%
-      }
-      \list{publisher}{1}{%
-        {ScienceOpen Preprints}%
-      }
-      \strng{namehash}{de9ff228ba8fe8227e7b5268e3bbc8e7}
-      \strng{fullhash}{de9ff228ba8fe8227e7b5268e3bbc8e7}
-      \strng{fullhashraw}{de9ff228ba8fe8227e7b5268e3bbc8e7}
-      \strng{bibnamehash}{de9ff228ba8fe8227e7b5268e3bbc8e7}
-      \strng{authorbibnamehash}{de9ff228ba8fe8227e7b5268e3bbc8e7}
-      \strng{authornamehash}{de9ff228ba8fe8227e7b5268e3bbc8e7}
-      \strng{authorfullhash}{de9ff228ba8fe8227e7b5268e3bbc8e7}
-      \strng{authorfullhashraw}{de9ff228ba8fe8227e7b5268e3bbc8e7}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{shorttitle}
-      \field{month}{4}
-      \field{shorttitle}{{PhishViT}}
-      \field{title}{{PhishViT}: A Vision {Transformer}-Based Framework for Real-Time Phishing Detection from Webpage Screenshots}
-      \field{urlday}{28}
-      \field{urlmonth}{11}
-      \field{urlyear}{2026}
-      \field{year}{2026}
-      \field{urldateera}{ce}
-      \verb{doi}
-      \verb 10.14293/PR2199.003341.v1
-      \endverb
-      \verb{urlraw}
-      \verb https://scienceopen.com/hosted-document?doi=10.14293/PR2199.003341.v1
-      \endverb
-      \verb{url}
-      \verb https://scienceopen.com/hosted-document?doi=10.14293/PR2199.003341.v1
-      \endverb
-    \endentry
-    \entry{lundberg_unified_2017}{misc}{}{}
-      \name{author}{2}{}{%
-        {{hash=b659ebc88023a12a732b4db9afdede3d}{%
-           family={Lundberg},
-           familyi={L\bibinitperiod},
-           given={Scott},
+    \entry{zhao_generating_2017}{misc}{}{}
+      \name{author}{3}{}{%
+        {{hash=0f393f940a8749f7ad2878f38663cc44}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Zhengli},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=eea1505410ff15d1a2b081186aad5dbb}{%
+           family={Dua},
+           familyi={D\bibinitperiod},
+           given={Dheeru},
+           giveni={D\bibinitperiod}}}%
+        {{hash=0b9694812f0dc77974d99bb875a76d48}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Sameer},
            giveni={S\bibinitperiod}}}%
-        {{hash=ee964079d93879aaef2382a5fff343d3}{%
-           family={Lee},
-           familyi={L\bibinitperiod},
-           given={Su-In},
-           giveni={S\bibinithyphendelim I\bibinitperiod}}}%
       }
       \list{publisher}{1}{%
         {arXiv}%
       }
-      \strng{namehash}{92d799a71ca7ae2c3ebec3ec87e85189}
-      \strng{fullhash}{92d799a71ca7ae2c3ebec3ec87e85189}
-      \strng{fullhashraw}{92d799a71ca7ae2c3ebec3ec87e85189}
-      \strng{bibnamehash}{92d799a71ca7ae2c3ebec3ec87e85189}
-      \strng{authorbibnamehash}{92d799a71ca7ae2c3ebec3ec87e85189}
-      \strng{authornamehash}{92d799a71ca7ae2c3ebec3ec87e85189}
-      \strng{authorfullhash}{92d799a71ca7ae2c3ebec3ec87e85189}
-      \strng{authorfullhashraw}{92d799a71ca7ae2c3ebec3ec87e85189}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \strng{namehash}{ab386b5c44d158732fdfec17c8b359cf}
+      \strng{fullhash}{3742f2096dfc1e63d0e7259c2e3a1296}
+      \strng{fullhashraw}{3742f2096dfc1e63d0e7259c2e3a1296}
+      \strng{bibnamehash}{3742f2096dfc1e63d0e7259c2e3a1296}
+      \strng{authorbibnamehash}{3742f2096dfc1e63d0e7259c2e3a1296}
+      \strng{authornamehash}{ab386b5c44d158732fdfec17c8b359cf}
+      \strng{authorfullhash}{3742f2096dfc1e63d0e7259c2e3a1296}
+      \strng{authorfullhashraw}{3742f2096dfc1e63d0e7259c2e3a1296}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{note}{arXiv:1705.07874}
-      \field{title}{A Unified Approach to Interpreting Model Predictions}
-      \field{urlday}{24}
-      \field{urlmonth}{11}
+      \field{month}{10}
+      \field{note}{arXiv:1710.11342}
+      \field{title}{Generating Natural Adversarial Examples}
+      \field{urlday}{5}
+      \field{urlmonth}{4}
       \field{urlyear}{2026}
       \field{year}{2017}
       \field{urldateera}{ce}
       \verb{doi}
-      \verb 10.48550/ARXIV.1705.07874
+      \verb 10.48550/ARXIV.1710.11342
       \endverb
       \verb{urlraw}
-      \verb https://arxiv.org/abs/1705.07874
+      \verb https://arxiv.org/abs/1710.11342
       \endverb
       \verb{url}
-      \verb https://arxiv.org/abs/1705.07874
+      \verb https://arxiv.org/abs/1710.11342
       \endverb
     \endentry
-    \entry{selvaraju_grad-cam_2020}{article}{}{}
-      \name{author}{6}{}{%
-        {{hash=2bb65ae1ae492d8a5f0410b495e608cf}{%
-           family={Selvaraju},
-           familyi={S\bibinitperiod},
-           given={Ramprasaath\bibnamedelima R.},
-           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
-        {{hash=615d55ccf6f32ec74ad65001e3a4ebbb}{%
-           family={Cogswell},
-           familyi={C\bibinitperiod},
-           given={Michael},
-           giveni={M\bibinitperiod}}}%
-        {{hash=95fdc805087b8b7c1bb60f09d4ee2641}{%
-           family={Das},
-           familyi={D\bibinitperiod},
-           given={Abhishek},
-           giveni={A\bibinitperiod}}}%
-        {{hash=485265d172ca1779fa9691a5b6091cc8}{%
-           family={Vedantam},
-           familyi={V\bibinitperiod},
-           given={Ramakrishna},
-           giveni={R\bibinitperiod}}}%
-        {{hash=d0ab7a4601951a0c59352f1dcb531afb}{%
-           family={Parikh},
-           familyi={P\bibinitperiod},
-           given={Devi},
-           giveni={D\bibinitperiod}}}%
-        {{hash=d0a408119272ca1bd49b625e3b927d05}{%
-           family={Batra},
-           familyi={B\bibinitperiod},
-           given={Dhruv},
-           giveni={D\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {en}%
-      }
-      \strng{namehash}{44b36a9d8aed667d91631e9717a56509}
-      \strng{fullhash}{aa15df90de6a99f6dc73b935fda62089}
-      \strng{fullhashraw}{aa15df90de6a99f6dc73b935fda62089}
-      \strng{bibnamehash}{aa15df90de6a99f6dc73b935fda62089}
-      \strng{authorbibnamehash}{aa15df90de6a99f6dc73b935fda62089}
-      \strng{authornamehash}{44b36a9d8aed667d91631e9717a56509}
-      \strng{authorfullhash}{aa15df90de6a99f6dc73b935fda62089}
-      \strng{authorfullhashraw}{aa15df90de6a99f6dc73b935fda62089}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{shorttitle}
-      \field{issn}{0920-5691}
-      \field{journaltitle}{International Journal of Computer Vision}
-      \field{month}{2}
-      \field{number}{2}
-      \field{shorttitle}{{Grad-CAM}}
-      \field{title}{{Grad-CAM}: Visual Explanations from Deep Networks via Gradient-Based Localization}
-      \field{volume}{128}
-      \field{year}{2020}
-      \field{pages}{336\bibrangedash 359}
-      \range{pages}{24}
-      \verb{doi}
-      \verb 10.1007/s11263-019-01228-7
-      \endverb
-      \verb{urlraw}
-      \verb http://link.springer.com/10.1007/s11263-019-01228-7
-      \endverb
-      \verb{url}
-      \verb http://link.springer.com/10.1007/s11263-019-01228-7
-      \endverb
-    \endentry
-    \entry{abnar_quantifying_2020}{inproceedings}{}{}
+    \entry{ghosal_are_2024}{article}{}{}
       \name{author}{2}{}{%
-        {{hash=f975fd62621fc055339fdf5f3f64d41d}{%
-           family={Abnar},
-           familyi={A\bibinitperiod},
-           given={Samira},
-           giveni={S\bibinitperiod}}}%
-        {{hash=44ad51ff065eed44fec5244bbae59fd4}{%
-           family={Zuidema},
-           familyi={Z\bibinitperiod},
-           given={Willem},
-           giveni={W\bibinitperiod}}}%
+        {{hash=2e246f99bb5962ade15e6700dd7def05}{%
+           family={Ghosal},
+           familyi={G\bibinitperiod},
+           given={Soumya\bibnamedelima Suvra},
+           giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=06f816641758a5f532df3e6f297cfc97}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Yixuan},
+           giveni={Y\bibinitperiod}}}%
       }
       \list{language}{1}{%
         {en}%
       }
-      \list{location}{1}{%
-        {Online}%
-      }
-      \list{publisher}{1}{%
-        {Association for Computational Linguistics}%
-      }
-      \strng{namehash}{0c514d65ea282376df5c6895d9467080}
-      \strng{fullhash}{0c514d65ea282376df5c6895d9467080}
-      \strng{fullhashraw}{0c514d65ea282376df5c6895d9467080}
-      \strng{bibnamehash}{0c514d65ea282376df5c6895d9467080}
-      \strng{authorbibnamehash}{0c514d65ea282376df5c6895d9467080}
-      \strng{authornamehash}{0c514d65ea282376df5c6895d9467080}
-      \strng{authorfullhash}{0c514d65ea282376df5c6895d9467080}
-      \strng{authorfullhashraw}{0c514d65ea282376df5c6895d9467080}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \strng{namehash}{5c3c51be05029504ded41c211deb54ea}
+      \strng{fullhash}{5c3c51be05029504ded41c211deb54ea}
+      \strng{fullhashraw}{5c3c51be05029504ded41c211deb54ea}
+      \strng{bibnamehash}{5c3c51be05029504ded41c211deb54ea}
+      \strng{authorbibnamehash}{5c3c51be05029504ded41c211deb54ea}
+      \strng{authornamehash}{5c3c51be05029504ded41c211deb54ea}
+      \strng{authorfullhash}{5c3c51be05029504ded41c211deb54ea}
+      \strng{authorfullhashraw}{5c3c51be05029504ded41c211deb54ea}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{booktitle}{Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics ({ACL})}
-      \field{title}{Quantifying Attention Flow in {Transformers}}
-      \field{urlday}{24}
+      \field{issn}{0920-5691}
+      \field{journaltitle}{International Journal of Computer Vision}
+      \field{month}{3}
+      \field{number}{3}
+      \field{title}{Are Vision {Transformers} Robust to Spurious Correlations?}
+      \field{urlday}{28}
       \field{urlmonth}{11}
       \field{urlyear}{2026}
-      \field{year}{2020}
+      \field{volume}{132}
+      \field{year}{2024}
       \field{urldateera}{ce}
-      \field{pages}{4190\bibrangedash 4197}
-      \range{pages}{8}
+      \field{pages}{689\bibrangedash 709}
+      \range{pages}{21}
       \verb{doi}
-      \verb 10.18653/v1/2020.acl-main.385
+      \verb 10.1007/s11263-023-01916-5
       \endverb
       \verb{urlraw}
-      \verb https://www.aclweb.org/anthology/2020.acl-main.385
+      \verb https://link.springer.com/10.1007/s11263-023-01916-5
       \endverb
       \verb{url}
-      \verb https://www.aclweb.org/anthology/2020.acl-main.385
+      \verb https://link.springer.com/10.1007/s11263-023-01916-5
       \endverb
     \endentry
     \entry{akiba_optuna_2019}{inproceedings}{}{}
@@ -2120,8 +1974,8 @@
       \strng{authornamehash}{0da4c5b8107cb83a6bd4ba0c9b294621}
       \strng{authorfullhash}{6a8f61fd5680dbd348b2b27b4a54d0d8}
       \strng{authorfullhashraw}{6a8f61fd5680dbd348b2b27b4a54d0d8}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{shorttitle}
       \field{booktitle}{Proceedings of the 25th {ACM} {SIGKDD} International Conference on Knowledge Discovery \& Data Mining ({KDD})}
@@ -2177,8 +2031,8 @@
       \strng{authornamehash}{3dd3e1572748cb73912ad4467b93c74b}
       \strng{authorfullhash}{32e09731d91a45b9d92d94246abb7fe7}
       \strng{authorfullhashraw}{32e09731d91a45b9d92d94246abb7fe7}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Advances in Neural Information Processing Systems}
@@ -2222,8 +2076,8 @@
       \strng{authornamehash}{60c45ec23c5a0d5531344a38753d8d90}
       \strng{authorfullhash}{5cff1402032f5d8014288fda8317ceda}
       \strng{authorfullhashraw}{5cff1402032f5d8014288fda8317ceda}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Journal of Machine Learning Research}
@@ -2250,8 +2104,8 @@
       \strng{authornamehash}{405b308b1e8e33ef3275bf6cb9c9b281}
       \strng{authorfullhash}{405b308b1e8e33ef3275bf6cb9c9b281}
       \strng{authorfullhashraw}{405b308b1e8e33ef3275bf6cb9c9b281}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issn}{0099-4987}
@@ -2296,8 +2150,8 @@
       \strng{authornamehash}{3c2670ad8954343917d3fd0384a23703}
       \strng{authorfullhash}{3c2670ad8954343917d3fd0384a23703}
       \strng{authorfullhashraw}{3c2670ad8954343917d3fd0384a23703}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issn}{0033-3123}
