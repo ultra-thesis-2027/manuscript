@@ -1418,125 +1418,85 @@
       \verb https://arxiv.org/abs/1705.07874
       \endverb
     \endentry
-    \entry{selvaraju_grad-cam_2020}{article}{}{}
-      \name{author}{6}{}{%
-        {{hash=2bb65ae1ae492d8a5f0410b495e608cf}{%
-           family={Selvaraju},
+    \entry{salih_perspective_2025}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=71cc7a471324dcd6f181497acc03e751}{%
+           family={Salih},
            familyi={S\bibinitperiod},
-           given={Ramprasaath\bibnamedelima R.},
-           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
-        {{hash=615d55ccf6f32ec74ad65001e3a4ebbb}{%
-           family={Cogswell},
-           familyi={C\bibinitperiod},
-           given={Michael},
-           giveni={M\bibinitperiod}}}%
-        {{hash=95fdc805087b8b7c1bb60f09d4ee2641}{%
-           family={Das},
-           familyi={D\bibinitperiod},
-           given={Abhishek},
-           giveni={A\bibinitperiod}}}%
-        {{hash=485265d172ca1779fa9691a5b6091cc8}{%
-           family={Vedantam},
-           familyi={V\bibinitperiod},
-           given={Ramakrishna},
-           giveni={R\bibinitperiod}}}%
-        {{hash=d0ab7a4601951a0c59352f1dcb531afb}{%
-           family={Parikh},
+           given={Ahmed\bibnamedelima M.},
+           giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=613d13d8f4fc2e49d6b974e9f9325c51}{%
+           family={Raisi‐Estabragh},
+           familyi={R\bibinithyphendelim E\bibinitperiod},
+           given={Zahra},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=061e41bf0f82d4fde89f7746755e0ccb}{%
+           family={Galazzo},
+           familyi={G\bibinitperiod},
+           given={Ilaria\bibnamedelima Boscolo},
+           giveni={I\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=6d839b48e2382fec538c109895b536f5}{%
+           family={Radeva},
+           familyi={R\bibinitperiod},
+           given={Petia},
+           giveni={P\bibinitperiod}}}%
+        {{hash=d7b5c8def89d4066e2f84eec806b1586}{%
+           family={Petersen},
            familyi={P\bibinitperiod},
-           given={Devi},
-           giveni={D\bibinitperiod}}}%
-        {{hash=d0a408119272ca1bd49b625e3b927d05}{%
-           family={Batra},
-           familyi={B\bibinitperiod},
-           given={Dhruv},
-           giveni={D\bibinitperiod}}}%
+           given={Steffen\bibnamedelima E.},
+           giveni={S\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=7afea3dacf80d06a4da14f3689e1b2ae}{%
+           family={Lekadir},
+           familyi={L\bibinitperiod},
+           given={Karim},
+           giveni={K\bibinitperiod}}}%
+        {{hash=3c60ec3d1224c0dc3491c2728509b6b9}{%
+           family={Menegaz},
+           familyi={M\bibinitperiod},
+           given={Gloria},
+           giveni={G\bibinitperiod}}}%
       }
       \list{language}{1}{%
         {en}%
       }
-      \strng{namehash}{44b36a9d8aed667d91631e9717a56509}
-      \strng{fullhash}{aa15df90de6a99f6dc73b935fda62089}
-      \strng{fullhashraw}{aa15df90de6a99f6dc73b935fda62089}
-      \strng{bibnamehash}{aa15df90de6a99f6dc73b935fda62089}
-      \strng{authorbibnamehash}{aa15df90de6a99f6dc73b935fda62089}
-      \strng{authornamehash}{44b36a9d8aed667d91631e9717a56509}
-      \strng{authorfullhash}{aa15df90de6a99f6dc73b935fda62089}
-      \strng{authorfullhashraw}{aa15df90de6a99f6dc73b935fda62089}
+      \strng{namehash}{4ffc58376305aa845d93ed64c0ffca61}
+      \strng{fullhash}{d985a77a52c9aa8aaa0a0888c7fed0b1}
+      \strng{fullhashraw}{d985a77a52c9aa8aaa0a0888c7fed0b1}
+      \strng{bibnamehash}{4ffc58376305aa845d93ed64c0ffca61}
+      \strng{authorbibnamehash}{4ffc58376305aa845d93ed64c0ffca61}
+      \strng{authornamehash}{4ffc58376305aa845d93ed64c0ffca61}
+      \strng{authorfullhash}{d985a77a52c9aa8aaa0a0888c7fed0b1}
+      \strng{authorfullhashraw}{d985a77a52c9aa8aaa0a0888c7fed0b1}
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{shorttitle}
-      \field{issn}{0920-5691}
-      \field{journaltitle}{International Journal of Computer Vision}
-      \field{month}{2}
-      \field{number}{2}
-      \field{shorttitle}{{Grad-CAM}}
-      \field{title}{{Grad-CAM}: Visual Explanations from Deep Networks via Gradient-Based Localization}
-      \field{volume}{128}
-      \field{year}{2020}
-      \field{pages}{336\bibrangedash 359}
-      \range{pages}{24}
-      \verb{doi}
-      \verb 10.1007/s11263-019-01228-7
-      \endverb
-      \verb{urlraw}
-      \verb http://link.springer.com/10.1007/s11263-019-01228-7
-      \endverb
-      \verb{url}
-      \verb http://link.springer.com/10.1007/s11263-019-01228-7
-      \endverb
-    \endentry
-    \entry{abnar_quantifying_2020}{inproceedings}{}{}
-      \name{author}{2}{}{%
-        {{hash=f975fd62621fc055339fdf5f3f64d41d}{%
-           family={Abnar},
-           familyi={A\bibinitperiod},
-           given={Samira},
-           giveni={S\bibinitperiod}}}%
-        {{hash=44ad51ff065eed44fec5244bbae59fd4}{%
-           family={Zuidema},
-           familyi={Z\bibinitperiod},
-           given={Willem},
-           giveni={W\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {en}%
-      }
-      \list{location}{1}{%
-        {Online}%
-      }
-      \list{publisher}{1}{%
-        {Association for Computational Linguistics}%
-      }
-      \strng{namehash}{0c514d65ea282376df5c6895d9467080}
-      \strng{fullhash}{0c514d65ea282376df5c6895d9467080}
-      \strng{fullhashraw}{0c514d65ea282376df5c6895d9467080}
-      \strng{bibnamehash}{0c514d65ea282376df5c6895d9467080}
-      \strng{authorbibnamehash}{0c514d65ea282376df5c6895d9467080}
-      \strng{authornamehash}{0c514d65ea282376df5c6895d9467080}
-      \strng{authorfullhash}{0c514d65ea282376df5c6895d9467080}
-      \strng{authorfullhashraw}{0c514d65ea282376df5c6895d9467080}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics ({ACL})}
-      \field{title}{Quantifying Attention Flow in {Transformers}}
-      \field{urlday}{24}
-      \field{urlmonth}{11}
+      \field{abstract}{eXplainable artificial intelligence (XAI) methods have emerged to convert the black box of machine learning (ML) models into a more digestible form. These methods help to communicate how the model works with the aim of making ML models more transparent and increasing the trust of end‐users in their output. SHapley Additive exPlanations (SHAP) and Local Interpretable Model Agnostic Explanation (LIME) are two widely used XAI methods, particularly with tabular data. In this perspective piece, the way the explainability metrics of these two methods are generated is discussed and a framework for the interpretation of their outputs, highlighting their weaknesses and strengths is proposed. Specifically, their outcomes in terms of model‐dependency and in the presence of collinearity among the features, relying on a case study from the biomedical domain (classification of individuals with or without myocardial infarction) are discussed. The results indicate that SHAP and LIME are highly affected by the adopted ML model and feature collinearity, raising a note of caution on their usage and interpretation.}
+      \field{issn}{2640-4567, 2640-4567}
+      \field{journaltitle}{Advanced Intelligent Systems}
+      \field{month}{1}
+      \field{number}{1}
+      \field{shorttitle}{A {Perspective} on {Explainable} {Artificial} {Intelligence} {Methods}}
+      \field{title}{A {Perspective} on {Explainable} {Artificial} {Intelligence} {Methods}: {SHAP} and {LIME}}
+      \field{urlday}{3}
+      \field{urlmonth}{12}
       \field{urlyear}{2026}
-      \field{year}{2020}
+      \field{volume}{7}
+      \field{year}{2025}
       \field{urldateera}{ce}
-      \field{pages}{4190\bibrangedash 4197}
-      \range{pages}{8}
+      \field{pages}{2400304}
+      \range{pages}{1}
       \verb{doi}
-      \verb 10.18653/v1/2020.acl-main.385
+      \verb 10.1002/aisy.202400304
+      \endverb
+      \verb{file}
+      \verb Submitted Version:/home/jade/Zotero/storage/CRLJ5B4S/Salih et al. - 2025 - A Perspective on Explainable Artificial Intelligence Methods SHAP and LIME.pdf:application/pdf
       \endverb
       \verb{urlraw}
-      \verb https://www.aclweb.org/anthology/2020.acl-main.385
+      \verb https://advanced.onlinelibrary.wiley.com/doi/10.1002/aisy.202400304
       \endverb
       \verb{url}
-      \verb https://www.aclweb.org/anthology/2020.acl-main.385
+      \verb https://advanced.onlinelibrary.wiley.com/doi/10.1002/aisy.202400304
       \endverb
     \endentry
     \entry{zhang_demystifying_2025}{inproceedings}{}{}
@@ -1744,8 +1704,8 @@
       \strng{authornamehash}{1f7cc825de820dea42f0e75f20e0d599}
       \strng{authorfullhash}{70a2c2f724d56df061563c85e260fa6e}
       \strng{authorfullhashraw}{70a2c2f724d56df061563c85e260fa6e}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{shorttitle}
       \field{note}{arXiv:2602.09015}
