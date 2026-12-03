@@ -27,37 +27,37 @@
 \contentsline {chapter}{\numberline {4}Research Methodology}{23}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Adversarial Dataset Generation}{23}{section.4.1}%
 \contentsline {subsection}{\numberline {4.1.1}Perturbation Procedures}{23}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Perturbation Budget and ECC Scope}{24}{subsection.4.1.2}%
-\contentsline {subsection}{\numberline {4.1.3}Experimental Splits and Validation}{25}{subsection.4.1.3}%
-\contentsline {section}{\numberline {4.2}Machine Learning Baselines}{26}{section.4.2}%
-\contentsline {section}{\numberline {4.3}DL Architecture Fine-Tuning}{26}{section.4.3}%
+\contentsline {subsection}{\numberline {4.1.2}Perturbation Budget and ECC Scope}{25}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Experimental Splits and Validation}{26}{subsection.4.1.3}%
+\contentsline {section}{\numberline {4.2}ML Baselines}{26}{section.4.2}%
+\contentsline {section}{\numberline {4.3}DL Architecture Fine-Tuning}{27}{section.4.3}%
 \contentsline {section}{\numberline {4.4}XAI Application}{28}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Evaluation}{28}{section.4.5}%
-\contentsline {chapter}{\numberline {5}Results and Discussions}{30}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Decodable Perturbed QR Dataset Generation}{30}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Deep Learning Model Performance Under Adversarial Perturbations}{31}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Centered Logo Perturbation (\texttt {LOGO})}{32}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Codeword Noise Perturbation (\texttt {NOISE})}{33}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Perturbations Degrade Performance Differently}{34}{subsection.5.2.3}%
-\contentsline {section}{\numberline {5.3}Deep Learning vs. Machine Learning Baselines}{35}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Centered Logo Perturbation (\texttt {LOGO}) Leaderboard}{35}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Codeword Noise Perturbation (\texttt {NOISE}) Leaderboard}{37}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}Machine Learning Baselines and Deep Learning Diverge Across Perturbations}{39}{subsection.5.3.3}%
-\contentsline {section}{\numberline {5.4}Visual Explainability and Spatial Attribution Shifts}{39}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Classical Machine Learning Attribution}{40}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Deep Learning Attribution}{51}{subsection.5.4.2}%
-\contentsline {section}{\numberline {5.5}Prominent Spatial Attribution Mechanisms}{58}{section.5.5}%
-\contentsline {chapter}{\numberline {6}Conclusion and Recommendations}{59}{chapter.6}%
-\contentsline {chapter}{References}{62}{chapter*.71}%
-\contentsline {chapter}{\numberline {A}Supplementary Deep Learning Training and Evaluation Diagnostics}{67}{chapter.A}%
-\contentsline {section}{\numberline {A.1}Optuna Hyperparameter Optimization Diagnostics}{67}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Fold-Level Training and Validation Loss Trajectories}{71}{section.A.2}%
-\contentsline {section}{\numberline {A.3}Threshold-Independent ROC and Precision--Recall Curves}{71}{section.A.3}%
-\contentsline {section}{\numberline {A.4}Fold-Level Classification Metrics}{71}{section.A.4}%
-\contentsline {chapter}{\numberline {B}Supplementary Classical Machine Learning Diagnostics}{74}{chapter.B}%
-\contentsline {section}{\numberline {B.1}Classical Machine Learning Diagnostic Plots}{74}{section.B.1}%
-\contentsline {section}{\numberline {B.2}Fold-Level Classification Metrics}{77}{section.B.2}%
-\contentsline {chapter}{\numberline {C}Experimental Environment, Pipeline Scripts, and Summary Artifacts}{82}{chapter.C}%
-\contentsline {section}{\numberline {C.1}Hardware and Software Execution Environment}{82}{section.C.1}%
-\contentsline {section}{\numberline {C.2}Reproducible Pipeline Scripts and Output Artifacts}{82}{section.C.2}%
-\contentsline {section}{\numberline {C.3}Listing of Perturbation Script (Reference)}{82}{section.C.3}%
+\contentsline {section}{\numberline {4.5}Evaluation}{29}{section.4.5}%
+\contentsline {chapter}{\numberline {5}Results and Discussions}{31}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Decodable Perturbed QR Dataset Generation}{31}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Deep Learning Model Performance Under Adversarial Perturbations}{32}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Centered Logo Perturbation (\texttt {LOGO})}{33}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Codeword Noise Perturbation (\texttt {NOISE})}{34}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Perturbations Degrade Performance Differently}{35}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Deep Learning vs. Machine Learning Baselines}{36}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Centered Logo Perturbation (\texttt {LOGO}) Leaderboard}{36}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Codeword Noise Perturbation (\texttt {NOISE}) Leaderboard}{38}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Machine Learning Baselines and Deep Learning Diverge Across Perturbations}{40}{subsection.5.3.3}%
+\contentsline {section}{\numberline {5.4}Visual Explainability and Spatial Attribution Shifts}{40}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Classical Machine Learning Attribution}{41}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Deep Learning Attribution}{52}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}Prominent Spatial Attribution Mechanisms}{59}{section.5.5}%
+\contentsline {chapter}{\numberline {6}Conclusion and Recommendations}{60}{chapter.6}%
+\contentsline {chapter}{References}{63}{chapter*.71}%
+\contentsline {chapter}{\numberline {A}Supplementary Deep Learning Training and Evaluation Diagnostics}{68}{chapter.A}%
+\contentsline {section}{\numberline {A.1}Optuna Hyperparameter Optimization Diagnostics}{68}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Fold-Level Training and Validation Loss Trajectories}{72}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Threshold-Independent ROC and Precision--Recall Curves}{72}{section.A.3}%
+\contentsline {section}{\numberline {A.4}Fold-Level Classification Metrics}{72}{section.A.4}%
+\contentsline {chapter}{\numberline {B}Supplementary Classical Machine Learning Diagnostics}{75}{chapter.B}%
+\contentsline {section}{\numberline {B.1}Classical Machine Learning Diagnostic Plots}{75}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Fold-Level Classification Metrics}{78}{section.B.2}%
+\contentsline {chapter}{\numberline {C}Experimental Environment, Pipeline Scripts, and Summary Artifacts}{83}{chapter.C}%
+\contentsline {section}{\numberline {C.1}Hardware and Software Execution Environment}{83}{section.C.1}%
+\contentsline {section}{\numberline {C.2}Reproducible Pipeline Scripts and Output Artifacts}{83}{section.C.2}%
+\contentsline {section}{\numberline {C.3}Listing of Perturbation Script (Reference)}{83}{section.C.3}%
