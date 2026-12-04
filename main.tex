@@ -782,11 +782,11 @@
 			Finally, in the training diagnostics, validation loss reaches an early minimum and then levels off or rises while training loss continues to fall---indicating gradual overfitting to the clean training folds without data augmentation. We kept this training behavior unchanged because each fold restores the model weights that achieved the lowest validation loss before running test evaluation, and we also note that QR code augmentations, stronger regularization, and learning-rate scheduling offer clear avenues in future work to keep validation loss more closely aligned with training loss.
 
 \section{Deep Learning vs. Machine Learning Baselines}
-	\label{sec:dl_vs_mlb}
-	The three fine-tuned deep learning architectures (\texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}) were benchmarked directly against the six classical machine learning baselines (\texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}, \texttt{Logistic Regression}, \texttt{Decision Tree}, and \texttt{Gaussian Naive Bayes}) across the 10-fold stratified cross-validation partitions (\texttt{seed=42}, $N=9,987$; supplementary classical diagnostic plots are presented in \autoref{app:classical_ml_diagnostics}). Because all nine models are trained on the exact same clean folds and evaluated on identical perturbed test sets, cross-paradigm robustness is compared directly using Perturbed Accuracy as the primary ranking metric alongside Accuracy Drop, Accuracy Retention, F1-Score, and ROC-AUC as relevant indicators.
+\label{sec:dl_vs_mlb}
+	To see how neural networks compare against traditional machine learning classifiers under visual perturbations, the three fine-tuned deep learning models (\texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}) were compared directly against six machine learning baselines (\texttt{Decision Tree}, \texttt{Gaussian Naive Bayes}, \texttt{LightGBM}, \texttt{Logistic Regression}, \texttt{Random Forest}, and \texttt{XGBoost}) across the exact same 10-fold stratified splits ($seed = 42$, $N = 9,987$). Because every classifier trained on identical clean folds and faced the exact same modified QR codes out of fold, we rank models primarily by 10-fold mean Perturbed Accuracy, alongside Accuracy Drop, Accuracy Retention, F1-Score, ROC-AUC, and the Wilcoxon signed-rank and McNemar significance tests.
 	
 	\subsection{Centered Logo Perturbation (\texttt{LOGO}) Leaderboard}
-		Under centered logo perturbation, the tree-based ensemble baselines achieve the highest perturbed accuracy and lowest degradation across all nine classifiers (\autoref{tab:clean_logo_robustness} and \autoref{tab:f1_roc_auc_logo}; see \autoref{fig:logo_cross_model_comparison} for cross-model accuracy comparisons).
+		Under centered logo overlays, tree-based ensemble models achieve the highest perturbed accuracy and show virtually no degradation across all nine classifiers. \autoref{tab:clean_logo_robustness} and \autoref{fig:logo_cross_model_comparison} ranks all nine models by LOGO accuracy alongside accuracy drops, then retention rates, and paired significance tests for the former, while \autoref{tab:f1_roc_auc_logo} reports their corresponding F1-Score and ROC-AUC indicators.
 		
 		\begin{table}[htbp]
 			\centering
@@ -801,9 +801,9 @@
 				1 & XGBoost & $83.73\%^{\mathrm{a}}$ & $83.96\%^{\mathrm{a}}$ & $-0.23\%$ & $100.28\%$ & $0.4375$ & $0.1262$ \\
 				2 & LightGBM & $83.73\%^{\mathrm{a}}$ & $83.76\%^{\mathrm{a}}$ & $-0.03\%$ & $100.04\%$ & $0.7500$ & $0.8939$ \\
 				3 & Random Forest & $80.78\%^{\mathrm{a}}$ & $81.10\%^{\mathrm{a}}$ & $-0.32\%$ & $100.40\%$ & $0.4336$ & $0.2743$ \\
-				4 & MobileNetV2 & $81.22\%^{\mathrm{a}}$ & $79.83\%^{\mathrm{b}}$ & $+1.38\%$ & $98.30\%$ & $0.0137$ & $5.86 \times 10^{-7}$ \\
-				5 & ViT-Base/16 & $80.77\%^{\mathrm{a}}$ & $79.65\%^{\mathrm{b}}$ & $+1.12\%$ & $98.61\%$ & $0.0156$ & $9.24 \times 10^{-5}$ \\
-				6 & ResNet-18 & $81.32\%^{\mathrm{a}}$ & $79.29\%^{\mathrm{b}}$ & $+2.02\%$ & $97.51\%$ & $0.0020$ & $4.83 \times 10^{-12}$ \\
+				4 & MobileNetV2 & $81.77\%^{\mathrm{a}}$ & $79.95\%^{\mathrm{b}}$ & $+1.81\%$ & $97.78\%$ & $0.0039$ & $1.75 \times 10^{-13}$ \\
+				5 & ViT-Base/16 & $80.83\%^{\mathrm{a}}$ & $79.46\%^{\mathrm{b}}$ & $+1.37\%$ & $98.30\%$ & $0.0020$ & $3.22 \times 10^{-6}$ \\
+				6 & ResNet-18 & $81.37\%^{\mathrm{a}}$ & $78.13\%^{\mathrm{b}}$ & $+3.23\%$ & $96.02\%$ & $0.0020$ & $2.53 \times 10^{-25}$ \\
 				7 & Logistic Regression & $80.16\%^{\mathrm{a}}$ & $78.07\%^{\mathrm{b}}$ & $+2.09\%$ & $97.39\%$ & $0.0020$ & $2.84 \times 10^{-11}$ \\
 				8 & Decision Tree & $76.64\%^{\mathrm{a}}$ & $76.64\%^{\mathrm{a}}$ & $0.00\%$ & $100.00\%$ & $1.0000$ & $1.0000$ \\
 				9 & Gaussian Naive Bayes & $64.10\%^{\mathrm{a}}$ & $52.14\%^{\mathrm{b}}$ & $+11.97\%$ & $81.33\%$ & $0.0020$ & $1.57 \times 10^{-46}$ \\
@@ -812,6 +812,13 @@
 			\vspace{2pt}
 			\parbox{\textwidth}{\scriptsize \textit{Note:} Within each row, Clean and \texttt{LOGO} accuracies with dissimilar superscript letters ($\mathrm{a, b}$) differ significantly at $\alpha = 0.05$ according to both the paired Wilcoxon signed-rank test and McNemar's test.}
 		\end{table}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_cross_model_comparison.png}
+			\caption{Comparison of clean and centered-logo (\texttt{LOGO}) classification accuracy across all nine models ranked by \texttt{LOGO} accuracy (10-fold stratified CV, $N=9,987$).}
+			\label{fig:logo_cross_model_comparison}
+		\end{figure}
+		As shown in \autoref{tab:clean_logo_robustness} and its corresponding graph \autoref{fig:logo_cross_model_comparison}, the top three positions under \texttt{LOGO} belong to gradient-boosted and bagged decision trees: \texttt{XGBoost} (83.96\%), \texttt{LightGBM} (83.76\%), and \texttt{Random Forest} (81.10\%). None of the four tree-based models experience a statistically significant change under centered logos (Wilcoxon $p \ge 0.4336$; McNemar $p \ge 0.1262$), with retention rates at or slightly above 100.00\% and \texttt{Decision Tree} producing identical predictions across all 9,987 samples (76.64\%, $p = 1.0000$). Because decision trees base their rules on a few specific pixel positions located outside the center of the QR code, placing a logo in the middle rarely touches the squares those rules check. By contrast, \texttt{MobileNetV2} (79.95\%, +1.81\% drop), \texttt{ViT-Base/16} (79.46\%, +1.37\% drop), and \texttt{ResNet-18} (78.13\%, +3.23\% drop) rank fourth through sixth with statistically significant drops ($p \le 0.0039$), though all three still outperform \texttt{Logistic Regression} (78.07\%), \texttt{Decision Tree} (76.64\%), and \texttt{Gaussian Naive Bayes} (52.14\%).
 		
 		\begin{table}[htbp]
 			\centering
@@ -825,26 +832,16 @@
 				1 & XGBoost & 0.8326 & 0.8372 & 0.9170 & 0.9169 \\
 				2 & LightGBM & 0.8323 & 0.8353 & 0.9207 & 0.9198 \\
 				3 & Random Forest & 0.7906 & 0.8101 & 0.8993 & 0.8954 \\
-				4 & MobileNetV2 & 0.8072 & 0.8055 & 0.8995 & 0.8895 \\
-				5 & ViT-Base/16 & 0.8015 & 0.8060 & 0.8921 & 0.8882 \\
-				6 & ResNet-18 & 0.8069 & 0.7998 & 0.9018 & 0.8871 \\
+				4 & MobileNetV2 & 0.8206 & 0.8105 & 0.9006 & 0.8903 \\
+				5 & ViT-Base/16 & 0.8023 & 0.8051 & 0.8920 & 0.8879 \\
+				6 & ResNet-18 & 0.8156 & 0.8011 & 0.9011 & 0.8878 \\
 				7 & Logistic Regression & 0.7932 & 0.7753 & 0.8811 & 0.8568 \\
 				8 & Decision Tree & 0.7745 & 0.7745 & 0.8275 & 0.8266 \\
 				9 & Gaussian Naive Bayes & 0.4692 & 0.6513 & 0.6745 & 0.5228 \\
 				\bottomrule
 			\end{tabular*}
 		\end{table}
-		
-		\begin{figure}[htbp]
-			\centering
-			\includegraphics[width=\columnwidth]{logo_cross_model_comparison.png}
-			\caption{Comparison of clean and centered-logo (\texttt{LOGO}) classification accuracy across all nine models ranked by \texttt{LOGO} accuracy (10-fold stratified CV, $N=9,987$).}
-			\label{fig:logo_cross_model_comparison}
-		\end{figure}
-	
-		\texttt{XGBoost} (83.96\% accuracy, 0.8372 F1-Score, 0.9169 ROC-AUC), \texttt{LightGBM} (83.76\% accuracy, 0.8353 F1-Score, 0.9198 ROC-AUC), and \texttt{Random Forest} (81.10\% accuracy, 0.8101 F1-Score, 0.8954 ROC-AUC) occupy the top three positions. All four tree-based classifiers exhibit statistically non-significant accuracy changes under \texttt{LOGO} (Wilcoxon $p \ge 0.4336$, McNemar $p \ge 0.1262$; 100.00\%--100.40\% retention), with \texttt{Decision Tree} maintaining identical predictions across all 9,987 samples (76.64\%, Wilcoxon $p = 1.0000$, McNemar $p = 1.0000$).
-		
-		By contrast, \texttt{MobileNetV2} (79.83\%), \texttt{ViT-Base/16} (79.65\%), and \texttt{ResNet-18} (79.29\%) are trailing the tree ensembles while incurring statistically significant drops (Wilcoxon $p \le 0.0156$, McNemar $p \le 9.24 \times 10^{-5}$; 97.51\%--98.61\% retention). Even so, all three deep architectures maintain higher perturbed accuracy than \texttt{Logistic Regression} (78.07\%, 2.09\% drop; Wilcoxon $p = 0.0020$, McNemar $p = 2.84 \times 10^{-11}$), \texttt{Decision Tree} (76.64\%, despite its zero accuracy changes), and \texttt{Gaussian Naive Bayes} (52.14\%, 11.97\% drop; Wilcoxon $p = 0.0020$, McNemar $p = 1.57 \times 10^{-46}$).
+		\autoref{tab:f1_roc_auc_logo} reinforces the same hierarchy across F1-Score and ROC-AUC. \texttt{LightGBM} (0.9198) and \texttt{XGBoost} (0.9169) maintain the strongest threshold-independent ranking separation under \texttt{LOGO}, followed closely by \texttt{Random Forest} (0.8954), \texttt{MobileNetV2} (0.8903), \texttt{ViT-Base/16} (0.8879), and \texttt{ResNet-18} (0.8878). \texttt{Gaussian Naive Bayes} shows an apparent jump in F1-Score from 0.4692 to 0.6513 even as its accuracy falls to 52.14\% and its ROC-AUC drops to near-random guessing (0.5228)---a classic warning sign that the model is simply predicting "phishing" far more often rather than genuinely distinguishing phishing from safe QR codes.
 	
 	\subsection{Codeword Noise Perturbation (\texttt{NOISE}) Leaderboard}
 		Under distributed 52-codeword (416-module) noise, every model suffers statistically significant degradation ($p = 0.0020$ on Wilcoxon tests; $p \le 8.87 \times 10^{-24}$ on McNemar's tests), and the relative ranking between CNNs and machine learning baselines reverses (\autoref{tab:clean_noise_robustness} and \autoref{tab:f1_roc_auc_noise}; see \autoref{fig:noise_cross_model_comparison}).

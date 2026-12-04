@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.24)  4 DEC 2026 09:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.24)  4 DEC 2026 15:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1360,211 +1360,208 @@ mtt/m/n/10 ViT-Base/16
 
 [37 <./images/mobilenetv2_noise-logo_confusion_matrix.png (PNG copy)> <./images
 /vit-base16_noise-logo_confusion_matrix.png (PNG copy)>]
-<./images/logo_cross_model_comparison.png, id=793, 664.884pt x 375.804pt>
+<./images/logo_cross_model_comparison.png, id=792, 630.355pt x 389.455pt>
 File: ./images/logo_cross_model_comparison.png Graphic file (type png)
 <use ./images/logo_cross_model_comparison.png>
 Package pdftex.def Info: ./images/logo_cross_model_comparison.png  used on inpu
-t line 840.
-(pdftex.def)             Requested size: 452.9679pt x 256.02502pt.
- [38]
-<./images/noise_cross_model_comparison.png, id=805, 664.884pt x 375.804pt>
+t line 817.
+(pdftex.def)             Requested size: 452.9679pt x 279.86066pt.
+ [38] [39 <./images/logo_cross_model_comparison.png>]
+<./images/noise_cross_model_comparison.png, id=812, 664.884pt x 375.804pt>
 File: ./images/noise_cross_model_comparison.png Graphic file (type png)
 <use ./images/noise_cross_model_comparison.png>
 Package pdftex.def Info: ./images/noise_cross_model_comparison.png  used on inp
-ut line 901.
+ut line 898.
 (pdftex.def)             Requested size: 452.9679pt x 256.02502pt.
- [39 <./images/logo_cross_model_comparison.png>] [40 <./images/noise_cross_mode
-l_comparison.png>] [41]
-<./images/logo_xgboost_global_shap_comparison.png, id=829, 1148.73164pt x 361.3
+ [40] [41 <./images/noise_cross_model_comparison.png>]
+<./images/logo_xgboost_global_shap_comparison.png, id=831, 1148.73164pt x 361.3
 5pt>
 File: ./images/logo_xgboost_global_shap_comparison.png Graphic file (type png)
 <use ./images/logo_xgboost_global_shap_comparison.png>
 Package pdftex.def Info: ./images/logo_xgboost_global_shap_comparison.png  used
- on input line 951.
+ on input line 948.
 (pdftex.def)             Requested size: 452.9679pt x 142.48631pt.
-<./images/noise_xgboost_global_shap_comparison.png, id=830, 1148.73164pt x 359.
+<./images/noise_xgboost_global_shap_comparison.png, id=832, 1148.73164pt x 359.
 54324pt>
 File: ./images/noise_xgboost_global_shap_comparison.png Graphic file (type png)
 
 <use ./images/noise_xgboost_global_shap_comparison.png>
 Package pdftex.def Info: ./images/noise_xgboost_global_shap_comparison.png  use
-d on input line 957.
+d on input line 954.
 (pdftex.def)             Requested size: 452.9679pt x 141.77388pt.
-<./images/logo_xgboost_clean_predicted_class_shap_shift.png, id=831, 1132.4709p
+<./images/logo_xgboost_clean_predicted_class_shap_shift.png, id=833, 1132.4709p
 t x 724.1454pt>
 File: ./images/logo_xgboost_clean_predicted_class_shap_shift.png Graphic file (
 type png)
 <use ./images/logo_xgboost_clean_predicted_class_shap_shift.png>
 Package pdftex.def Info: ./images/logo_xgboost_clean_predicted_class_shap_shift
-.png  used on input line 963.
+.png  used on input line 960.
 (pdftex.def)             Requested size: 452.9679pt x 289.64197pt.
-<./images/noise_xgboost_clean_predicted_class_shap_shift.png, id=832, 1134.639p
+<./images/noise_xgboost_clean_predicted_class_shap_shift.png, id=834, 1134.639p
 t x 724.1454pt>
 File: ./images/noise_xgboost_clean_predicted_class_shap_shift.png Graphic file 
 (type png)
 <use ./images/noise_xgboost_clean_predicted_class_shap_shift.png>
 Package pdftex.def Info: ./images/noise_xgboost_clean_predicted_class_shap_shif
-t.png  used on input line 969.
+t.png  used on input line 966.
 (pdftex.def)             Requested size: 452.9679pt x 289.0895pt.
  [42]
-<./images/logo_LightGBM_4_global_shap_comparison.png, id=847, 1148.73164pt x 35
+<./images/logo_LightGBM_4_global_shap_comparison.png, id=846, 1148.73164pt x 35
 5.5684pt>
 File: ./images/logo_LightGBM_4_global_shap_comparison.png Graphic file (type pn
 g)
 <use ./images/logo_LightGBM_4_global_shap_comparison.png>
 Package pdftex.def Info: ./images/logo_LightGBM_4_global_shap_comparison.png  u
-sed on input line 977.
+sed on input line 974.
 (pdftex.def)             Requested size: 452.9679pt x 140.20653pt.
-<./images/noise_LightGBM_4_global_shap_comparison.png, id=848, 1148.73164pt x 3
+<./images/noise_LightGBM_4_global_shap_comparison.png, id=847, 1148.73164pt x 3
 55.5684pt>
 File: ./images/noise_LightGBM_4_global_shap_comparison.png Graphic file (type p
 ng)
 <use ./images/noise_LightGBM_4_global_shap_comparison.png>
 Package pdftex.def Info: ./images/noise_LightGBM_4_global_shap_comparison.png  
-used on input line 983.
+used on input line 980.
 (pdftex.def)             Requested size: 452.9679pt x 140.20653pt.
-<./images/logo_LightGBM_5_clean_predicted_class_shap_shift.png, id=849, 1136.80
+<./images/logo_LightGBM_5_clean_predicted_class_shap_shift.png, id=848, 1136.80
 71pt x 724.1454pt>
 File: ./images/logo_LightGBM_5_clean_predicted_class_shap_shift.png Graphic fil
 e (type png)
 <use ./images/logo_LightGBM_5_clean_predicted_class_shap_shift.png>
 Package pdftex.def Info: ./images/logo_LightGBM_5_clean_predicted_class_shap_sh
-ift.png  used on input line 989.
+ift.png  used on input line 986.
 (pdftex.def)             Requested size: 452.9679pt x 288.53702pt.
-<./images/noise_LightGBM_5_clean_predicted_class_shap_shift.png, id=850, 1136.8
+<./images/noise_LightGBM_5_clean_predicted_class_shap_shift.png, id=849, 1136.8
 071pt x 724.1454pt>
 File: ./images/noise_LightGBM_5_clean_predicted_class_shap_shift.png Graphic fi
 le (type png)
 <use ./images/noise_LightGBM_5_clean_predicted_class_shap_shift.png>
 Package pdftex.def Info: ./images/noise_LightGBM_5_clean_predicted_class_shap_s
-hift.png  used on input line 995.
+hift.png  used on input line 992.
 (pdftex.def)             Requested size: 452.9679pt x 288.53702pt.
-<./images/logo_decision_tree_global_shap_comparison.png, id=856, 1148.73164pt x
+ [43 <./images/logo_xgboost_global_shap_comparison.png> <./images/noise_xgboost
+_global_shap_comparison.png>] [44 <./images/logo_xgboost_clean_predicted_class_
+shap_shift.png> <./images/noise_xgboost_clean_predicted_class_shap_shift.png>]
+<./images/logo_decision_tree_global_shap_comparison.png, id=875, 1148.73164pt x
  350.14815pt>
 File: ./images/logo_decision_tree_global_shap_comparison.png Graphic file (type
  png)
 <use ./images/logo_decision_tree_global_shap_comparison.png>
 Package pdftex.def Info: ./images/logo_decision_tree_global_shap_comparison.png
-  used on input line 1003.
+  used on input line 1000.
 (pdftex.def)             Requested size: 452.9679pt x 138.06923pt.
-<./images/noise_decision_tree_global_shap_comparison.png, id=857, 1148.73164pt 
+<./images/noise_decision_tree_global_shap_comparison.png, id=876, 1148.73164pt 
 x 351.9549pt>
 File: ./images/noise_decision_tree_global_shap_comparison.png Graphic file (typ
 e png)
 <use ./images/noise_decision_tree_global_shap_comparison.png>
 Package pdftex.def Info: ./images/noise_decision_tree_global_shap_comparison.pn
-g  used on input line 1009.
+g  used on input line 1006.
 (pdftex.def)             Requested size: 452.9679pt x 138.78168pt.
-<./images/logo_decision_tree_clean_predicted_class_shap_shift.png, id=858, 1138
+<./images/logo_decision_tree_clean_predicted_class_shap_shift.png, id=877, 1138
 .61385pt x 724.1454pt>
 File: ./images/logo_decision_tree_clean_predicted_class_shap_shift.png Graphic 
 file (type png)
 <use ./images/logo_decision_tree_clean_predicted_class_shap_shift.png>
 Package pdftex.def Info: ./images/logo_decision_tree_clean_predicted_class_shap
-_shift.png  used on input line 1015.
+_shift.png  used on input line 1012.
 (pdftex.def)             Requested size: 452.9679pt x 288.08398pt.
-<./images/noise_decision_tree_clean_predicted_class_shap_shift.png, id=859, 113
+<./images/noise_decision_tree_clean_predicted_class_shap_shift.png, id=878, 113
 6.44576pt x 724.1454pt>
 File: ./images/noise_decision_tree_clean_predicted_class_shap_shift.png Graphic
  file (type png)
 <use ./images/noise_decision_tree_clean_predicted_class_shap_shift.png>
 Package pdftex.def Info: ./images/noise_decision_tree_clean_predicted_class_sha
-p_shift.png  used on input line 1021.
+p_shift.png  used on input line 1018.
 (pdftex.def)             Requested size: 452.9679pt x 288.62541pt.
-<./images/decision_tree_whitebox_xai.png, id=860, 1445.4pt x 722.7pt>
+<./images/decision_tree_whitebox_xai.png, id=879, 1445.4pt x 722.7pt>
 File: ./images/decision_tree_whitebox_xai.png Graphic file (type png)
 <use ./images/decision_tree_whitebox_xai.png>
 Package pdftex.def Info: ./images/decision_tree_whitebox_xai.png  used on input
- line 1027.
+ line 1024.
 (pdftex.def)             Requested size: 452.9679pt x 226.48279pt.
- [43 <./images/logo_xgboost_global_shap_comparison.png> <./images/noise_xgboost
-_global_shap_comparison.png>] [44 <./images/logo_xgboost_clean_predicted_class_
-shap_shift.png> <./images/noise_xgboost_clean_predicted_class_shap_shift.png>] 
-[45 <./images/logo_LightGBM_4_global_shap_comparison.png> <./images/noise_Light
-GBM_4_global_shap_comparison.png> <./images/logo_LightGBM_5_clean_predicted_cla
-ss_shap_shift.png>]
-<./images/logo_random_forest_global_shap_comparison.png, id=893, 1148.73164pt x
+<./images/logo_random_forest_global_shap_comparison.png, id=884, 1148.73164pt x
  351.9549pt>
 File: ./images/logo_random_forest_global_shap_comparison.png Graphic file (type
  png)
 <use ./images/logo_random_forest_global_shap_comparison.png>
 Package pdftex.def Info: ./images/logo_random_forest_global_shap_comparison.png
-  used on input line 1035.
+  used on input line 1032.
 (pdftex.def)             Requested size: 452.9679pt x 138.78168pt.
-<./images/noise_random_forest_global_shap_comparison.png, id=894, 1148.73164pt 
+<./images/noise_random_forest_global_shap_comparison.png, id=885, 1148.73164pt 
 x 350.14815pt>
 File: ./images/noise_random_forest_global_shap_comparison.png Graphic file (typ
 e png)
 <use ./images/noise_random_forest_global_shap_comparison.png>
 Package pdftex.def Info: ./images/noise_random_forest_global_shap_comparison.pn
-g  used on input line 1041.
+g  used on input line 1038.
 (pdftex.def)             Requested size: 452.9679pt x 138.06923pt.
-<./images/logo_random_forest_clean_predicted_class_shap_shift.png, id=895, 1144
+<./images/logo_random_forest_clean_predicted_class_shap_shift.png, id=886, 1144
 .7568pt x 724.1454pt>
 File: ./images/logo_random_forest_clean_predicted_class_shap_shift.png Graphic 
 file (type png)
 <use ./images/logo_random_forest_clean_predicted_class_shap_shift.png>
 Package pdftex.def Info: ./images/logo_random_forest_clean_predicted_class_shap
-_shift.png  used on input line 1047.
+_shift.png  used on input line 1044.
 (pdftex.def)             Requested size: 452.9679pt x 286.53705pt.
-<./images/noise_random_forest_clean_predicted_class_shap_shift.png, id=896, 114
+<./images/noise_random_forest_clean_predicted_class_shap_shift.png, id=887, 114
 4.7568pt x 724.1454pt>
 File: ./images/noise_random_forest_clean_predicted_class_shap_shift.png Graphic
  file (type png)
 <use ./images/noise_random_forest_clean_predicted_class_shap_shift.png>
 Package pdftex.def Info: ./images/noise_random_forest_clean_predicted_class_sha
-p_shift.png  used on input line 1053.
+p_shift.png  used on input line 1050.
 (pdftex.def)             Requested size: 452.9679pt x 286.53705pt.
- [46 <./images/noise_LightGBM_5_clean_predicted_class_shap_shift.png> <./images
-/logo_decision_tree_global_shap_comparison.png>]
-[47 <./images/noise_decision_tree_global_shap_comparison.png> <./images/logo_de
-cision_tree_clean_predicted_class_shap_shift.png>] [48 <./images/noise_decision
-_tree_clean_predicted_class_shap_shift.png> <./images/decision_tree_whitebox_xa
-i.png>]
-<./images/logo_logistic_regression_global_shap_comparison.png, id=926, 1148.731
+ [45 <./images/logo_LightGBM_4_global_shap_comparison.png> <./images/noise_Ligh
+tGBM_4_global_shap_comparison.png>] [46 <./images/logo_LightGBM_5_clean_predict
+ed_class_shap_shift.png> <./images/noise_LightGBM_5_clean_predicted_class_shap_
+shift.png>] [47 <./images/logo_decision_tree_global_shap_comparison.png> <./ima
+ges/noise_decision_tree_global_shap_comparison.png> <./images/logo_decision_tre
+e_clean_predicted_class_shap_shift.png>] [48 <./images/noise_decision_tree_clea
+n_predicted_class_shap_shift.png> <./images/decision_tree_whitebox_xai.png>]
+<./images/logo_logistic_regression_global_shap_comparison.png, id=928, 1148.731
 64pt x 355.92975pt>
 File: ./images/logo_logistic_regression_global_shap_comparison.png Graphic file
  (type png)
 <use ./images/logo_logistic_regression_global_shap_comparison.png>
 Package pdftex.def Info: ./images/logo_logistic_regression_global_shap_comparis
-on.png  used on input line 1061.
+on.png  used on input line 1058.
 (pdftex.def)             Requested size: 452.9679pt x 140.34903pt.
-<./images/noise_logistic_regression_global_shap_comparison.png, id=927, 1148.73
+<./images/noise_logistic_regression_global_shap_comparison.png, id=929, 1148.73
 164pt x 357.7365pt>
 File: ./images/noise_logistic_regression_global_shap_comparison.png Graphic fil
 e (type png)
 <use ./images/noise_logistic_regression_global_shap_comparison.png>
 Package pdftex.def Info: ./images/noise_logistic_regression_global_shap_compari
-son.png  used on input line 1067.
+son.png  used on input line 1064.
 (pdftex.def)             Requested size: 452.9679pt x 141.06145pt.
-<./images/logo_logistic_regression_clean_predicted_class_shap_shift.png, id=928
+<./images/logo_logistic_regression_clean_predicted_class_shap_shift.png, id=930
 , 1136.44576pt x 724.1454pt>
 File: ./images/logo_logistic_regression_clean_predicted_class_shap_shift.png Gr
 aphic file (type png)
 <use ./images/logo_logistic_regression_clean_predicted_class_shap_shift.png>
 Package pdftex.def Info: ./images/logo_logistic_regression_clean_predicted_clas
-s_shap_shift.png  used on input line 1073.
+s_shap_shift.png  used on input line 1070.
 (pdftex.def)             Requested size: 452.9679pt x 288.62541pt.
-<./images/noise_logistic_regression_clean_predicted_class_shap_shift.png, id=92
-9, 1136.44576pt x 724.1454pt>
+<./images/noise_logistic_regression_clean_predicted_class_shap_shift.png, id=93
+1, 1136.44576pt x 724.1454pt>
 File: ./images/noise_logistic_regression_clean_predicted_class_shap_shift.png G
 raphic file (type png)
 <use ./images/noise_logistic_regression_clean_predicted_class_shap_shift.png>
 Package pdftex.def Info: ./images/noise_logistic_regression_clean_predicted_cla
-ss_shap_shift.png  used on input line 1079.
+ss_shap_shift.png  used on input line 1076.
 (pdftex.def)             Requested size: 452.9679pt x 288.62541pt.
-<./images/logistic_regression_whitebox_xai.png, id=930, 426.393pt x 388.8126pt>
+<./images/logistic_regression_whitebox_xai.png, id=932, 426.393pt x 388.8126pt>
 
 File: ./images/logistic_regression_whitebox_xai.png Graphic file (type png)
 <use ./images/logistic_regression_whitebox_xai.png>
 Package pdftex.def Info: ./images/logistic_regression_whitebox_xai.png  used on
- input line 1085.
+ input line 1082.
 (pdftex.def)             Requested size: 226.48395pt x 206.52058pt.
-<./images/naive_bayes_whitebox_xai.png, id=932, 426.393pt x 388.8126pt>
+<./images/naive_bayes_whitebox_xai.png, id=934, 426.393pt x 388.8126pt>
 File: ./images/naive_bayes_whitebox_xai.png Graphic file (type png)
 <use ./images/naive_bayes_whitebox_xai.png>
 Package pdftex.def Info: ./images/naive_bayes_whitebox_xai.png  used on input l
-ine 1093.
+ine 1090.
 (pdftex.def)             Requested size: 226.48395pt x 206.52058pt.
  [49 <./images/logo_random_forest_global_shap_comparison.png> <./images/noise_r
 andom_forest_global_shap_comparison.png>] [50 <./images/logo_random_forest_clea
@@ -1574,106 +1571,106 @@ arison.png> <./images/noise_logistic_regression_global_shap_comparison.png> <./
 images/logo_logistic_regression_clean_predicted_class_shap_shift.png>]
 [52 <./images/noise_logistic_regression_clean_predicted_class_shap_shift.png> <
 ./images/logistic_regression_whitebox_xai.png>]
-<./images/logo_resnet18_global_gradcam_comparison.png, id=969, 1148.73164pt x 3
+<./images/logo_resnet18_global_gradcam_comparison.png, id=971, 1148.73164pt x 3
 55.5684pt>
 File: ./images/logo_resnet18_global_gradcam_comparison.png Graphic file (type p
 ng)
 <use ./images/logo_resnet18_global_gradcam_comparison.png>
 Package pdftex.def Info: ./images/logo_resnet18_global_gradcam_comparison.png  
-used on input line 1104.
+used on input line 1101.
 (pdftex.def)             Requested size: 452.9679pt x 140.20653pt.
-<./images/logo_resnet18_clean_predicted_class_gradcam_shift.png, id=970, 1130.6
+<./images/logo_resnet18_clean_predicted_class_gradcam_shift.png, id=972, 1130.6
 6415pt x 724.1454pt>
 File: ./images/logo_resnet18_clean_predicted_class_gradcam_shift.png Graphic fi
 le (type png)
 <use ./images/logo_resnet18_clean_predicted_class_gradcam_shift.png>
 Package pdftex.def Info: ./images/logo_resnet18_clean_predicted_class_gradcam_s
-hift.png  used on input line 1110.
+hift.png  used on input line 1107.
 (pdftex.def)             Requested size: 452.9679pt x 290.10606pt.
-<./images/noise_resnet18_global_gradcam_comparison.png, id=971, 1148.73164pt x 
+<./images/noise_resnet18_global_gradcam_comparison.png, id=973, 1148.73164pt x 
 361.35pt>
 File: ./images/noise_resnet18_global_gradcam_comparison.png Graphic file (type 
 png)
 <use ./images/noise_resnet18_global_gradcam_comparison.png>
 Package pdftex.def Info: ./images/noise_resnet18_global_gradcam_comparison.png 
- used on input line 1116.
+ used on input line 1113.
 (pdftex.def)             Requested size: 452.9679pt x 142.48631pt.
-<./images/noise_resnet18_clean_predicted_class_gradcam_shift.png, id=972, 1132.
+<./images/noise_resnet18_clean_predicted_class_gradcam_shift.png, id=974, 1132.
 4709pt x 724.1454pt>
 File: ./images/noise_resnet18_clean_predicted_class_gradcam_shift.png Graphic f
 ile (type png)
 <use ./images/noise_resnet18_clean_predicted_class_gradcam_shift.png>
 Package pdftex.def Info: ./images/noise_resnet18_clean_predicted_class_gradcam_
-shift.png  used on input line 1122.
+shift.png  used on input line 1119.
 (pdftex.def)             Requested size: 452.9679pt x 289.64197pt.
  [53 <./images/naive_bayes_whitebox_xai.png>]
-<./images/logo_mobilenetv2_global_gradcam_comparison.png, id=985, 1148.73164pt 
+<./images/logo_mobilenetv2_global_gradcam_comparison.png, id=987, 1148.73164pt 
 x 357.37515pt>
 File: ./images/logo_mobilenetv2_global_gradcam_comparison.png Graphic file (typ
 e png)
 <use ./images/logo_mobilenetv2_global_gradcam_comparison.png>
 Package pdftex.def Info: ./images/logo_mobilenetv2_global_gradcam_comparison.pn
-g  used on input line 1130.
+g  used on input line 1127.
 (pdftex.def)             Requested size: 452.9679pt x 140.91898pt.
-<./images/logo_mobilenetv2_clean_predicted_class_gradcam_shift.png, id=986, 113
+<./images/logo_mobilenetv2_clean_predicted_class_gradcam_shift.png, id=988, 113
 6.8071pt x 724.1454pt>
 File: ./images/logo_mobilenetv2_clean_predicted_class_gradcam_shift.png Graphic
  file (type png)
 <use ./images/logo_mobilenetv2_clean_predicted_class_gradcam_shift.png>
 Package pdftex.def Info: ./images/logo_mobilenetv2_clean_predicted_class_gradca
-m_shift.png  used on input line 1136.
+m_shift.png  used on input line 1133.
 (pdftex.def)             Requested size: 452.9679pt x 288.53702pt.
-<./images/noise_mobilenetv2_global_gradcam_comparison.png, id=987, 1148.73164pt
+<./images/noise_mobilenetv2_global_gradcam_comparison.png, id=989, 1148.73164pt
  x 353.76164pt>
 File: ./images/noise_mobilenetv2_global_gradcam_comparison.png Graphic file (ty
 pe png)
 <use ./images/noise_mobilenetv2_global_gradcam_comparison.png>
 Package pdftex.def Info: ./images/noise_mobilenetv2_global_gradcam_comparison.p
-ng  used on input line 1142.
+ng  used on input line 1139.
 (pdftex.def)             Requested size: 452.9679pt x 139.4941pt.
-<./images/noise_mobilenetv2_clean_predicted_class_gradcam_shift.png, id=988, 11
+<./images/noise_mobilenetv2_clean_predicted_class_gradcam_shift.png, id=990, 11
 36.8071pt x 724.1454pt>
 File: ./images/noise_mobilenetv2_clean_predicted_class_gradcam_shift.png Graphi
 c file (type png)
 <use ./images/noise_mobilenetv2_clean_predicted_class_gradcam_shift.png>
 Package pdftex.def Info: ./images/noise_mobilenetv2_clean_predicted_class_gradc
-am_shift.png  used on input line 1148.
+am_shift.png  used on input line 1145.
 (pdftex.def)             Requested size: 452.9679pt x 288.53702pt.
  [54 <./images/logo_resnet18_global_gradcam_comparison.png> <./images/logo_resn
 et18_clean_predicted_class_gradcam_shift.png>] [55 <./images/noise_resnet18_glo
 bal_gradcam_comparison.png> <./images/noise_resnet18_clean_predicted_class_grad
 cam_shift.png>]
-<./images/logo_vitbase16_global_rollout_comparison.png, id=1009, 1148.73164pt x
+<./images/logo_vitbase16_global_rollout_comparison.png, id=1011, 1148.73164pt x
  361.35pt>
 File: ./images/logo_vitbase16_global_rollout_comparison.png Graphic file (type 
 png)
 <use ./images/logo_vitbase16_global_rollout_comparison.png>
 Package pdftex.def Info: ./images/logo_vitbase16_global_rollout_comparison.png 
- used on input line 1156.
+ used on input line 1153.
 (pdftex.def)             Requested size: 452.9679pt x 142.48631pt.
-<./images/logo_vitbase16_clean_predicted_class_rollout_shift.png, id=1010, 1132
+<./images/logo_vitbase16_clean_predicted_class_rollout_shift.png, id=1012, 1132
 .4709pt x 724.1454pt>
 File: ./images/logo_vitbase16_clean_predicted_class_rollout_shift.png Graphic f
 ile (type png)
 <use ./images/logo_vitbase16_clean_predicted_class_rollout_shift.png>
 Package pdftex.def Info: ./images/logo_vitbase16_clean_predicted_class_rollout_
-shift.png  used on input line 1162.
+shift.png  used on input line 1159.
 (pdftex.def)             Requested size: 452.9679pt x 289.64197pt.
-<./images/noise_vitbase16_global_rollout_comparison.png, id=1011, 1148.73164pt 
+<./images/noise_vitbase16_global_rollout_comparison.png, id=1013, 1148.73164pt 
 x 361.35pt>
 File: ./images/noise_vitbase16_global_rollout_comparison.png Graphic file (type
  png)
 <use ./images/noise_vitbase16_global_rollout_comparison.png>
 Package pdftex.def Info: ./images/noise_vitbase16_global_rollout_comparison.png
-  used on input line 1168.
+  used on input line 1165.
 (pdftex.def)             Requested size: 452.9679pt x 142.48631pt.
-<./images/noise_vitbase16_clean_predicted_class_rollout_shift.png, id=1012, 113
+<./images/noise_vitbase16_clean_predicted_class_rollout_shift.png, id=1014, 113
 2.4709pt x 724.1454pt>
 File: ./images/noise_vitbase16_clean_predicted_class_rollout_shift.png Graphic 
 file (type png)
 <use ./images/noise_vitbase16_clean_predicted_class_rollout_shift.png>
 Package pdftex.def Info: ./images/noise_vitbase16_clean_predicted_class_rollout
-_shift.png  used on input line 1174.
+_shift.png  used on input line 1171.
 (pdftex.def)             Requested size: 452.9679pt x 289.64197pt.
  [56 <./images/logo_mobilenetv2_global_gradcam_comparison.png> <./images/logo_m
 obilenetv2_clean_predicted_class_gradcam_shift.png>] [57 <./images/noise_mobile
@@ -1689,99 +1686,99 @@ Chapter 6.
 ] [62] [63] [64
 
 ] [65]
-Overfull \hbox (0.27133pt too wide) in paragraph at lines 1207--1207
+Overfull \hbox (0.27133pt too wide) in paragraph at lines 1204--1204
 []\T1/cmr/m/n/10 K. He, X. Zhang, S. Ren, and J. Sun, \T1/cmr/m/it/10 Deep resi
 d-ual learn-ing for im-age recog-ni-tion\T1/cmr/m/n/10 , arXiv:1512.03385,
  []
 
 [66] [67] [68]
 Appendix A.
-<./images/optuna_optimization_history.png, id=1177, 1184.5053pt x 357.2547pt>
+<./images/optuna_optimization_history.png, id=1179, 1184.5053pt x 357.2547pt>
 File: ./images/optuna_optimization_history.png Graphic file (type png)
 <use ./images/optuna_optimization_history.png>
 Package pdftex.def Info: ./images/optuna_optimization_history.png  used on inpu
-t line 1217.
+t line 1214.
 (pdftex.def)             Requested size: 452.9679pt x 136.61403pt.
-<./images/optuna_hyperparameter_importance.png, id=1178, 1185.228pt x 335.3328p
+<./images/optuna_hyperparameter_importance.png, id=1180, 1185.228pt x 335.3328p
 t>
 File: ./images/optuna_hyperparameter_importance.png Graphic file (type png)
 <use ./images/optuna_hyperparameter_importance.png>
 Package pdftex.def Info: ./images/optuna_hyperparameter_importance.png  used on
- input line 1223.
+ input line 1220.
 (pdftex.def)             Requested size: 452.9679pt x 128.15436pt.
-<./images/optuna_parallel_coordinate.png, id=1179, 1251.7164pt x 386.8854pt>
+<./images/optuna_parallel_coordinate.png, id=1181, 1251.7164pt x 386.8854pt>
 File: ./images/optuna_parallel_coordinate.png Graphic file (type png)
 <use ./images/optuna_parallel_coordinate.png>
 Package pdftex.def Info: ./images/optuna_parallel_coordinate.png  used on input
- line 1229.
+ line 1226.
 (pdftex.def)             Requested size: 452.9679pt x 140.00475pt.
-<./images/ResNet18_1_training_validation_loss.png, id=1180, 570.2103pt x 354.48
+<./images/ResNet18_1_training_validation_loss.png, id=1182, 570.2103pt x 354.48
 434pt>
 File: ./images/ResNet18_1_training_validation_loss.png Graphic file (type png)
 <use ./images/ResNet18_1_training_validation_loss.png>
 Package pdftex.def Info: ./images/ResNet18_1_training_validation_loss.png  used
- on input line 1238.
+ on input line 1235.
 (pdftex.def)             Requested size: 407.66833pt x 253.44356pt.
-<./images/MobileNetV2_1_training_validation_loss.png, id=1181, 570.2103pt x 354
+<./images/MobileNetV2_1_training_validation_loss.png, id=1183, 570.2103pt x 354
 .48434pt>
 File: ./images/MobileNetV2_1_training_validation_loss.png Graphic file (type pn
 g)
 <use ./images/MobileNetV2_1_training_validation_loss.png>
 Package pdftex.def Info: ./images/MobileNetV2_1_training_validation_loss.png  u
-sed on input line 1244.
+sed on input line 1241.
 (pdftex.def)             Requested size: 407.66833pt x 253.44356pt.
-<./images/ViTBase16_1_training_validation_loss.png, id=1182, 570.2103pt x 354.4
+<./images/ViTBase16_1_training_validation_loss.png, id=1184, 570.2103pt x 354.4
 8434pt>
 File: ./images/ViTBase16_1_training_validation_loss.png Graphic file (type png)
 
 <use ./images/ViTBase16_1_training_validation_loss.png>
 Package pdftex.def Info: ./images/ViTBase16_1_training_validation_loss.png  use
-d on input line 1250.
+d on input line 1247.
 (pdftex.def)             Requested size: 407.66833pt x 253.44356pt.
-<./images/logo_ResNet18_3_roc_pr_curves.png, id=1183, 931.5603pt x 408.68684pt>
+<./images/logo_ResNet18_3_roc_pr_curves.png, id=1185, 931.5603pt x 408.68684pt>
 
 File: ./images/logo_ResNet18_3_roc_pr_curves.png Graphic file (type png)
 <use ./images/logo_ResNet18_3_roc_pr_curves.png>
 Package pdftex.def Info: ./images/logo_ResNet18_3_roc_pr_curves.png  used on in
-put line 1261.
+put line 1258.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/noise_ResNet18_3_roc_pr_curves.png, id=1184, 931.5603pt x 408.68684pt
+<./images/noise_ResNet18_3_roc_pr_curves.png, id=1186, 931.5603pt x 408.68684pt
 >
 File: ./images/noise_ResNet18_3_roc_pr_curves.png Graphic file (type png)
 <use ./images/noise_ResNet18_3_roc_pr_curves.png>
 Package pdftex.def Info: ./images/noise_ResNet18_3_roc_pr_curves.png  used on i
-nput line 1267.
+nput line 1264.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/logo_MobileNetV2_3_roc_pr_curves.png, id=1185, 931.5603pt x 408.68684
+<./images/logo_MobileNetV2_3_roc_pr_curves.png, id=1187, 931.5603pt x 408.68684
 pt>
 File: ./images/logo_MobileNetV2_3_roc_pr_curves.png Graphic file (type png)
 <use ./images/logo_MobileNetV2_3_roc_pr_curves.png>
 Package pdftex.def Info: ./images/logo_MobileNetV2_3_roc_pr_curves.png  used on
- input line 1277.
+ input line 1274.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/noise_MobileNetV2_3_roc_pr_curves.png, id=1186, 931.5603pt x 408.6868
+<./images/noise_MobileNetV2_3_roc_pr_curves.png, id=1188, 931.5603pt x 408.6868
 4pt>
 File: ./images/noise_MobileNetV2_3_roc_pr_curves.png Graphic file (type png)
 <use ./images/noise_MobileNetV2_3_roc_pr_curves.png>
 Package pdftex.def Info: ./images/noise_MobileNetV2_3_roc_pr_curves.png  used o
-n input line 1283.
+n input line 1280.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/logo_ViTBase16_3_roc_pr_curves.png, id=1187, 931.5603pt x 408.68684pt
+<./images/logo_ViTBase16_3_roc_pr_curves.png, id=1189, 931.5603pt x 408.68684pt
 >
 File: ./images/logo_ViTBase16_3_roc_pr_curves.png Graphic file (type png)
 <use ./images/logo_ViTBase16_3_roc_pr_curves.png>
 Package pdftex.def Info: ./images/logo_ViTBase16_3_roc_pr_curves.png  used on i
-nput line 1293.
+nput line 1290.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/noise_ViTBase16_3_roc_pr_curves.png, id=1188, 931.5603pt x 408.68684p
+<./images/noise_ViTBase16_3_roc_pr_curves.png, id=1190, 931.5603pt x 408.68684p
 t>
 File: ./images/noise_ViTBase16_3_roc_pr_curves.png Graphic file (type png)
 <use ./images/noise_ViTBase16_3_roc_pr_curves.png>
 Package pdftex.def Info: ./images/noise_ViTBase16_3_roc_pr_curves.png  used on 
-input line 1299.
+input line 1296.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
 
-Overfull \hbox (4.25378pt too wide) in paragraph at lines 1308--1309
+Overfull \hbox (4.25378pt too wide) in paragraph at lines 1305--1306
 []\T1/cmr/m/n/10 Table A.1[][] through []Ta-ble A.6[][] re-port the fold-by-fol
 d clas-si-fi-ca-tion met-rics and 10-fold means for \T1/cmtt/m/n/10 ResNet-18\T
 1/cmr/m/n/10 ,
@@ -1798,181 +1795,181 @@ logo_ResNet18_3_roc_pr_curves.png> <./images/noise_ResNet18_3_roc_pr_curves.png
 _roc_pr_curves.png> <./images/logo_ViTBase16_3_roc_pr_curves.png> <./images/noi
 se_ViTBase16_3_roc_pr_curves.png>] [73] [74] [75]
 Appendix B.
-<./images/logo_decision_tree_confusion_matrices.png, id=1247, 842.30685pt x 372
+<./images/logo_decision_tree_confusion_matrices.png, id=1249, 842.30685pt x 372
 .1905pt>
 File: ./images/logo_decision_tree_confusion_matrices.png Graphic file (type png
 )
 <use ./images/logo_decision_tree_confusion_matrices.png>
 Package pdftex.def Info: ./images/logo_decision_tree_confusion_matrices.png  us
-ed on input line 1488.
+ed on input line 1485.
 (pdftex.def)             Requested size: 217.42265pt x 96.06871pt.
-<./images/noise_decision_tree_confusion_matrices.png, id=1248, 842.30685pt x 37
+<./images/noise_decision_tree_confusion_matrices.png, id=1250, 842.30685pt x 37
 2.1905pt>
 File: ./images/noise_decision_tree_confusion_matrices.png Graphic file (type pn
 g)
 <use ./images/noise_decision_tree_confusion_matrices.png>
 Package pdftex.def Info: ./images/noise_decision_tree_confusion_matrices.png  u
-sed on input line 1494.
+sed on input line 1491.
 (pdftex.def)             Requested size: 217.42265pt x 96.06871pt.
-<./images/logo_lightgbm_confusion_matrices.png, id=1249, 842.30685pt x 372.1905
+<./images/logo_lightgbm_confusion_matrices.png, id=1251, 842.30685pt x 372.1905
 pt>
 File: ./images/logo_lightgbm_confusion_matrices.png Graphic file (type png)
 <use ./images/logo_lightgbm_confusion_matrices.png>
 Package pdftex.def Info: ./images/logo_lightgbm_confusion_matrices.png  used on
- input line 1504.
+ input line 1501.
 (pdftex.def)             Requested size: 217.42265pt x 96.06871pt.
-<./images/noise_lightgbm_confusion_matrices.png, id=1250, 842.30685pt x 372.190
+<./images/noise_lightgbm_confusion_matrices.png, id=1252, 842.30685pt x 372.190
 5pt>
 File: ./images/noise_lightgbm_confusion_matrices.png Graphic file (type png)
 <use ./images/noise_lightgbm_confusion_matrices.png>
 Package pdftex.def Info: ./images/noise_lightgbm_confusion_matrices.png  used o
-n input line 1510.
+n input line 1507.
 (pdftex.def)             Requested size: 217.42265pt x 96.06871pt.
-<./images/logo_logistic_regression_confusion_matrices.png, id=1251, 842.30685pt
+<./images/logo_logistic_regression_confusion_matrices.png, id=1253, 842.30685pt
  x 372.1905pt>
 File: ./images/logo_logistic_regression_confusion_matrices.png Graphic file (ty
 pe png)
 <use ./images/logo_logistic_regression_confusion_matrices.png>
 Package pdftex.def Info: ./images/logo_logistic_regression_confusion_matrices.p
-ng  used on input line 1520.
+ng  used on input line 1517.
 (pdftex.def)             Requested size: 217.42265pt x 96.06871pt.
-<./images/noise_logistic_regression_confusion_matrices.png, id=1252, 842.30685p
+<./images/noise_logistic_regression_confusion_matrices.png, id=1254, 842.30685p
 t x 372.1905pt>
 File: ./images/noise_logistic_regression_confusion_matrices.png Graphic file (t
 ype png)
 <use ./images/noise_logistic_regression_confusion_matrices.png>
 Package pdftex.def Info: ./images/noise_logistic_regression_confusion_matrices.
-png  used on input line 1526.
+png  used on input line 1523.
 (pdftex.def)             Requested size: 217.42265pt x 96.06871pt.
-<./images/logo_naive_bayes_confusion_matrices.png, id=1253, 842.30685pt x 372.1
+<./images/logo_naive_bayes_confusion_matrices.png, id=1255, 842.30685pt x 372.1
 905pt>
 File: ./images/logo_naive_bayes_confusion_matrices.png Graphic file (type png)
 <use ./images/logo_naive_bayes_confusion_matrices.png>
 Package pdftex.def Info: ./images/logo_naive_bayes_confusion_matrices.png  used
- on input line 1536.
+ on input line 1533.
 (pdftex.def)             Requested size: 217.42265pt x 96.06871pt.
-<./images/noise_naive_bayes_confusion_matrices.png, id=1254, 842.30685pt x 372.
+<./images/noise_naive_bayes_confusion_matrices.png, id=1256, 842.30685pt x 372.
 1905pt>
 File: ./images/noise_naive_bayes_confusion_matrices.png Graphic file (type png)
 
 <use ./images/noise_naive_bayes_confusion_matrices.png>
 Package pdftex.def Info: ./images/noise_naive_bayes_confusion_matrices.png  use
-d on input line 1542.
+d on input line 1539.
 (pdftex.def)             Requested size: 217.42265pt x 96.06871pt.
-<./images/logo_random_forest_confusion_matrices.png, id=1255, 842.30685pt x 372
+<./images/logo_random_forest_confusion_matrices.png, id=1257, 842.30685pt x 372
 .1905pt>
 File: ./images/logo_random_forest_confusion_matrices.png Graphic file (type png
 )
 <use ./images/logo_random_forest_confusion_matrices.png>
 Package pdftex.def Info: ./images/logo_random_forest_confusion_matrices.png  us
-ed on input line 1552.
+ed on input line 1549.
 (pdftex.def)             Requested size: 217.42265pt x 96.06871pt.
-<./images/noise_random_forest_confusion_matrices.png, id=1256, 842.30685pt x 37
+<./images/noise_random_forest_confusion_matrices.png, id=1258, 842.30685pt x 37
 2.1905pt>
 File: ./images/noise_random_forest_confusion_matrices.png Graphic file (type pn
 g)
 <use ./images/noise_random_forest_confusion_matrices.png>
 Package pdftex.def Info: ./images/noise_random_forest_confusion_matrices.png  u
-sed on input line 1558.
+sed on input line 1555.
 (pdftex.def)             Requested size: 217.42265pt x 96.06871pt.
-<./images/logo_xgboost_confusion_matrices.png, id=1257, 842.30685pt x 372.1905p
+<./images/logo_xgboost_confusion_matrices.png, id=1259, 842.30685pt x 372.1905p
 t>
 File: ./images/logo_xgboost_confusion_matrices.png Graphic file (type png)
 <use ./images/logo_xgboost_confusion_matrices.png>
 Package pdftex.def Info: ./images/logo_xgboost_confusion_matrices.png  used on 
-input line 1568.
+input line 1565.
 (pdftex.def)             Requested size: 217.42265pt x 96.06871pt.
-<./images/noise_xgboost_confusion_matrices.png, id=1258, 842.30685pt x 372.1905
+<./images/noise_xgboost_confusion_matrices.png, id=1260, 842.30685pt x 372.1905
 pt>
 File: ./images/noise_xgboost_confusion_matrices.png Graphic file (type png)
 <use ./images/noise_xgboost_confusion_matrices.png>
 Package pdftex.def Info: ./images/noise_xgboost_confusion_matrices.png  used on
- input line 1574.
+ input line 1571.
 (pdftex.def)             Requested size: 217.42265pt x 96.06871pt.
-<./images/logo_Decision_Tree_2_roc_pr_curves.png, id=1259, 931.5603pt x 408.686
+<./images/logo_Decision_Tree_2_roc_pr_curves.png, id=1261, 931.5603pt x 408.686
 84pt>
 File: ./images/logo_Decision_Tree_2_roc_pr_curves.png Graphic file (type png)
 <use ./images/logo_Decision_Tree_2_roc_pr_curves.png>
 Package pdftex.def Info: ./images/logo_Decision_Tree_2_roc_pr_curves.png  used 
-on input line 1585.
+on input line 1582.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/noise_Decision_Tree_2_roc_pr_curves.png, id=1260, 931.5603pt x 408.68
+<./images/noise_Decision_Tree_2_roc_pr_curves.png, id=1262, 931.5603pt x 408.68
 684pt>
 File: ./images/noise_Decision_Tree_2_roc_pr_curves.png Graphic file (type png)
 <use ./images/noise_Decision_Tree_2_roc_pr_curves.png>
 Package pdftex.def Info: ./images/noise_Decision_Tree_2_roc_pr_curves.png  used
- on input line 1591.
+ on input line 1588.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/logo_LightGBM_2_roc_pr_curves.png, id=1261, 931.5603pt x 408.68684pt>
+<./images/logo_LightGBM_2_roc_pr_curves.png, id=1263, 931.5603pt x 408.68684pt>
 
 File: ./images/logo_LightGBM_2_roc_pr_curves.png Graphic file (type png)
 <use ./images/logo_LightGBM_2_roc_pr_curves.png>
 Package pdftex.def Info: ./images/logo_LightGBM_2_roc_pr_curves.png  used on in
-put line 1601.
+put line 1598.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/noise_LightGBM_2_roc_pr_curves.png, id=1262, 931.5603pt x 408.68684pt
+<./images/noise_LightGBM_2_roc_pr_curves.png, id=1264, 931.5603pt x 408.68684pt
 >
 File: ./images/noise_LightGBM_2_roc_pr_curves.png Graphic file (type png)
 <use ./images/noise_LightGBM_2_roc_pr_curves.png>
 Package pdftex.def Info: ./images/noise_LightGBM_2_roc_pr_curves.png  used on i
-nput line 1607.
+nput line 1604.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/logo_Logistic_Regression_2_roc_pr_curves.png, id=1263, 931.5603pt x 4
+<./images/logo_Logistic_Regression_2_roc_pr_curves.png, id=1265, 931.5603pt x 4
 08.68684pt>
 File: ./images/logo_Logistic_Regression_2_roc_pr_curves.png Graphic file (type 
 png)
 <use ./images/logo_Logistic_Regression_2_roc_pr_curves.png>
 Package pdftex.def Info: ./images/logo_Logistic_Regression_2_roc_pr_curves.png 
- used on input line 1617.
+ used on input line 1614.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/noise_Logistic_Regression_2_roc_pr_curves.png, id=1264, 931.5603pt x 
+<./images/noise_Logistic_Regression_2_roc_pr_curves.png, id=1266, 931.5603pt x 
 408.68684pt>
 File: ./images/noise_Logistic_Regression_2_roc_pr_curves.png Graphic file (type
  png)
 <use ./images/noise_Logistic_Regression_2_roc_pr_curves.png>
 Package pdftex.def Info: ./images/noise_Logistic_Regression_2_roc_pr_curves.png
-  used on input line 1623.
+  used on input line 1620.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/logo_Naive_Bayes_2_roc_pr_curves.png, id=1265, 931.5603pt x 408.68684
+<./images/logo_Naive_Bayes_2_roc_pr_curves.png, id=1267, 931.5603pt x 408.68684
 pt>
 File: ./images/logo_Naive_Bayes_2_roc_pr_curves.png Graphic file (type png)
 <use ./images/logo_Naive_Bayes_2_roc_pr_curves.png>
 Package pdftex.def Info: ./images/logo_Naive_Bayes_2_roc_pr_curves.png  used on
- input line 1633.
+ input line 1630.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/noise_Naive_Bayes_2_roc_pr_curves.png, id=1266, 931.5603pt x 408.6868
+<./images/noise_Naive_Bayes_2_roc_pr_curves.png, id=1268, 931.5603pt x 408.6868
 4pt>
 File: ./images/noise_Naive_Bayes_2_roc_pr_curves.png Graphic file (type png)
 <use ./images/noise_Naive_Bayes_2_roc_pr_curves.png>
 Package pdftex.def Info: ./images/noise_Naive_Bayes_2_roc_pr_curves.png  used o
-n input line 1639.
+n input line 1636.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/logo_Random_Forest_2_roc_pr_curves.png, id=1267, 931.5603pt x 408.686
+<./images/logo_Random_Forest_2_roc_pr_curves.png, id=1269, 931.5603pt x 408.686
 84pt>
 File: ./images/logo_Random_Forest_2_roc_pr_curves.png Graphic file (type png)
 <use ./images/logo_Random_Forest_2_roc_pr_curves.png>
 Package pdftex.def Info: ./images/logo_Random_Forest_2_roc_pr_curves.png  used 
-on input line 1649.
+on input line 1646.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/noise_Random_Forest_2_roc_pr_curves.png, id=1268, 931.5603pt x 408.68
+<./images/noise_Random_Forest_2_roc_pr_curves.png, id=1270, 931.5603pt x 408.68
 684pt>
 File: ./images/noise_Random_Forest_2_roc_pr_curves.png Graphic file (type png)
 <use ./images/noise_Random_Forest_2_roc_pr_curves.png>
 Package pdftex.def Info: ./images/noise_Random_Forest_2_roc_pr_curves.png  used
- on input line 1655.
+ on input line 1652.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/logo_XGBoost_2_roc_pr_curves.png, id=1269, 931.5603pt x 408.68684pt>
+<./images/logo_XGBoost_2_roc_pr_curves.png, id=1271, 931.5603pt x 408.68684pt>
 File: ./images/logo_XGBoost_2_roc_pr_curves.png Graphic file (type png)
 <use ./images/logo_XGBoost_2_roc_pr_curves.png>
 Package pdftex.def Info: ./images/logo_XGBoost_2_roc_pr_curves.png  used on inp
-ut line 1665.
+ut line 1662.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
-<./images/noise_XGBoost_2_roc_pr_curves.png, id=1270, 931.5603pt x 408.68684pt>
+<./images/noise_XGBoost_2_roc_pr_curves.png, id=1272, 931.5603pt x 408.68684pt>
 
 File: ./images/noise_XGBoost_2_roc_pr_curves.png Graphic file (type png)
 <use ./images/noise_XGBoost_2_roc_pr_curves.png>
 Package pdftex.def Info: ./images/noise_XGBoost_2_roc_pr_curves.png  used on in
-put line 1671.
+put line 1668.
 (pdftex.def)             Requested size: 217.42265pt x 95.38663pt.
 [76
 
@@ -1997,7 +1994,7 @@ Appendix C.
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 2197.
+nput line 2194.
  [84
 
 ] [85]
@@ -2058,10 +2055,10 @@ exmf-dist/fonts/type1/public/cm-super/sftt0800.pfb></usr/share/texlive/texmf-di
 st/fonts/type1/public/cm-super/sftt0900.pfb></usr/share/texlive/texmf-dist/font
 s/type1/public/cm-super/sftt1000.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /public/cm-super/sftt1200.pfb>
-Output written on main.pdf (97 pages, 26788896 bytes).
+Output written on main.pdf (97 pages, 26614206 bytes).
 PDF statistics:
- 2070 PDF objects out of 2073 (max. 8388607)
- 1677 compressed objects within 17 object streams
+ 2072 PDF objects out of 2073 (max. 8388607)
+ 1679 compressed objects within 17 object streams
  687 named destinations out of 1000 (max. 500000)
  969 words of extra memory for PDF output out of 10000 (max. 10000000)
 
