@@ -48,16 +48,16 @@
 \contentsline {subsection}{\numberline {5.4.2}Deep Learning Attribution}{57}{subsection.5.4.2}%
 \contentsline {section}{\numberline {5.5}Synthesis and Implications}{65}{section.5.5}%
 \contentsline {chapter}{\numberline {6}Conclusion and Recommendations}{66}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Conclusions}{66}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Recommendations}{67}{section.6.2}%
 \contentsline {chapter}{References}{69}{chapter*.88}%
 \contentsline {chapter}{\numberline {A}Supplementary Deep Learning Training and Evaluation Diagnostics}{74}{chapter.A}%
 \contentsline {section}{\numberline {A.1}Optuna Hyperparameter Optimization Diagnostics}{74}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Fold-Level Training and Validation Loss Trajectories}{78}{section.A.2}%
-\contentsline {section}{\numberline {A.3}Threshold-Independent ROC and Precision--Recall Curves}{78}{section.A.3}%
-\contentsline {section}{\numberline {A.4}Fold-Level Classification Metrics}{78}{section.A.4}%
-\contentsline {chapter}{\numberline {B}Supplementary Classical Machine Learning Diagnostics}{81}{chapter.B}%
-\contentsline {section}{\numberline {B.1}Classical Machine Learning Diagnostic Plots}{81}{section.B.1}%
-\contentsline {section}{\numberline {B.2}Fold-Level Classification Metrics}{84}{section.B.2}%
-\contentsline {chapter}{\numberline {C}Experimental Environment, Pipeline Scripts, and Summary Artifacts}{89}{chapter.C}%
-\contentsline {section}{\numberline {C.1}Hardware and Software Execution Environment}{89}{section.C.1}%
-\contentsline {section}{\numberline {C.2}Reproducible Pipeline Scripts and Output Artifacts}{89}{section.C.2}%
-\contentsline {section}{\numberline {C.3}Listing of Perturbation Script (Reference)}{89}{section.C.3}%
+\contentsline {section}{\numberline {A.2}Fold-Level Training and Validation Loss Trajectories}{77}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Fold-Level Classification Metrics}{77}{section.A.3}%
+\contentsline {chapter}{\numberline {B}Supplementary Machine Learning Baselines Diagnostics}{80}{chapter.B}%
+\contentsline {section}{\numberline {B.1}Machine Learning Baseline Confusion Matrices}{80}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Fold-Level Classification Metrics}{82}{section.B.2}%
+\contentsline {chapter}{\numberline {C}Experimental Environment, Pipeline Scripts, and Summary Artifacts}{87}{chapter.C}%
+\contentsline {section}{\numberline {C.1}Hardware and Software Execution Environment}{87}{section.C.1}%
+\contentsline {section}{\numberline {C.2}Reproducible Pipeline Scripts and Output Artifacts}{87}{section.C.2}%

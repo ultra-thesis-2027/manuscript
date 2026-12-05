@@ -1273,30 +1273,32 @@
 		However, several methodological boundaries should be considered when interpreting these findings. First, all experiments were conducted on Version 13-L binary QR matrices ($69\times69$ modules) verified via software decoding rather than physical camera captures printed on paper or displayed on screens under varying lighting, perspective tilt, lens blur, and print contrast. Second, every classifier was trained exclusively on clean QR codes without adversarial or perturbation-based data augmentation; consequently, the observed degradation under \texttt{LOGO} and \texttt{NOISE} are isolated pure clean-to-perturbed distribution-shift sensitivity tests. Third, the perturbation designs evaluated two representative, decoder-valid visual modifications---centered brand-logo overlays and uniform Reed-Solomon-bounded codeword inversions---and do not exhaust other real-world or adaptive attack strategies.
 
 \chapter{Conclusion and Recommendations}
-	This study evaluated the adversarial robustness and spatial feature attribution of three fine-tuned deep learning architectures (\texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}) against six machine learning baselines (\texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}, \texttt{Logistic Regression}, \texttt{Decision Tree}, and \texttt{Gaussian Naive Bayes}) across 10-fold stratified cross-validation ($N = 9,987$ Version 13 QR codes: 5,005 benign and 4,982 phishing) under centered logo (\texttt{LOGO}) and codeword noise (\texttt{NOISE}) perturbations. Based on the findings across all four research objectives, the following conclusions are drawn:
+	This study evaluated the adversarial robustness and spatial attribution behavior of three deep learning models (\texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}) alongside six machine learning baselines (\texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}, \texttt{Logistic Regression}, \texttt{Decision Tree}, and \texttt{Gaussian Naive Bayes}) for QR code phishing detection across 9,987 Version 13-L QR codes using 10-fold stratified cross-validation. Both centered logo overlays (\texttt{LOGO}) and Reed-Solomon-bounded 52-codeword inversions (\texttt{NOISE}) preserved 100\% QR decodability without fallback while showing clean-to-perturbed prediction shifts. Under \texttt{LOGO}, tree ensembles achieved the highest perturbed accuracy (XGBoost at 83.96\%, LightGBM at 83.76\%, and Random Forest at 81.10\%) with statistically non-significant changes ($p \ge 0.1262$), while the three deep learning models retained between 96.02\% and 98.30\% of their clean accuracy (\texttt{MobileNetV2} leading the neural models at 79.95\%). Under distributed \texttt{NOISE}, however, leaderboard rankings reversed: convolutional neural networks (CNNs) outperformed all tree ensembles and the Vision Transformer (\texttt{ViT-Base/16}), with \texttt{MobileNetV2} ranking first overall at 77.00\% accuracy (94.17\% retention, 0.8751 ROC-AUC) and \texttt{ResNet-18} second at 75.08\% (92.27\% retention, 0.8735 ROC-AUC), whereas \texttt{ViT-Base/16} dropped by 10.22\% to 70.61\% and \texttt{Gaussian Naive Bayes} collapsed into single-class phishing prediction (49.88\% accuracy, 0.5000 ROC-AUC). Across both perturbations, accuracy losses were driven primarily by safe (Benign) QR codes drifting toward false-positive phishing classifications rather than phishing evasion, and $69\times69$ \texttt{SHAP} visualizations confirmed that degradation occurred whenever perturbed modules overlapped or suppressed the active spatial decision regions of each model.
+	
+	\section{Conclusions}
+	Based on the experimental results and SHAP explainability analysis across all nine models, the following conclusions are drawn in direct fulfillment of the study's objectives:
+	\begin{enumerate}
+		\item Centered logo perturbations (\texttt{LOGO}) and 52-codeword (416-module) noise perturbations (\texttt{NOISE}) can be generated and verified through digital decoding so that modified QR codes remain decodable and preserve their original payloads while altering classifier predictions---demonstrating a concrete vulnerability in pre-decoding quishing defenses.
+		\item The deep learning models retain high overall accuracy under centered logo overlays (96.02\% to 98.30\% retention) but experience statistically significant performance degradation under both perturbations, with distributed codeword noise causing steeper losses than localized logos---most notably in \texttt{ViT-Base/16} (10.22\% accuracy drop) compared to the more noise-resilient \texttt{MobileNetV2} (4.77\% drop) and \texttt{ResNet-18} (+6.29\% drop).
+		\item No single classifier family dominates across both localized and distributed perturbations when trained strictly on clean QR codes; tree ensembles (\texttt{XGBoost}, \texttt{LightGBM}, and \texttt{Random Forest}) outperform neural networks under centered logos by relying on sparse outer-grid splits unaffected by central occlusion, whereas CNNs (\texttt{MobileNetV2} and \texttt{ResNet-18}) surpass all machine learning baselines under distributed codeword noise by aggregating local two-dimensional neighborhoods.
+		\item Projecting \texttt{SHAP} attributions onto a common $69\times69$ grid across all architectures confirms that adversarial accuracy drops are primarily driven by safe (Benign) QR codes drifting toward false-positive phishing classifications rather than phishing evasion, occurring whenever perturbed modules either inject artificial phishing features into central regions (\texttt{LOGO}) or suppress and hijack outer data hotspots (\texttt{NOISE}).
+	\end{enumerate}
 
-\begin{enumerate}
-	\item Centered logo perturbations (\texttt{LOGO}) and 52-codeword (416-module) noise perturbations (\texttt{NOISE}) can be generated and verified through digital decoding so that modified QR codes remain decodable and preserve their original payloads while altering classifier predictions---demonstrating a concrete vulnerability in pre-decoding quishing defenses.
-	\item Across all 10 folds and 9,987 paired samples, \texttt{MobileNetV2}, \texttt{ResNet-18}, and \texttt{ViT-Base/16} suffer statistically significant accuracy drops ($p \le 0.0156$ on Wilcoxon signed-rank tests; $p \le 9.24 \times 10^{-5}$ on McNemar's tests) under both \texttt{LOGO} and \texttt{NOISE}, driven by benign QR codes drifting into false positives while phishing recall increases. Among the deep learning models, \texttt{MobileNetV2} attains the highest mean perturbed accuracy in both conditions---reaching 79.83\% (+1.38\% drop, 98.30\% retention) ahead of \texttt{ViT-Base/16} (79.65\%) and \texttt{ResNet-18} (79.29\%) under \texttt{LOGO}, and leading at 77.77\% (+3.44\% drop, 95.76\% retention) ahead of \texttt{ResNet-18} (75.55\%) and \texttt{ViT-Base/16} (70.94\%) under \texttt{NOISE}---whereas \texttt{ViT-Base/16} retains the highest accuracy share under \texttt{LOGO} (98.61\% retention, +1.12\% drop) but suffers the steepest drop under \texttt{NOISE} at +9.83\% (87.83\% retention).
-	\item No single machine learning paradigm dominates across both attack types, supporting the need for adversarially aware classifiers. Under \texttt{LOGO}, classical tree ensembles---led by \texttt{XGBoost} (83.96\%, -0.23\% drop), \texttt{LightGBM} (83.76\%, -0.03\% drop), and \texttt{Random Forest} (81.10\%, -0.32\% drop)---show statistically non-significant changes (Wilcoxon $p \ge 0.4336$, McNemar $p \ge 0.1262$) and achieve higher perturbed accuracy than all deep learning models (79.29\%--79.83\%, all with significant drops at $p < 0.05$). Under \texttt{NOISE}, where all nine classifiers experience significant degradation (Wilcoxon $p = 0.0020$, McNemar $p \le 8.87 \times 10^{-24}$), CNNs (\texttt{MobileNetV2} at 77.77\% and \texttt{ResNet-18} at 75.55\%) achieve higher perturbed accuracy and smaller drops (+3.44\% and +5.77\%) than every machine learning baseline (\texttt{XGBoost} at 74.27\% down to \texttt{Decision Tree} at 68.68\%) and \texttt{ViT-Base/16} (70.94\%, +9.83\% drop) by locally smoothing scattered bit flips, whereas \texttt{Gaussian Naive Bayes} ranks lowest across both conditions (52.14\% under \texttt{LOGO}; 49.88\% single-class collapse under \texttt{NOISE}).
-	\item Inspecting global clean-versus-perturbed maps and $\text{Perturbed} - \text{Clean}$ shift maps over the $69\times69$ Version 13 template reveals that sparse-feature tree models (\texttt{XGBoost}, \texttt{LightGBM}, \texttt{Decision Tree}, and \texttt{Random Forest}) maintain minimal visual shift under \texttt{LOGO} because their primary split coordinates lie outside the central logo zone, but experience dispersed coordinate shifts under \texttt{NOISE}. In contrast, deep learning models exhibit spatial hijacking aligned with their receptive fields---such as pronounced central logo hijacking in \texttt{ResNet-18} under \texttt{LOGO}, grid-wide patch disruption in \texttt{ViT-Base/16} under \texttt{NOISE}, and low-amplitude local filtering in \texttt{MobileNetV2}---bridging Reed--Solomon error-correction properties with machine learning spatial sensitivity.
-\end{enumerate}
-
-To translate these findings into stronger quishing defenses and guide future research works, the following recommendations are proposed:
-\begin{enumerate}
-	\item Future studies can evaluate adversarial perturbation types beyond centered logos and codeword noise, and determine the minimal number of noisy codewords required to cause a quishing QR code to be misclassified as benign.
-	\item Future work should investigate training classifiers jointly on clean and perturbed (\texttt{LOGO} and \texttt{NOISE}) samples, testing targeted defenses against distributed codeword bit flips.
-	\item Extending the benchmark beyond Version 13 ($69\times69$) binary matrices to other QR versions, Reed--Solomon error-correction levels (\texttt{L}, \texttt{M}, \texttt{Q}, and \texttt{H}), camera-capture distortions (rotation, perspective warp, lighting, and blur), and off-center or multi-logo placements would further generalize these findings.
-	\item Since function patterns (finder, separator, alignment, and timing patterns) are invariant parts of QR codes that cannot be altered without risking scanner undecodability, future research can explore region-masked preprocessing or attribution-regularized training strategies that focus models on payload-encoding modules.
-	\item While global clean-versus-perturbed and $\text{Perturbed} - \text{Clean}$ shift maps stratified by clean prediction provide clear visual insight, future work can apply quantitative region-level attribution metrics to measure saliency hijacking in greater depth.
-\end{enumerate}
+	\section{Recommendations}
+	In light of the findings and methodological boundaries of this study, the following recommendations are proposed:
+	\begin{enumerate}
+		\item Future studies can evaluate adversarial perturbation types beyond centered logos and codeword noise, and determine the minimal number of noisy codewords required to cause a quishing QR code to be misclassified as benign.
+		\item Future work should investigate training classifiers jointly on clean and perturbed (\texttt{LOGO} and \texttt{NOISE}) samples, testing targeted defenses against distributed codeword bit flips.
+		\item Extending the benchmark beyond Version 13 ($69\times69$) binary matrices to other QR versions, Reed--Solomon error-correction levels (\texttt{L}, \texttt{M}, \texttt{Q}, and \texttt{H}), camera-capture distortions (rotation, perspective warp, lighting, and blur), and off-center or multi-logo placements would further generalize these findings.
+		\item Integrate $69\times69$ SHAP attribution maps for development of quishing detection to audit flagged QR codes, and explore spatial attribution modifications during training to discourage models from over-relying on narrow pixel hotspots vulnerable to localized hijacking.
+	\end{enumerate}
 	
 \printbibliography[heading=bibintoc,title={References}]
 
 \appendix
 \chapter{Supplementary Deep Learning Training and Evaluation Diagnostics}
 \label{app:dl_diagnostics}
-This appendix provides supplementary training dynamics, threshold-independent evaluation curves, and fold-level classification metrics for the three fine-tuned deep learning architectures (\texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}) across the 10-fold stratified cross-validation protocol (\texttt{seed=42}, $N = 9,987$).
+This appendix provides supplementary training dynamics and fold-level classification metrics for the three fine-tuned deep learning architectures (\texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}) across the 10-fold stratified cross-validation protocol (\texttt{seed=42}, $N = 9,987$).
 \section{Optuna Hyperparameter Optimization Diagnostics}
 \label{app:optuna_diagnostics}
 \begin{figure}[htbp]
@@ -1337,57 +1339,6 @@ This appendix provides supplementary training dynamics, threshold-independent ev
 	\includegraphics[width=0.9\textwidth]{ViTBase16_1_training_validation_loss.png}
 	\caption{Training and validation loss curves across cross-validation folds for \texttt{ViT-Base/16} under the winning Optuna configuration.}
 	\label{fig:app_vitbase16_loss}
-\end{figure}
-
-\section{Threshold-Independent ROC and Precision--Recall Curves}
-\label{app:dl_roc_pr}
-\begin{figure}[htbp]
-	\centering
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{logo_ResNet18_3_roc_pr_curves.png}
-		\caption{\texttt{LOGO} perturbation}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{noise_ResNet18_3_roc_pr_curves.png}
-		\caption{\texttt{NOISE} perturbation}
-	\end{subfigure}
-	\caption{Out-of-fold ROC and Precision--Recall curves for \texttt{ResNet-18} under \texttt{LOGO} and \texttt{NOISE} perturbations.}
-	\label{fig:app_resnet18_roc_pr}
-\end{figure}
-\begin{figure}[htbp]
-	\centering
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{logo_MobileNetV2_3_roc_pr_curves.png}
-		\caption{\texttt{LOGO} perturbation}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{noise_MobileNetV2_3_roc_pr_curves.png}
-		\caption{\texttt{NOISE} perturbation}
-	\end{subfigure}
-	\caption{Out-of-fold ROC and Precision--Recall curves for \texttt{MobileNetV2} under \texttt{LOGO} and \texttt{NOISE} perturbations.}
-	\label{fig:app_mobilenetv2_roc_pr}
-\end{figure}
-\begin{figure}[htbp]
-	\centering
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{logo_ViTBase16_3_roc_pr_curves.png}
-		\caption{\texttt{LOGO} perturbation}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{noise_ViTBase16_3_roc_pr_curves.png}
-		\caption{\texttt{NOISE} perturbation}
-	\end{subfigure}
-	\caption{Out-of-fold ROC and Precision--Recall curves for \texttt{ViT-Base/16} under \texttt{LOGO} and \texttt{NOISE} perturbations.}
-	\label{fig:app_vitbase16_roc_pr}
 \end{figure}
 
 \section{Fold-Level Classification Metrics}
@@ -1562,23 +1513,23 @@ This appendix provides supplementary training dynamics, threshold-independent ev
 	\end{tabularx}
 \end{table}
 
-\chapter{Supplementary Classical Machine Learning Diagnostics}
+\chapter{Supplementary Machine Learning Baselines Diagnostics}
 \label{app:classical_ml_diagnostics}
-This appendix contains supplementary confusion matrices, ROC and Precision--Recall curves, and fold-level classification metrics for the six classical machine learning baselines (\texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}, \texttt{Logistic Regression}, \texttt{Decision Tree}, and \texttt{Gaussian Naive Bayes}).
-\section{Classical Machine Learning Diagnostic Plots}
+This appendix contains supplementary confusion matrices and fold-level classification metrics for the six classical machine learning baselines (\texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}, \texttt{Logistic Regression}, \texttt{Decision Tree}, and \texttt{Gaussian Naive Bayes}).
+\section{Machine Learning Baseline Confusion Matrices}
 \label{app:cml_plots}
 
 \begin{figure}[htbp]
 	\centering
 	\begin{subfigure}[b]{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{logo_decision_tree_confusion_matrices.png}
+		\includegraphics[width=\textwidth]{logo_Decision_Tree_confusion_matrices.png}
 		\caption{\texttt{LOGO} \texttt{Decision Tree} Confusion Matrix}
 	\end{subfigure}
 	\hfill
 	\begin{subfigure}[b]{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{noise_decision_tree_confusion_matrices.png}
+		\includegraphics[width=\textwidth]{noise_Decision_Tree_confusion_matrices.png}
 		\caption{\texttt{NOISE} \texttt{Decision Tree} Confusion Matrix}
 	\end{subfigure}
 	\caption{Confusion matrices for \texttt{Decision Tree} across clean, \texttt{LOGO}, and \texttt{NOISE} conditions.}
@@ -1588,13 +1539,13 @@ This appendix contains supplementary confusion matrices, ROC and Precision--Reca
 	\centering
 	\begin{subfigure}[b]{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{logo_lightgbm_confusion_matrices.png}
+		\includegraphics[width=\textwidth]{logo_LightGBM_confusion_matrices.png}
 		\caption{\texttt{LOGO} \texttt{LightGBM} Confusion Matrix}
 	\end{subfigure}
 	\hfill
 	\begin{subfigure}[b]{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{noise_lightgbm_confusion_matrices.png}
+		\includegraphics[width=\textwidth]{noise_LightGBM_confusion_matrices.png}
 		\caption{\texttt{NOISE} \texttt{LightGBM} Confusion Matrix}
 	\end{subfigure}
 	\caption{Confusion matrices for \texttt{LightGBM} across clean, \texttt{LOGO}, and \texttt{NOISE} conditions.}
@@ -1604,13 +1555,13 @@ This appendix contains supplementary confusion matrices, ROC and Precision--Reca
 	\centering
 	\begin{subfigure}[b]{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{logo_logistic_regression_confusion_matrices.png}
+		\includegraphics[width=\textwidth]{logo_Logistic_Regression_confusion_matrices.png}
 		\caption{\texttt{LOGO} \texttt{Logistic Regression} Confusion Matrix}
 	\end{subfigure}
 	\hfill
 	\begin{subfigure}[b]{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{noise_logistic_regression_confusion_matrices.png}
+		\includegraphics[width=\textwidth]{noise_Logistic_Regression_confusion_matrices.png}
 		\caption{\texttt{NOISE} \texttt{Logistic Regression} Confusion Matrix}
 	\end{subfigure}
 	\caption{Confusion matrices for \texttt{Logistic Regression} across clean, \texttt{LOGO}, and \texttt{NOISE} conditions.}
@@ -1620,13 +1571,13 @@ This appendix contains supplementary confusion matrices, ROC and Precision--Reca
 	\centering
 	\begin{subfigure}[b]{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{logo_naive_bayes_confusion_matrices.png}
+		\includegraphics[width=\textwidth]{logo_Naive_Bayes_confusion_matrices.png}
 		\caption{\texttt{LOGO} \texttt{Gaussian Naive Bayes} Confusion Matrix}
 	\end{subfigure}
 	\hfill
 	\begin{subfigure}[b]{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{noise_naive_bayes_confusion_matrices.png}
+		\includegraphics[width=\textwidth]{noise_Naive_Bayes_confusion_matrices.png}
 		\caption{\texttt{NOISE} \texttt{Gaussian Naive Bayes} Confusion Matrix}
 	\end{subfigure}
 	\caption{Confusion matrices for \texttt{Gaussian Naive Bayes} across clean, \texttt{LOGO}, and \texttt{NOISE} conditions.}
@@ -1636,13 +1587,13 @@ This appendix contains supplementary confusion matrices, ROC and Precision--Reca
 	\centering
 	\begin{subfigure}[b]{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{logo_random_forest_confusion_matrices.png}
+		\includegraphics[width=\textwidth]{logo_Random_Forest_confusion_matrices.png}
 		\caption{\texttt{LOGO} \texttt{Random Forest} Confusion Matrix}
 	\end{subfigure}
 	\hfill
 	\begin{subfigure}[b]{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{noise_random_forest_confusion_matrices.png}
+		\includegraphics[width=\textwidth]{noise_Random_Forest_confusion_matrices.png}
 		\caption{\texttt{NOISE} \texttt{Random Forest} Confusion Matrix}
 	\end{subfigure}
 	\caption{Confusion matrices for \texttt{Random Forest} across clean, \texttt{LOGO}, and \texttt{NOISE} conditions.}
@@ -1652,214 +1603,18 @@ This appendix contains supplementary confusion matrices, ROC and Precision--Reca
 	\centering
 	\begin{subfigure}[b]{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{logo_xgboost_confusion_matrices.png}
+		\includegraphics[width=\textwidth]{logo_XGBoost_confusion_matrices.png}
 		\caption{\texttt{LOGO} \texttt{XGBoost} Confusion Matrix}
 	\end{subfigure}
 	\hfill
 	\begin{subfigure}[b]{0.48\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{noise_xgboost_confusion_matrices.png}
+		\includegraphics[width=\textwidth]{noise_XGBoost_confusion_matrices.png}
 		\caption{\texttt{NOISE} \texttt{XGBoost} Confusion Matrix}
 	\end{subfigure}
 	\caption{Confusion matrices for \texttt{XGBoost} across clean, \texttt{LOGO}, and \texttt{NOISE} conditions.}
 	\label{fig:app_xgboost_cm}
 \end{figure}
-
-\begin{figure}[htbp]
-	\centering
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{logo_Decision_Tree_2_roc_pr_curves.png}
-		\caption{\texttt{LOGO} \texttt{Decision Tree} ROC and Precision--Recall Curve}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{noise_Decision_Tree_2_roc_pr_curves.png}
-		\caption{\texttt{NOISE} \texttt{Decision Tree} ROC and Precision--Recall Curve}
-	\end{subfigure}
-	\caption{ROC and Precision--Recall curves for \texttt{Decision Tree} under \texttt{LOGO} and \texttt{NOISE} perturbations.}
-	\label{fig:app_decision_tree_roc_pr}
-\end{figure}
-\begin{figure}[htbp]
-	\centering
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{logo_LightGBM_2_roc_pr_curves.png}
-		\caption{\texttt{LOGO} \texttt{LightGBM} ROC and Precision--Recall Curve}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{noise_LightGBM_2_roc_pr_curves.png}
-		\caption{\texttt{NOISE} \texttt{LightGBM} ROC and Precision--Recall Curve}
-	\end{subfigure}
-	\caption{ROC and Precision--Recall curves for \texttt{LightGBM} under \texttt{LOGO} and \texttt{NOISE} perturbations.}
-	\label{fig:app_lightgbm_roc_pr}
-\end{figure}
-\begin{figure}[htbp]
-	\centering
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{logo_Logistic_Regression_2_roc_pr_curves.png}
-		\caption{\texttt{LOGO} \texttt{Logistic Regression} ROC and Precision--Recall Curve}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{noise_Logistic_Regression_2_roc_pr_curves.png}
-		\caption{\texttt{NOISE} \texttt{Logistic Regression} ROC and Precision--Recall Curve}
-	\end{subfigure}
-	\caption{ROC and Precision--Recall curves for \texttt{Logistic Regression} under \texttt{LOGO} and \texttt{NOISE} perturbations.}
-	\label{fig:app_logistic_regression_roc_pr}
-\end{figure}
-\begin{figure}[htbp]
-	\centering
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{logo_Naive_Bayes_2_roc_pr_curves.png}
-		\caption{\texttt{LOGO} \texttt{Gaussian Naive Bayes} ROC and Precision--Recall Curve}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{noise_Naive_Bayes_2_roc_pr_curves.png}
-		\caption{\texttt{NOISE} \texttt{Gaussian Naive Bayes} ROC and Precision--Recall Curve}
-	\end{subfigure}
-	\caption{ROC and Precision--Recall curves for \texttt{Gaussian Naive Bayes} under \texttt{LOGO} and \texttt{NOISE} perturbations.}
-	\label{fig:app_naive_bayes_roc_pr}
-\end{figure}
-\begin{figure}[htbp]
-	\centering
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{logo_Random_Forest_2_roc_pr_curves.png}
-		\caption{\texttt{LOGO} \texttt{Random Forest} ROC and Precision--Recall Curve}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{noise_Random_Forest_2_roc_pr_curves.png}
-		\caption{\texttt{NOISE} \texttt{Random Forest} ROC and Precision--Recall Curve}
-	\end{subfigure}
-	\caption{ROC and Precision--Recall curves for \texttt{Random Forest} under \texttt{LOGO} and \texttt{NOISE} perturbations.}
-	\label{fig:app_random_forest_roc_pr}
-\end{figure}
-\begin{figure}[htbp]
-	\centering
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{logo_XGBoost_2_roc_pr_curves.png}
-		\caption{\texttt{LOGO} \texttt{XGBoost} ROC and Precision--Recall Curve}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{noise_XGBoost_2_roc_pr_curves.png}
-		\caption{\texttt{NOISE} \texttt{XGBoost} ROC and Precision--Recall Curve}
-	\end{subfigure}
-	\caption{ROC and Precision--Recall curves for \texttt{XGBoost} under \texttt{LOGO} and \texttt{NOISE} perturbations.}
-	\label{fig:app_xgboost_roc_pr}
-\end{figure}
-
-\iffalse
-	\begin{figure}[htbp]
-		\centering
-		\begin{subfigure}[b]{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{logo_Decision_Tree_3_probability_distributions.png}
-			\caption{\texttt{LOGO} \texttt{Decision Tree} Predicted Probability Distribution}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{noise_Decision_Tree_3_probability_distributions.png}
-			\caption{\texttt{NOISE} \texttt{Decision Tree} Predicted Probability Distribution}
-		\end{subfigure}
-		\caption{Predicted probability distributions for \texttt{Decision Tree} across clean, \texttt{LOGO}, and \texttt{NOISE}.}
-		\label{fig:app_decision_tree_prob_dist}
-	\end{figure}
-	\begin{figure}[htbp]
-		\centering
-		\begin{subfigure}[b]{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{logo_LightGBM_3_probability_distributions.png}
-			\caption{\texttt{LOGO} \texttt{LightGBM} Predicted Probability Distribution}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{noise_LightGBM_3_probability_distributions.png}
-			\caption{\texttt{NOISE} \texttt{LightGBM} Predicted Probability Distribution}
-		\end{subfigure}
-		\caption{Predicted probability distributions for \texttt{LightGBM} across clean, \texttt{LOGO}, and \texttt{NOISE}.}
-		\label{fig:app_lightgbm_prob_dist}
-	\end{figure}
-	\begin{figure}[htbp]
-		\centering
-		\begin{subfigure}[b]{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{logo_Logistic_Regression_3_probability_distributions.png}
-			\caption{\texttt{LOGO} \texttt{Logistic Regression} Predicted Probability Distribution}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{noise_Logistic_Regression_3_probability_distributions.png}
-			\caption{\texttt{NOISE} \texttt{Logistic Regression} Predicted Probability Distribution}
-		\end{subfigure}
-		\caption{Predicted probability distributions for \texttt{Logistic Regression} across clean, \texttt{LOGO}, and \texttt{NOISE}.}
-		\label{fig:app_logistic_regression_prob_dist}
-	\end{figure}
-	\begin{figure}[htbp]
-		\centering
-		\begin{subfigure}[b]{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{logo_Naive_Bayes_3_probability_distributions.png}
-			\caption{\texttt{LOGO} \texttt{Naive Bayes} Predicted Probability Distribution}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{noise_Naive_Bayes_3_probability_distributions.png}
-			\caption{\texttt{NOISE} \texttt{Naive Bayes} Predicted Probability Distribution}
-		\end{subfigure}
-		\caption{Predicted probability distributions for \texttt{Naive Bayes} across clean, \texttt{LOGO}, and \texttt{NOISE}.}
-		\label{fig:app_naive_bayes_prob_dist}
-	\end{figure}
-	\begin{figure}[htbp]
-		\centering
-		\begin{subfigure}[b]{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{logo_Random_Forest_3_probability_distributions.png}
-			\caption{\texttt{LOGO} \texttt{Random Forest} Predicted Probability Distribution}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{noise_Random_Forest_3_probability_distributions.png}
-			\caption{\texttt{NOISE} \texttt{Random Forest} Predicted Probability Distribution}
-		\end{subfigure}
-		\caption{Predicted probability distributions for \texttt{Random Forest} across clean, \texttt{LOGO}, and \texttt{NOISE}.}
-		\label{fig:app_random_forest_prob_dist}
-	\end{figure}
-	\begin{figure}[htbp]
-		\centering
-		\begin{subfigure}[b]{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{logo_XGBoost_3_probability_distributions.png}
-			\caption{\texttt{LOGO} \texttt{XGBoost} Predicted Probability Distribution}
-		\end{subfigure}
-		\hfill
-		\begin{subfigure}[b]{0.48\textwidth}
-			\centering
-			\includegraphics[width=\textwidth]{noise_XGBoost_3_probability_distributions.png}
-			\caption{\texttt{NOISE} \texttt{XGBoost} Predicted Probability Distribution}
-		\end{subfigure}
-		\caption{Predicted probability distributions for \texttt{XGBoost} across clean, \texttt{LOGO}, and \texttt{NOISE}.}
-		\label{fig:app_xgboost_prob_dist}
-	\end{figure}
-\fi
 
 \section{Fold-Level Classification Metrics}
 \label{app:cml_fold_metrics}
@@ -2247,392 +2002,7 @@ This appendix documents the hardware/software execution environment and reproduc
 		\texttt{resnet18.py} & Executes 10-fold CV robustness evaluation and out-of-fold \texttt{Grad-CAM} extraction for \texttt{ResNet-18} \\
 		\texttt{mobilenetv2.py} & Executes 10-fold CV robustness evaluation and out-of-fold \texttt{Grad-CAM} extraction for \texttt{MobileNetV2} \\
 		\texttt{vitbase16.py} & Executes 10-fold CV robustness evaluation and out-of-fold \texttt{Attention Rollout} extraction for \texttt{ViT-Base/16} \\
-		\iffalse
-			DL Training \& Optuna Scripts & Runs 100-trial Optuna tuning and 10-fold CV for \texttt{ResNet-18}, \texttt{MobileNetV2}, \texttt{ViT-Base/16} \\
-			Classical ML Benchmark Scripts & Runs 10-fold CV for \texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}, \texttt{LogReg}, \texttt{Decision Tree}, \texttt{Naive Bayes} \\
-			Cross-Model \& XAI Scripts & Produces master robustness leaderboards, Wilcoxon/McNemar tests, \texttt{SHAP}, \texttt{Grad-CAM}, and Rollout maps \\
-		\fi
 		\bottomrule
 	\end{tabularx}
 \end{table}
-
-\lstdefinestyle{pythonthesis}{
-	language=Python,
-	basicstyle=\ttfamily\scriptsize,
-	keywordstyle=\color{blue!70!black}\bfseries,
-	commentstyle=\color{green!45!black}\itshape,
-	stringstyle=\color{red!60!black},
-	numbers=left,
-	numberstyle=\tiny\color{gray},
-	stepnumber=1,
-	numbersep=8pt,
-	backgroundcolor=\color{gray!5},
-	frame=single,
-	rulecolor=\color{gray!40},
-	breaklines=true,
-	breakatwhitespace=false,
-	postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space},
-	showstringspaces=false,
-	tabsize=4,
-	captionpos=b
-}
-
-\section{Listing of Perturbation Script (Reference)}
-	\label{app:code_listing}
-	
-	\autoref{lst:logo_perturbation} presents the Python implementation (\texttt{centered\_logo\_perturbation.py}) used to generate the decoder-verified centered logo perturbation dataset. The script deterministically samples transparent PNG logos (\texttt{RANDOM\_SEED = 1}), scales each overlay downward from an initial $55\times55$ bounding box while preserving aspect ratio, and validates payload preservation via \texttt{zxingcpp} after nearest-neighbor upscaling and four-module quiet-zone padding.
-	\begin{lstlisting}[style=pythonthesis, caption={Centered logo perturbation dataset generator (\texttt{centered\_logo\_perturbation.py}).}, label={lst:logo_perturbation}]
-		"""
-		Centered Logo Perturbation Dataset Generator.
-		Purpose:
-		Generates a payload-preserving, decoder-verified centered logo perturbation dataset from clean Version 13 (69x69 module) QR codes. For each QR code, a transparent PNG logo is selected and iteratively scaled down from an initial bounding dimension (INITIAL_SIZE = 55) while preserving aspect ratio until `zxingcpp` confirms that the perturbed QR code remains decodable and matches the original payload.
-		"""
-		
-		QR_SIZE = 69
-		TOTAL_MODULES = QR_SIZE * QR_SIZE
-		INITIAL_SIZE = 55 # 69x69 matrix - 7x7 finder patterns * 2 (upper and lower)
-		RANDOM_SEED = 1
-		
-		DATASET_PATH = 'dataset/clean_qr_codes.pickle'
-		LABELS_PATH = 'dataset/labels.pickle'
-		OUTPUT_PATH = 'dataset/1_logo_qr_codes.pickle'
-		CSV_OUTPUT_PATH = 'dataset/1_logo_dataset.csv'
-		LOGOS_DIR = 'logo'
-		
-		
-		def _to_uint8(qr_array: np.ndarray) -> np.ndarray:
-		"""Convert a QR module array into an 8-bit unsigned image array (`uint8`)."""
-		return (qr_array * 255).astype(np.uint8) if qr_array.max() <= 1.0 else qr_array.astype(np.uint8)
-		
-		
-		def preprocess_and_decode(qr_array: np.ndarray, scale: int = 10, padding_modules: int = 4) -> list:
-		"""Upscale a QR matrix with a quiet zone and decode it via `zxingcpp`."""
-		img = _to_uint8(qr_array)
-		img_scaled = cv2.resize(img, (img.shape[1] * scale, img.shape[0] * scale), interpolation=cv2.INTER_NEAREST)
-		padding = padding_modules * scale
-		img_padded = cv2.copyMakeBorder(
-		img_scaled, padding, padding, padding, padding,
-		borderType=cv2.BORDER_CONSTANT, value=255
-		)
-		return zxingcpp.read_barcodes(img_padded)
-		
-		
-		def is_readable(adv_qr_array: np.ndarray, original_qr_array: np.ndarray) -> bool:
-		"""Verify that a perturbed QR code decodes and preserves the original payload."""
-		adv_results = preprocess_and_decode(adv_qr_array)
-		if not adv_results:
-		return False
-		
-		orig_results = preprocess_and_decode(original_qr_array)
-		if not orig_results:
-		return False
-		
-		return adv_results[0].text == orig_results[0].text
-		
-		
-		def load_logos() -> List[Tuple[np.ndarray, str]]:
-		"""Load 4-channel (RGBA) PNG logo images from `LOGOS_DIR`."""
-		logos = []
-		for filename in sorted(os.listdir(LOGOS_DIR)):
-		if not filename.lower().endswith('.png'):
-		continue
-		logo = cv2.imread(os.path.join(LOGOS_DIR, filename), cv2.IMREAD_UNCHANGED)
-		if logo is not None and logo.shape[2] == 4:
-		logos.append((logo, filename))
-		if not logos:
-		raise ValueError("No valid logos with transparency (alpha channel) found.")
-		return logos
-		
-		
-		def get_starting_dimensions(logo_img: np.ndarray, max_dim: int) -> Tuple[int, int]:
-		"""Compute initial `(width, height)` scaled to `max_dim` while preserving aspect ratio."""
-		h, w = logo_img.shape[:2]
-		aspect_ratio = w / h
-		
-		if w >= h:
-		start_w = max_dim
-		start_h = max(1, int(round(max_dim / aspect_ratio)))
-		else:
-		start_h = max_dim
-		start_w = max(1, int(round(max_dim * aspect_ratio)))
-		
-		return start_w, start_h
-		
-		
-		def overlay_logo(qr_array: np.ndarray, logo_img: np.ndarray, w: int, h: int) -> Tuple[np.ndarray, int]:
-		"""Overlay a resized, binarized, alpha-masked logo onto the center of a QR grid."""
-		adv_qr = qr_array.copy()
-		white_value = 1 if qr_array.max() <= 1.0 else 255
-		
-		logo_resized = cv2.resize(logo_img, (w, h), interpolation=cv2.INTER_AREA)
-		gray_logo = cv2.cvtColor(logo_resized[:, :, :3], cv2.COLOR_BGR2GRAY)
-		_, binary_logo = cv2.threshold(gray_logo, 127, white_value, cv2.THRESH_BINARY)
-		
-		opaque_mask = logo_resized[:, :, 3] > 127
-		
-		start_y, start_x = (QR_SIZE - h) // 2, (QR_SIZE - w) // 2
-		y0, y1 = max(0, start_y), min(QR_SIZE, start_y + h)
-		x0, x1 = max(0, start_x), min(QR_SIZE, start_x + w)
-		
-		ly0, lx0 = y0 - start_y, x0 - start_x
-		ly1, lx1 = ly0 + (y1 - y0), lx0 + (x1 - x0)
-		
-		region_mask = opaque_mask[ly0:ly1, lx0:lx1]
-		region = adv_qr[y0:y1, x0:x1]
-		region[region_mask] = binary_logo[ly0:ly1, lx0:lx1][region_mask]
-		
-		return adv_qr, int(np.count_nonzero(region_mask))
-		
-		
-		def generate_adversarial_dataset():
-		"""Generate decoder-validated centered logo QR codes and save pickle/CSV logs."""
-		random.seed(RANDOM_SEED)
-		
-		with open(DATASET_PATH, 'rb') as f:
-		qr_codes = pickle.load(f)
-		with open(LABELS_PATH, 'rb') as f:
-		labels = pickle.load(f)
-		
-		original_dtype = qr_codes.dtype
-		logos = load_logos()
-		os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-		
-		results = []
-		adversarial_qrs = []
-		success_count, fallback_count = 0, 0
-		total_codes = len(qr_codes)
-		
-		for i, (qr, label) in enumerate(zip(qr_codes, labels)):
-		logo_img, logo_filename = random.choice(logos)
-		current_w, current_h = get_starting_dimensions(logo_img, INITIAL_SIZE)
-		aspect_ratio = logo_img.shape[1] / logo_img.shape[0]
-		
-		best_qr = None
-		applied_w, applied_h, affected_modules = 0, 0, 0
-		
-		while current_w >= 1 and current_h >= 1:
-		adv_qr, current_affected = overlay_logo(qr, logo_img, current_w, current_h)
-		readable = is_readable(adv_qr, qr)
-		
-		if readable:
-		best_qr = adv_qr
-		applied_w, applied_h = current_w, current_h
-		affected_modules = current_affected
-		success_count += 1
-		break
-		
-		if current_w >= current_h:
-		current_w -= 1
-		current_h = max(1, int(round(current_w / aspect_ratio)))
-		else:
-		current_h -= 1
-		current_w = max(1, int(round(current_h * aspect_ratio)))
-		
-		if best_qr is None:
-		best_qr = qr
-		readable = is_readable(best_qr, qr)
-		fallback_count += 1
-		logo_filename = "NONE_FALLBACK"
-		
-		adversarial_qrs.append(best_qr)
-		results.append({
-			'Index': i,
-			'Label': "Phishing" if label == 1 else "Benign",
-			'Logo_Injected': logo_filename,
-			'Bounding_W': applied_w,
-			'Bounding_H': applied_h,
-			'Affected_Modules': affected_modules,
-			'Affected_Area_Percent': round((affected_modules / TOTAL_MODULES) * 100, 4),
-			'Is_Readable': readable,
-		})
-		
-		adv_dataset = np.array(adversarial_qrs, dtype=original_dtype)
-		with open(OUTPUT_PATH, 'wb') as f:
-		pickle.dump(adv_dataset, f)
-		
-		pd.DataFrame(results).to_csv(CSV_OUTPUT_PATH, index=False)
-		
-		
-		if __name__ == "__main__":
-		generate_adversarial_dataset()
-	\end{lstlisting}
-	
-	\autoref{lst:noise_perturbation} presents the Python implementation (\texttt{codeword\_noise\_perturbation.py}) used to generate the codeword-noise perturbation dataset (\texttt{NOISE}). After masking out fixed Version 13 ($69\times69$) structural and function modules, the script groups remaining encoding coordinates into 8-bit codewords along a column-pair traversal, distributes flips evenly across four Reed--Solomon blocks up to \texttt{MAX\_THEORETICAL\_BLOCKS = 52} (416 modules total), inverts module intensities, and logs \texttt{zxingcpp} decodability.
-	
-	\begin{lstlisting}[style=pythonthesis, caption={Codeword-based noise perturbation dataset generator (\texttt{codeword\_noise\_perturbation.py}).}, label={lst:noise_perturbation}]
-		"""
-		Codeword-Based Random Noise Perturbation Dataset Generator
-		Purpose:
-		Generates a codeword-level noise perturbation dataset from clean Version 13 (69x69 module) QR codes by masking out fixed structural/function regions, grouping remaining candidate modules into 8-bit codewords along a standard QR traversal path, distributing codeword flips across four block buckets, inverting module values, and logging `zxingcpp` readability status.
-		"""
-		import csv
-		import pickle
-		import cv2
-		import numpy as np
-		import zxingcpp
-		
-		QR_SIZE = 69
-		CODEWORD_SIZE = 8
-		MAX_THEORETICAL_BLOCKS = 52
-		SEED = 42
-		
-		DATASET_PATH = 'dataset/clean_qr_codes.pickle'
-		LABELS_PATH = 'dataset/labels.pickle'
-		OUTPUT_PATH = 'dataset/1_noise_qr_codes.pickle'
-		CSV_OUTPUT_PATH = 'dataset/1_noise_dataset.csv'
-		
-		
-		def _to_uint8(qr_array: np.ndarray) -> np.ndarray:
-			"""Convert a QR module array into an 8-bit unsigned image array (`uint8`)."""
-			return (qr_array * 255).astype(np.uint8) if qr_array.max() <= 1.0 else qr_array.astype(np.uint8)
-		
-		
-		def preprocess_and_decode(qr_array: np.ndarray, scale: int = 10, padding_modules: int = 4) -> list:
-			"""Upscale a QR matrix with nearest-neighbor resampling, add quiet zone, and decode."""
-			img = _to_uint8(qr_array)
-			img_scaled = cv2.resize(img, (img.shape[1] * scale, img.shape[0] * scale), interpolation=cv2.INTER_NEAREST)
-			padding = padding_modules * scale
-			img_padded = cv2.copyMakeBorder(img_scaled, padding, padding, padding, padding, borderType=cv2.BORDER_CONSTANT, value=255,)
-			return zxingcpp.read_barcodes(img_padded)
-		
-		
-		def is_readable(qr_array: np.ndarray) -> bool:
-		"""Return `True` if `zxingcpp` successfully decodes at least one barcode from `qr_array`."""
-		return len(preprocess_and_decode(qr_array)) > 0
-		
-		
-		def create_v13_mask() -> np.ndarray:
-		"""Build a boolean vulnerability mask for a Version 13 (`69x69`) QR code."""
-		mask = np.ones((QR_SIZE, QR_SIZE), dtype=bool)
-		
-		# Mask out the three corner 8x8 finder/separator regions
-		mask[0:8, 0:8] = False
-		mask[0:8, 61:69] = False
-		mask[61:69, 0:8] = False
-		
-		# Mask out horizontal and vertical timing pattern lines
-		mask[6, :] = False
-		mask[:, 6] = False
-		
-		# Mask out 5x5 alignment pattern centers at Version 13 grid coordinates
-		for r in [6, 34, 62]:
-		for c in [6, 34, 62]:
-		if (r < 10 and c < 10) or (r < 10 and c > 55) or (r > 55 and c < 10):
-		continue
-		mask[r - 2:r + 3, c - 2:c + 3] = False
-		
-		# Mask out version and format information module regions
-		mask[0:6, 58:61] = False
-		mask[58:61, 0:6] = False
-		mask[8, 0:9] = False
-		mask[0:9, 8] = False
-		mask[8, 61:69] = False
-		mask[61:69, 8] = False
-		
-		return mask
-		
-		
-		def get_actual_qr_codewords(vulnerability_mask: np.ndarray, qr_size: int = 69) -> list:
-		"""Group mutable mask coordinates into 8-module codewords along a QR column-pair traversal."""
-		codewords = []
-		current_codeword = []
-		
-		col = qr_size - 1
-		upward = True
-		
-		while col > 0:
-		# Skip vertical timing pattern column
-		if col == 6:
-		col -= 1
-		
-		row_range = range(qr_size - 1, -1, -1) if upward else range(0, qr_size)
-		
-		for row in row_range:
-		for c in (col, col - 1):
-		if vulnerability_mask[row, c]:
-		current_codeword.append((row, c))
-		if len(current_codeword) == 8:
-		codewords.append(current_codeword)
-		current_codeword = []
-		
-		upward = not upward
-		col -= 2
-		
-		return [np.array(cw) for cw in codewords]
-		
-		def generate_max_codeword_noise_dataset():
-		"""Generate codeword-perturbed QR matrices, check readability, and save outputs."""
-		print(f"[*] Loading dataset from {DATASET_PATH}...")
-		with open(DATASET_PATH, 'rb') as f:
-		qr_codes = pickle.load(f)
-		with open(LABELS_PATH, 'rb') as f:
-		labels = pickle.load(f)
-		
-		original_dtype = qr_codes.dtype
-		pixel_max = 1.0 if qr_codes.max() <= 1.0 else 255.0
-		total_codes = len(qr_codes)
-		
-		print("[*] Precomputing vulnerability mask and de-interleaving codewords...")
-		vulnerability_mask = create_v13_mask()
-		virtual_codewords = get_actual_qr_codewords(vulnerability_mask, QR_SIZE)
-		
-		# Distribute codewords across 4 block buckets using round-robin indexing
-		rs_blocks = {0: [], 1: [], 2: [], 3: []}
-		for i, cw in enumerate(virtual_codewords):
-		rs_blocks[i % 4].append(cw)
-		
-		# Allocate MAX_THEORETICAL_BLOCKS evenly across the 4 buckets with remainder distribution
-		flips_per_block = [MAX_THEORETICAL_BLOCKS // 4] * 4
-		for b in range(MAX_THEORETICAL_BLOCKS % 4):
-		flips_per_block[b] += 1
-		
-		adversarial_qrs = []
-		
-		print(f"[*] Injecting noise at fixed {MAX_THEORETICAL_BLOCKS} blocks...")
-		with open(CSV_OUTPUT_PATH, mode='w', newline='') as csv_file:
-		csv_writer = csv.writer(csv_file)
-		csv_writer.writerow(['Index', 'Label', 'Blocks_Destroyed', 'Total_Modules_Flipped', 'Is_Readable'])
-		
-		for i, (qr, label) in enumerate(zip(qr_codes, labels)):
-		np.random.seed(SEED + i)
-		if i == 0 or (i + 1) % 50 == 0:
-		print(f"    -> Processing QR code {i + 1}/{total_codes}...")
-		
-		label_str = "Phishing" if label == 1 else "Benign"
-		adv_qr = qr.copy()
-		
-		# Sample codewords without replacement within each block bucket
-		selected_codewords = []
-		for b in range(4):
-		if flips_per_block[b] > 0:
-		idx = np.random.choice(len(rs_blocks[b]), flips_per_block[b], replace=False)
-		selected_codewords.extend([rs_blocks[b][j] for j in idx])
-		
-		# Invert module values at all selected codeword coordinates
-		if selected_codewords:
-		noise_coords = np.vstack(selected_codewords)
-		adv_qr[noise_coords[:, 0], noise_coords[:, 1]] = (
-		pixel_max - adv_qr[noise_coords[:, 0], noise_coords[:, 1]]
-		)
-		
-		readable = is_readable(adv_qr)
-		adversarial_qrs.append(adv_qr)
-		csv_writer.writerow([
-		i,
-		label_str,
-		MAX_THEORETICAL_BLOCKS,
-		MAX_THEORETICAL_BLOCKS * CODEWORD_SIZE,
-		readable,
-		])
-		
-		print(f"[*] Saving adversarial dataset to {OUTPUT_PATH}...")
-		adv_dataset = np.array(adversarial_qrs, dtype=original_dtype)
-		with open(OUTPUT_PATH, 'wb') as f:
-		pickle.dump(adv_dataset, f)
-		print("[*] Process complete!")
-		
-		
-		if __name__ == "__main__":
-		generate_max_codeword_noise_dataset()
-	\end{lstlisting}
 \end{document}
