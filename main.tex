@@ -61,8 +61,8 @@
 \end{titlepage}
 
 \chapter*{Acknowledgments}
-	\addcontentsline{toc}{chapter}{Acknowledgments}
-	\pagenumbering{roman}
+\addcontentsline{toc}{chapter}{Acknowledgments}
+\pagenumbering{roman}
 	
 	I would like to express my sincere gratitude to my thesis adviser, Asst. Prof. John D. Ultra, for his continuous support and expert mentorship throughout the development of this research. His insights were useful in shaping the theoretical and practical direction of this study.
 	
@@ -71,9 +71,7 @@
 	I am grateful to the members of the thesis defense panel for their time, constructive critiques, and helpful suggestions that strengthened the final manuscript. I also thank the faculty and staff of the Department of Computer Science and Mathematics, the College of Science, and the University of the Philippines Tacloban for providing an academic environment conducive to research. Finally, I offer my heartfelt thanks to my family and friends for their constant encouragement, patience, and support throughout this journey.
 
 \chapter*{Abstract}
-	\addcontentsline{toc}{chapter}{Abstract}
-	
-	Pre-decoding visual Quick Response (QR) code phishing detectors assume clean inputs, yet Reed--Solomon error correction permits scannable perturbations. In 10-fold stratified cross-validation on 9,987 digital Version 13 error-correction Level L ($69\times69$) QR codes (5,005 benign, 4,982 phishing), this study evaluated Optuna-tuned convolutional neural networks (CNNs) \texttt{ResNet-18} and \texttt{MobileNetV2} and Vision Transformer (ViT) \texttt{ViT-Base/16} against \texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}, \texttt{Logistic Regression}, \texttt{Decision Tree}, and \texttt{Gaussian Naive Bayes}, training on clean folds and testing on 100\%-decodable centered logos (137--359 modules, mean 4.79\%) and 52-codeword inversions (13 per block; 416 modules, 8.74\%). Both perturbations significantly reduced deep model accuracy (Wilcoxon $p \leq 0.0156$, McNemar $p \leq 9.24 \times 10^{-5}$) via benign-to-phishing false-positive drift. Under centered logos, tree ensembles showed non-significant changes (Wilcoxon $p \geq 0.4336$, McNemar $p \geq 0.1262$) and led in accuracy---\texttt{XGBoost} (83.96\%), \texttt{LightGBM} (83.76\%), and \texttt{Random Forest} (81.10\%)---whereas \texttt{MobileNetV2} (79.83\%), \texttt{ViT-Base/16} (79.65\%), and \texttt{ResNet-18} (79.29\%) have significant accuracy drops. Codeword noise degraded all nine models (Wilcoxon $p = 0.0020$, McNemar $p \leq 8.87 \times 10^{-24}$) and reversed accuracy rankings: CNNs \texttt{MobileNetV2} (77.77\%, 3.44\% drop) and \texttt{ResNet-18} (75.55\%, 5.77\% drop) surpassed \texttt{XGBoost} (74.27\%, 9.46\% drop), \texttt{ViT-Base/16} (70.94\%, 9.83\% drop), \texttt{LightGBM} (69.61\%), and \texttt{Gaussian Naive Bayes} (49.88\% single-class collapse). Post-hoc attribution maps confirm these shifts where sparse tree splits lay outside central logos, CNNs locally attenuated scattered flips, and codeword noise disrupted ViT patches globally, showing no single paradigm dominates across digital QR perturbations and motivating adversarially aware pre-decoding defenses.
+\addcontentsline{toc}{chapter}{Abstract}
 
 \tableofcontents
 \newpage
