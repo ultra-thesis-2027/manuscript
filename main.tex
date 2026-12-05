@@ -19,6 +19,7 @@
 \usepackage{xcolor}
 \usepackage{listings}
 \usepackage{hyperref}
+\usepackage{placeins}
 \newcommand{\algorithmautorefname}{Algorithm}
 
 
@@ -844,7 +845,7 @@
 		\autoref{tab:f1_roc_auc_logo} reinforces the same hierarchy across F1-Score and ROC-AUC. \texttt{LightGBM} (0.9198) and \texttt{XGBoost} (0.9169) maintain the strongest threshold-independent ranking separation under \texttt{LOGO}, followed closely by \texttt{Random Forest} (0.8954), \texttt{MobileNetV2} (0.8903), \texttt{ViT-Base/16} (0.8879), and \texttt{ResNet-18} (0.8878). \texttt{Gaussian Naive Bayes} shows an apparent jump in F1-Score from 0.4692 to 0.6513 even as its accuracy falls to 52.14\% and its ROC-AUC drops to near-random guessing (0.5228)---a classic warning sign that the model is simply predicting "phishing" far more often rather than genuinely distinguishing phishing from safe QR codes.
 	
 	\subsection{Codeword Noise Perturbation (\texttt{NOISE}) Leaderboard}
-		Under distributed 52-codeword (416-module) noise, every model suffers statistically significant degradation ($p = 0.0020$ on Wilcoxon tests; $p \le 8.87 \times 10^{-24}$ on McNemar's tests), and the relative ranking between CNNs and machine learning baselines reverses (\autoref{tab:clean_noise_robustness} and \autoref{tab:f1_roc_auc_noise}; see \autoref{fig:noise_cross_model_comparison}).
+		When 52 codewords (416 modules) are inverted in the QR code, every single classifier suffers statistically significant degradation ($p = 0.0020$ on Wilcoxon tests; $p \le 8.93 \times 10^{-41}$ on McNemar's tests), and the leaderboard order between CNNs and tree ensembles reverses. \autoref{tab:clean_noise_robustness} with its corresponding graph \autoref{fig:noise_cross_model_comparison} ranks all nine classifiers by \texttt{NOISE} accuracy alongside robustness and significance metrics, and \autoref{tab:f1_roc_auc_noise} reports their F1-Score and ROC-AUC values.
 		
 		\begin{table}[htbp]
 			\centering
@@ -856,10 +857,10 @@
 				\toprule
 				\textbf{Rank} & \textbf{Model} & \textbf{Clean Acc} & \textbf{\texttt{NOISE} Acc} & \textbf{Acc. Drop} & \textbf{Acc. Retention} & \textbf{Wilcoxon $p$} & \textbf{McNemar $p$} \\
 				\midrule
-				1 & MobileNetV2 & $81.22\%^{\mathrm{a}}$ & $77.77\%^{\mathrm{b}}$ & $+3.44\%$ & $95.76\%$ & $0.0020$ & $8.87 \times 10^{-24}$ \\
-				2 & ResNet-18 & $81.32\%^{\mathrm{a}}$ & $75.55\%^{\mathrm{b}}$ & $+5.77\%$ & $92.91\%$ & $0.0020$ & $2.68 \times 10^{-46}$ \\
+				1 & MobileNetV2 & $81.77\%^{\mathrm{a}}$ & $77.00\%^{\mathrm{b}}$ & $+4.77\%$ & $94.17\%$ & $0.0020$ & $8.93 \times 10^{-41}$ \\
+				2 & ResNet-18 & $81.37\%^{\mathrm{a}}$ & $75.08\%^{\mathrm{b}}$ & $+6.29\%$ & $92.27\%$ & $0.0020$ & $1.46 \times 10^{-59}$ \\
 				3 & XGBoost & $83.73\%^{\mathrm{a}}$ & $74.27\%^{\mathrm{b}}$ & $+9.46\%$ & $88.70\%$ & $0.0020$ & $2.01 \times 10^{-97}$ \\
-				4 & ViT-Base/16 & $80.77\%^{\mathrm{a}}$ & $70.94\%^{\mathrm{b}}$ & $+9.83\%$ & $87.83\%$ & $0.0020$ & $1.72 \times 10^{-89}$ \\
+				4 & ViT-Base/16 & $80.83\%^{\mathrm{a}}$ & $70.61\%^{\mathrm{b}}$ & $+10.22\%$ & $87.35\%$ & $0.0020$ & $1.08 \times 10^{-94}$ \\
 				5 & Logistic Regression & $80.16\%^{\mathrm{a}}$ & $70.32\%^{\mathrm{b}}$ & $+9.84\%$ & $87.72\%$ & $0.0020$ & $1.13 \times 10^{-90}$ \\
 				6 & LightGBM & $83.73\%^{\mathrm{a}}$ & $69.61\%^{\mathrm{b}}$ & $+14.12\%$ & $83.14\%$ & $0.0020$ & $1.23 \times 10^{-162}$ \\
 				7 & Random Forest & $80.78\%^{\mathrm{a}}$ & $69.16\%^{\mathrm{b}}$ & $+11.63\%$ & $85.61\%$ & $0.0020$ & $4.76 \times 10^{-95}$ \\
@@ -870,6 +871,13 @@
 			\vspace{2pt}
 			\parbox{\textwidth}{\scriptsize \textit{Note:} Within each row, Clean and \texttt{NOISE} accuracies with dissimilar superscript letters ($\mathrm{a, b}$) differ significantly at $\alpha = 0.05$ according to both the paired Wilcoxon signed-rank test and McNemar's test.}
 		\end{table}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_cross_model_comparison.png}
+			\caption{Comparison of clean and codeword-noise (\texttt{NOISE}) classification accuracy across all nine models ranked by \texttt{NOISE} accuracy (10-fold stratified CV, $N=9,987$).}
+			\label{fig:noise_cross_model_comparison}
+		\end{figure}
+		As reported in \autoref{tab:clean_noise_robustness} and its accuracy difference graphical representation \autoref{fig:noise_cross_model_comparison}, the two CNNs---\texttt{MobileNetV2} (77.00\% accuracy, 4.77\% drop, 94.17\% retention) and \texttt{ResNet-18} (75.08\% accuracy, 6.29\% drop, 92.27\% retention)---take the top two spots under \texttt{NOISE}, outperforming every machine learning baseline as well as \texttt{ViT-Base/16}. In particular, the tree ensembles that dominated under \texttt{LOGO} fall when bit flips spread across the entire grid: \texttt{XGBoost} drops by 9.46\% to 74.27\% (rank 3), \texttt{LightGBM} drops by 14.12\% to 69.61\% (rank 6), and \texttt{Random Forest} drops by 11.63\% to 69.16\% (rank 7). \texttt{ViT-Base/16} places fourth at 70.61\% (10.22\% drop, 87.35\% retention), just ahead of \texttt{Logistic Regression} (70.32\%). At the bottom of the leaderboard, \texttt{Gaussian Naive Bayes} drops to 49.88\%---collapsing into predicting the phishing class for every single QR code in the dataset ($TN = 0$, $FP = 5,005$, $TP = 4,982$, $FN = 0$).
 		
 		\begin{table}[htbp]
 			\centering
@@ -880,10 +888,10 @@
 				\toprule
 				\textbf{Rank} & \textbf{Model} & \textbf{Clean F1} & \textbf{\texttt{NOISE} F1} & \textbf{Clean ROC-AUC} & \textbf{\texttt{NOISE} ROC-AUC} \\
 				\midrule
-				1 & MobileNetV2 & 0.8072 & 0.7857 & 0.8995 & 0.8726 \\
-				2 & ResNet-18 & 0.8069 & 0.7790 & 0.9018 & 0.8696 \\
+				1 & MobileNetV2 & 0.8206 & 0.7906 & 0.9006 & 0.8751 \\
+				2 & ResNet-18 & 0.8156 & 0.7805 & 0.9011 & 0.8735 \\
 				3 & XGBoost & 0.8326 & 0.7746 & 0.9170 & 0.8701 \\
-				4 & ViT-Base/16 & 0.8015 & 0.7560 & 0.8921 & 0.8491 \\
+				4 & ViT-Base/16 & 0.8023 & 0.7543 & 0.8920 & 0.8492 \\
 				5 & Logistic Regression & 0.7932 & 0.7404 & 0.8811 & 0.8267 \\
 				6 & LightGBM & 0.8323 & 0.7515 & 0.9207 & 0.8613 \\
 				7 & Random Forest & 0.7906 & 0.7489 & 0.8993 & 0.8639 \\
@@ -892,295 +900,377 @@
 				\bottomrule
 			\end{tabular*}
 		\end{table}
-		
-		\begin{figure}[htbp]
-			\centering
-			\includegraphics[width=\columnwidth]{noise_cross_model_comparison.png}
-			\caption{Comparison of clean and codeword-noise (\texttt{NOISE}) classification accuracy across all nine models ranked by \texttt{NOISE} accuracy (10-fold stratified CV, $N=9,987$).}
-			\label{fig:noise_cross_model_comparison}
-		\end{figure}
+		\autoref{tab:f1_roc_auc_noise} confirms that \texttt{MobileNetV2} (0.7906 F1-Score, 0.8751 ROC-AUC) and \texttt{ResNet-18} (0.7805 F1-Score, 0.8735 ROC-AUC) also lead in threshold-balanced and threshold-independent performance under \texttt{NOISE}, ahead of \texttt{XGBoost} (0.7746 F1-Score, 0.8701 ROC-AUC). Meanwhile, \texttt{Gaussian Naive Bayes} registers an ROC-AUC of exactly 0.5000 (equivalent to a coin flip) with an inflated F1-Score of 0.6656---showing why F1-Score alone can be misleading when a classifier collapses to predicting only the positive class.
 	
-		\texttt{MobileNetV2} ranks first across Accuracy, Precision, F1-Score, ROC-AUC, Accuracy Drop, and Accuracy Retention under \texttt{NOISE} (77.77\% accuracy, 3.44\% drop, 95.76\% retention, 0.7609 Precision, 0.7857 F1-Score, 0.8726 ROC-AUC; Recall is lower at 0.8155 because competing models exhibit stronger benign-to-phishing drift), followed by \texttt{ResNet-18} in perturbed accuracy and F1-Score (75.55\% accuracy, 5.77\% drop, 92.91\% retention, 0.7790 F1-Score, 0.8696 ROC-AUC). Although every classifier have statistically significant degradation at Wilcoxon $p = 0.0020$, the two CNNs lead \texttt{XGBoost} (74.27\%) in perturbed accuracy and exhibit less sample-level shifts (McNemar $p = 8.87 \times 10^{-24}$ for \texttt{MobileNetV2} and $p = 2.68 \times 10^{-46}$ for \texttt{ResNet-18}) than the tree ensembles and \texttt{ViT-Base/16} ($p \le 4.76 \times 10^{-95}$ and $p = 1.72 \times 10^{-89}$, respectively). Specifically, the top \texttt{LOGO} performers degraded under distributed codeword noise: \texttt{XGBoost} drops by 9.46\% to 74.27\% (88.70\% retention, McNemar $p = 2.01 \times 10^{-97}$, while retaining the third-highest accuracy and second-highest ROC-AUC at 0.8701), \texttt{LightGBM} drops by 14.12\% to 69.61\% (83.14\% retention, McNemar $p = 1.23 \times 10^{-162}$), and \texttt{Random Forest} drops by 11.63\% to 69.16\% (85.61\% retention, McNemar $p = 4.76 \times 10^{-95}$).
+	\subsection{Why Machine Learning Baselines and Deep Learning are Differently Robust Across Perturbations}
+		Taken together, all data demonstrate a clear trade-off: no single model family dominates across both localized and distributed perturbations. Tree ensembles treat the $69\times69$ QR code as 4,761 independent coordinates and rely on sparse pixel splits located mainly outside the central region. Because a centered logo covers only the middle of the QR code (averaging 4.79\% of the grid), those outer split pixels remain mostly untouched, allowing \texttt{XGBoost}, \texttt{LightGBM}, and \texttt{Random Forest} to retain over 100\% of their baseline accuracy under \texttt{LOGO}. When \texttt{NOISE} flips 416 modules across all four Reed-Solomon blocks, however, those scattered inversions directly corrupt the exact pixel coordinates checked by tree splits, causing steep accuracy losses of 9.46\% to 14.12\%.
 		
-		\texttt{ViT-Base/16} drops by 9.83\% to 70.94\% (87.83\% retention, 0.7560 F1-Score), placing fourth overall---slightly ahead of \texttt{Logistic Regression} (70.32\%, 9.84\% drop), \texttt{LightGBM} (69.61\%), \texttt{Random Forest} (69.16\%), and \texttt{Decision Tree} (68.68\%, 7.96\% drop, 89.61\% retention).
-		
-		\texttt{Gaussian Naive Bayes} drops by 14.22\% to 49.88\% accuracy and 0.5000 ROC-AUC---predicting the phishing class for 100\% of samples ($\text{TN} = 0$, $\text{FP} = 5,005$, $\text{TP} = 4,982$), which artificially inflates F1-Score (0.6656) and Recall (1.0000) despite complete loss of classification capability.
-	
-	\subsection{Machine Learning Baselines and Deep Learning Diverge Across Perturbations}
-		Machine learning baselines treat each of the 4,761 modules as an independent coordinate feature. Decision-tree ensembles (\texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}) rely heavily on sparse features located outside the centered logo perturbation (detailed in \autoref{sec:xai_analysis}), enabling them to ignore centered logo perturbations (\texttt{LOGO}) with zero net accuracy loss (100.00\%--100.40\% retention). However, when 52-codeword noise (\texttt{NOISE}) flips 416 modules across all four Reed--Solomon blocks, it directly corrupts those sparse coordinates across the encoding grid, triggering steep accuracy drops (9.46\%--14.12\%).
-		
-		Deep learning models operate on upscaled $224 \times 224$ spatial grids rather than raw coordinate indices. Under \texttt{LOGO}, high-contrast logo boundaries near the center introduce localized visual anomalies that slightly pull CNN and ViT predictions toward the phishing class (1.12\%--2.02\% accuracy drop). Under \texttt{NOISE}, however, local convolutional filters smooth out isolated single-module inversions within local neighborhoods (92.91\%--95.76\% retention), achieving higher perturbed accuracy than both coordinate-sensitive GBDTs and patch-tokenized \texttt{ViT-Base/16} (87.83\% retention).
-		
-		\texttt{Gaussian Naive Bayes} assumes pixel-wise conditional independence; flipping hundreds of modules shifts cumulative likelihood ratios uniformly toward the positive class, explaining its severe degradation under \texttt{LOGO} (52.14\%) and total single-class collapse under \texttt{NOISE} (49.88\%).
+		Deep learning models exhibit the opposite spatial sensitivity because they operate on two-dimensional neighborhoods rather than isolated coordinates. Under \texttt{LOGO}, the sharp edges of an unfamiliar logo placed in the center introduce a localized visual anomaly that nudges CNN and ViT predictions slightly toward phishing (1.37\% to 3.23\% accuracy drop). Under \texttt{NOISE}, however, local convolutional filters---especially the compact depthwise separable filters and linear bottlenecks in \texttt{MobileNetV2}---smooth out isolated module inversions within local neighborhoods, preserving 94.17\% of clean accuracy and outperforming both coordinate-sensitive gradient-boosted trees and patch-tokenized \texttt{ViT-Base/16} (87.35\% retention). Finally, \texttt{Gaussian Naive Bayes} assumes every pixel is statistically independent and multiplies per-pixel likelihoods together; flipping hundreds of modules pushes cumulative likelihood ratios overwhelmingly toward the phishing class, explaining its severe drop under \texttt{LOGO} (52.14\%) and total single-class collapse under \texttt{NOISE} (49.88\%).
 	
 \section{Visual Explainability and Spatial Attribution Shifts}
-	\label{sec:xai_analysis}
-	Model-appropriate Explainable AI (XAI) techniques were applied across all evaluated architectures to examine \textit{where} classifiers attend within the Version 13 QR matrix and how spatial attributions shift under centered-logo (\texttt{LOGO}) and codeword-noise (\texttt{NOISE}) perturbations. For \texttt{SHAP}-compatible classical models (\texttt{XGBoost}, \texttt{LightGBM}, \texttt{Decision Tree}, \texttt{Random Forest}, and \texttt{Logistic Regression}), \texttt{SHAP} attribution serves as the primary analytical lens, supported by white-box structural diagnostics as supplementary detail. For \texttt{Gaussian Naive Bayes}, exact class-conditional mean difference inspection is used directly in place of \texttt{SHAP}. For deep learning architectures, \texttt{Grad-CAM} was applied to the final convolutional layers of \texttt{ResNet-18} and \texttt{MobileNetV2}, and \texttt{Attention Rollout} was aggregated across self-attention heads for \texttt{ViT-Base/16}. To isolate decision-flip behavior without label leakage, attribution shifts were further stratified by each model's clean-predicted class (Clean-Predicted Benign vs.\ Clean-Predicted Phishing). \autoref{tab:xai_spatial_shifts} summarizes the XAI methods and qualitative spatial shift patterns across paradigms.
+\label{sec:xai_analysis}
+	To examine why different classifiers succeed or fail under centered logos and scattered codeword noise, SHapley Additive exPlanations (SHAP) were projected onto a $69\times69$ Version 13 grid across every evaluated architecture. For each model and perturbation condition, three complementary visual diagnostics are examined to connect spatial feature reliance with classification outcomes:
+	\begin{itemize}
+		\item \textbf{Global Mean SHAP}: Compares average unsigned feature importance (Mean |SHAP|) across the entire test set before and after perturbation alongside a difference map (Perturbed - Clean). Visually, warm bright hotspots reveal which QR regions the model relies on most heavily overall, while the purple-and-green shift panel shows whether a perturbation suppresses existing decision cues (purple) or hijacks the model's attention onto newly altered regions (green). For the study, this directly tests whether a classifier stays anchored to its seen encoding areas or gets distracted by visual edits.
+		\item \textbf{Successful Adversarial Flips}: Isolates only the specific QR codes that the model classified correctly when clean but misclassified after perturbation. Comparing clean versus perturbed attributions on these fooled samples---and inspecting the green hijacked regions in the difference panel---pinpoints the exact spatial triggers responsible for prediction failures.
+		\item \textbf{Benign Clean-Outcome Signed SHAP Shift}: Separates safe (Benign) QR codes into those initially recognized as safe and those initially misflagged when clean, tracking how directional 
+		\texttt{SHAP} evidence (Perturbed - Clean) shifts under visual modification. Because our accuracy drops are driven primarily by safe QR codes drifting into false-positive phishing alerts, warm red shifts in these heatmaps visually confirm where added logos or flipped codewords inject artificial "phishing-like" features into legitimate QR codes.
+	\end{itemize}
+	Across all nine models, these three visual perspectives demonstrate that clean classifiers establish distinct spatial attribution signatures depending on how each model family processes the QR code, and that accuracy drops occur whenever modified modules directly hijack or suppress those active decision regions.
 	
-	\begin{table}[htbp]
-		\centering
-		\caption{Explainability (XAI) Lenses and Spatial Shift Summary Across \texttt{LOGO} and \texttt{NOISE} Perturbations}
-		\label{tab:xai_spatial_shifts}
-		\scriptsize
-		\setlength{\tabcolsep}{3pt}
-		\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
-			\toprule
-			\textbf{Model / Family} & \textbf{Primary XAI Lens} & \textbf{Supplementary / Alt. XAI} & \textbf{Visual \texttt{LOGO} Shift (Perturbed $-$ Clean)} & \textbf{Visual \texttt{NOISE} Shift (Perturbed $-$ Clean)} \\
-			\midrule
-			\texttt{XGBoost} & TreeSHAP (Mean $|\text{SHAP}|$) & Split-importance structure & Nearly blank shift map; minimal localized shifts outside core splits & Scattered green (hijacked) shifts across encoding coordinates, especially in $\hat{y}_{\text{clean}}=0$ \\
-			\texttt{LightGBM} & TreeSHAP (Mean $|\text{SHAP}|$) & Split-importance structure & Nearly blank shift map across both $\hat{y}_{\text{clean}}=0$ and $\hat{y}_{\text{clean}}=1$, with minimal central green speckles & Scattered green (hijacked) and purple (suppressed) speckles across encoding and right-region modules across both clean-predicted strata \\
-			\texttt{Decision Tree} & TreeSHAP (Mean $|\text{SHAP}|$) & Depth-3 decision split tree ($\le 0.5$) & Unchanged split-path routing outside the central logo zone & Direct bit inversions alter split routing across branches \\
-			\texttt{Random Forest} & TreeSHAP (Mean $|\text{SHAP}|$) & Ensemble split dispersion & Faint, isolated central speckles; negligible shift overall & Faint green (hijacked) and purple (suppressed) speckles dispersed across encoding and right-margin coordinates \\
-			\texttt{Logistic Regression} & LinearSHAP (Mean $|\text{SHAP}|$) & Learned coefficient weights (Red/Blue) & Modest occlusion of centrally weighted encoding modules & Broad cumulative shifts across inverted encoding modules (Red/Blue) \\
-			\texttt{Gaussian Naive Bayes} & Class-Conditional Mean Diff. & Per-coordinate likelihood ratio behavior & Strong likelihood saturation shifting benign mass toward Phishing & Complete posterior saturation classifying all inputs as Phishing \\
-			\texttt{ResNet-18} & Grad-CAM (Final Conv) & Stratified $\hat{y}_{\text{clean}}$ saliency maps & Prominent green (hijacked) central logo hotspot, especially in $\hat{y}_{\text{clean}}=0$ & Broad mid-right and central-right hijacking in $\hat{y}_{\text{clean}}=0$ \\
-			\texttt{MobileNetV2} & Grad-CAM (Final Conv) & Stratified $\hat{y}_{\text{clean}}$ saliency maps & Localized green shift along the upper-central logo perimeter & Faint, low-contrast distributed shifts across the grid \\
-			\texttt{ViT-Base/16} & Attention Rollout & Stratified $\hat{y}_{\text{clean}}$ rollout maps & Compact green cluster confined strictly to central logo patches & Widespread patchy purple suppression and green hijacking across grid \\
-			\bottomrule
-		\end{tabularx}
-	\end{table}
-	
-	\subsection{Classical Machine Learning Attribution}
-		\begin{itemize}
-			\item \textbf{\texttt{XGBoost}}: Global \texttt{Mean |SHAP|} heatmaps (see \autoref{fig:logo_xgboost_global_mean_shap} and \autoref{fig:noise_xgboost_global_mean_shap}) show that \texttt{XGBoost} concentrates attribution on sparse, bright encoding coordinates situated outside the central alignment pattern while assigning zero importance to static finder and timing structures. Under \texttt{LOGO}, the $\text{Perturbed} - \text{Clean}$ shift panel remains almost entirely blank across both Clean-Predicted Benign and Clean-Predicted Phishing subsets (see \autoref{fig:logo_xgboost_predicted_class_shift}), visually confirming why centered logo overlays leave the \texttt{XGBoost} decision boundary almost undisturbed. Under \texttt{NOISE}, green (hijacked) speckles emerge across encoding coordinates---particularly within the Clean-Predicted Benign subset (see \autoref{fig:noise_xgboost_predicted_class_shift})---showing how scattered codeword inversions disrupt high-gain split features.
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_xgboost_global_shap_comparison.png}
-				\caption{\texttt{LOGO} XGBoost Global Mean SHAP}
-				\label{fig:logo_xgboost_global_mean_shap}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_xgboost_global_shap_comparison.png}
-				\caption{\texttt{NOISE} XGBoost Global Mean SHAP}
-				\label{fig:noise_xgboost_global_mean_shap}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_xgboost_clean_predicted_class_shap_shift.png}
-				\caption{\texttt{LOGO} XGBoost Predicted Class Shift}
-				\label{fig:logo_xgboost_predicted_class_shift}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_xgboost_clean_predicted_class_shap_shift.png}
-				\caption{\texttt{NOISE} XGBoost Predicted Class Shift}
-				\label{fig:noise_xgboost_predicted_class_shift}
-			\end{figure}
-			
-			\item \textbf{\texttt{LightGBM}}: Global \texttt{Mean |SHAP|} heatmaps (see \autoref{fig:logo_lightgbm_global_mean_shap} and \autoref{fig:noise_lightgbm_global_mean_shap}) show that \texttt{LightGBM} concentrates attribution on sparse, bright encoding coordinates outside the central zone while assigning negligible importance to static finder and timing patterns. Under \texttt{LOGO}, both the global shift map and the clean-predicted stratified maps remain almost blank---with faint green (hijacked) points near the center across the Clean-Predicted Benign and Clean-Predicted Phishing subsets (see \autoref{fig:logo_lightgbm_predicted_class_shift})---visually explaining why centered logos barely alter the predictions of \texttt{LightGBM}. Under \texttt{NOISE}, scattered green (hijacked) and purple (suppressed) speckles disperse across encoding and right-region coordinates in both Clean-Predicted Benign and Clean-Predicted Phishing strata (see \autoref{fig:noise_lightgbm_predicted_class_shift}), illustrating how codeword bit inversions disrupt high-gain leaf splits.
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_LightGBM_4_global_shap_comparison.png}
-				\caption{\texttt{LOGO} LightGBM Global Mean SHAP}
-				\label{fig:logo_lightgbm_global_mean_shap}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_LightGBM_4_global_shap_comparison.png}
-				\caption{\texttt{NOISE} LightGBM Global Mean SHAP}
-				\label{fig:noise_lightgbm_global_mean_shap}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_LightGBM_5_clean_predicted_class_shap_shift.png}
-				\caption{\texttt{LOGO} LightGBM Predicted Class Shift}
-				\label{fig:logo_lightgbm_predicted_class_shift}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_LightGBM_5_clean_predicted_class_shap_shift.png}
-				\caption{\texttt{NOISE} LightGBM Predicted Class Shift}
-				\label{fig:noise_lightgbm_predicted_class_shift}
-			\end{figure}
-			
-			\item \textbf{\texttt{Decision Tree}}: Under \texttt{TreeSHAP}, attribution is concentrated on a handful of discrete split coordinates outside the central alignment region (see \autoref{fig:logo_decision_tree_global_mean_shap} and \autoref{fig:noise_decision_tree_global_mean_shap}). Under \texttt{LOGO}, the $\text{Perturbed} - \text{Clean}$ shift panels are completely blank across both Clean-Predicted Benign and Clean-Predicted Phishing subsets, visually demonstrating zero path disruption when only the center is occluded (see \autoref{fig:logo_decision_tree_predicted_class_shift}). Under \texttt{NOISE}, isolated green (hijacked) and purple (suppressed) coordinate shifts emerge in both clean-predicted subsets wherever bit inversions flip primary split modules and reroute samples across decision branches (see \autoref{fig:noise_decision_tree_predicted_class_shift}). The depth-3 global split tree (see \autoref{fig:decision_tree_whitebox_xai}) corroborates this behavior by showing sequential binary thresholds ($\le 0.5$) evaluated on discrete module indices ($x[36]$, $x[1032]$, $x[919]$, $x[1079]$, $x[1485]$, and $x[3066]$) situated outside the centered logo perturbation.
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_decision_tree_global_shap_comparison.png}
-				\caption{\texttt{LOGO} Decision Tree Global Mean SHAP}
-				\label{fig:logo_decision_tree_global_mean_shap}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_decision_tree_global_shap_comparison.png}
-				\caption{\texttt{NOISE} Decision Tree Global Mean SHAP}
-				\label{fig:noise_decision_tree_global_mean_shap}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_decision_tree_clean_predicted_class_shap_shift.png}
-				\caption{\texttt{LOGO} Decision Tree Predicted Class Shift}
-				\label{fig:logo_decision_tree_predicted_class_shift}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_decision_tree_clean_predicted_class_shap_shift.png}
-				\caption{\texttt{NOISE} Decision Tree Predicted Class Shift}
-				\label{fig:noise_decision_tree_predicted_class_shift}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{decision_tree_whitebox_xai.png}
-				\caption{Decision Tree White-Box XAI}
-				\label{fig:decision_tree_whitebox_xai}
-			\end{figure}
-			
-			\item \textbf{\texttt{Random Forest}}: Because \texttt{Random Forest} distributes split decisions across an ensemble of decorrelated trees, its \texttt{Mean |SHAP|} maps display low-intensity, scattered speckles rather than concentrated hotspots (see \autoref{fig:logo_random_forest_global_mean_shap} and \autoref{fig:noise_random_forest_global_mean_shap}). Under \texttt{LOGO}, the shift map shows only faint, isolated central speckles, leaving ensemble predictions stable (see \autoref{fig:logo_random_forest_predicted_class_shift}). Under \texttt{NOISE}, faint green (hijacked) and purple (suppressed) speckles disperse widely across encoding and right-margin regions across both clean-predicted subsets (see \autoref{fig:noise_random_forest_predicted_class_shift}), reflecting cumulative drift across numerous weak tree splits.
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_random_forest_global_shap_comparison.png}
-				\caption{\texttt{LOGO} Random Forest Global Mean SHAP}
-				\label{fig:logo_random_forest_global_mean_shap}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_random_forest_global_shap_comparison.png}
-				\caption{\texttt{NOISE} Random Forest Global Mean SHAP}
-				\label{fig:noise_random_forest_global_mean_shap}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_random_forest_clean_predicted_class_shap_shift.png}
-				\caption{\texttt{LOGO} Random Forest Predicted Class Shift}
-				\label{fig:logo_random_forest_predicted_class_shift}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_random_forest_clean_predicted_class_shap_shift.png}
-				\caption{\texttt{NOISE} Random Forest Predicted Class Shift}
-				\label{fig:noise_random_forest_predicted_class_shift}
-			\end{figure}
-			
-			\item \textbf{\texttt{Logistic Regression}}: Under the \texttt{LinearSHAP} formulation, each module's attribution scales directly with its learned linear weight and deviation from the clean feature mean (see \autoref{fig:logo_logistic_regression_global_mean_shap} and \autoref{fig:noise_logistic_regression_global_mean_shap}). Under \texttt{LOGO}, the $\text{Perturbed} - \text{Clean}$ shift map shows faint green (hijacked) speckles confined to the central logo zone within the Clean-Predicted Benign subset---explaining the modest rise in false positives---while Clean-Predicted Phishing attributions remain visually unchanged (see \autoref{fig:logo_logistic_regression_predicted_class_shift}). Under \texttt{NOISE}, scattered codeword inversions produce widespread green (hijacked) and purple (suppressed) speckles across data-encoding coordinates in both Clean-Predicted Benign and Clean-Predicted Phishing subsets, reflecting broad additive drifts (see \autoref{fig:noise_logistic_regression_predicted_class_shift}). The learned coefficient weight map (see \autoref{fig:logistic_regression_whitebox_xai}) confirms this pattern directly, showing a dense mosaic of red (phishing-indicative) and blue (benign-indicative) weights distributed across data-encoding regions and neutral white cells over static finder and timing patterns. Centered logos occlude only a small subset of centrally located weighted cells, whereas codeword noise flips hundreds of red and blue cells simultaneously across the matrix.
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_logistic_regression_global_shap_comparison.png}
-				\caption{\texttt{LOGO} Logistic Regression Global Mean SHAP}
-				\label{fig:logo_logistic_regression_global_mean_shap}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_logistic_regression_global_shap_comparison.png}
-				\caption{\texttt{NOISE} Logistic Regression Global Mean SHAP}
-				\label{fig:noise_logistic_regression_global_mean_shap}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_logistic_regression_clean_predicted_class_shap_shift.png}
-				\caption{\texttt{LOGO} Logistic Regression Predicted Class Shift}
-				\label{fig:logo_logistic_regression_predicted_class_shift}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_logistic_regression_clean_predicted_class_shap_shift.png}
-				\caption{\texttt{NOISE} Logistic Regression Predicted Class Shift}
-				\label{fig:noise_logistic_regression_predicted_class_shift}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=0.5\textwidth]{logistic_regression_whitebox_xai.png}
-				\caption{Logistic Regression White-Box XAI}
-				\label{fig:logistic_regression_whitebox_xai}
-			\end{figure}
-			
-			\item \textbf{\texttt{Gaussian Naive Bayes}}: \texttt{SHAP} was intentionally omitted because unlike black-box ensembles or neural networks that require post-hoc surrogate approximations to explain predictions, \texttt{Gaussian Naive Bayes} is a fully transparent generative model whose decision rule is closed-form and completely determined by its per-coordinate class-conditional Gaussian parameters. Because it lacks tree or linear discriminative structure, applying \texttt{SHAP} would require model-agnostic \texttt{KernelSHAP}---which estimates marginal contributions via thousands of coalition permutations across all input coordinates---introducing unnecessary approximation variance and high CPU permutation overhead when exact analytical feature contributions can be inspected directly. Inspecting the per-coordinate Class-Conditional Mean Difference heatmap (see \autoref{fig:naive_bayes_whitebox_xai}) directly reveals alternating green (phishing-indicative) and purple (benign-indicative) modules distributed across the entire encoding grid. Under the conditional independence assumption of \texttt{Gaussian Naive Bayes}, simultaneous module perturbations compound multiplicatively across per-pixel likelihoods---pushing posterior probabilities heavily toward Phishing under \texttt{LOGO} and saturating them entirely into single-class Phishing predictions under \texttt{NOISE}.
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=0.5\textwidth]{naive_bayes_whitebox_xai.png}
-				\caption{Gaussian Naive Bayes White-Box XAI}
-				\label{fig:naive_bayes_whitebox_xai}
-			\end{figure}
-		\end{itemize}
+	\subsection{Machine Learning Baseline SHAP Attribution}
+		On the whole QR code grid, the \texttt{Decision Tree} relies on only a handful of isolated modules scattered outside the center while ignoring almost all of the surrounding grid and function patterns, so adding a centered logo leaves its visual focus and benign-versus-phishing decision practically unchanged (see \autoref{fig:logo_decision_tree_global_mean_map}, \autoref{fig:logo_decision_tree_benign_shift_map}). When scattered codeword noise is applied instead, those same few key squares remain the main spots the tree checks, but tiny attribution shifts appear on and around those specific squares---nudging previously safe QR codes toward phishing pushes when noise hits those exact spots (see \autoref{fig:noise_decision_tree_global_mean_map}, \autoref{fig:noise_decision_tree_adversarial_flips_map}, \autoref{fig:noise_decision_tree_benign_shift_map}).
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_Decision_Tree_1_global_shap_comparison.png}
+			\caption{\texttt{LOGO} \texttt{Decision Tree} Global SHAP Heatmap}
+			\label{fig:logo_decision_tree_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_Decision_Tree_5_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{LOGO} \texttt{Decision Tree} Benign Signed Shift SHAP Heatmap}
+			\label{fig:logo_decision_tree_benign_shift_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_Decision_Tree_1_global_shap_comparison.png}
+			\caption{\texttt{NOISE} \texttt{Decision Tree} Global SHAP Heatmap}
+			\label{fig:noise_decision_tree_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_Decision_Tree_3_adversarial_flips_shap.png}
+			\caption{\texttt{NOISE} \texttt{Decision Tree} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:noise_decision_tree_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_Decision_Tree_5_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{NOISE} \texttt{Decision Tree} Benign Signed Shift SHAP Heatmap}
+			\label{fig:noise_decision_tree_benign_shift_map}
+		\end{figure}	
+		\FloatBarrier
+		
+		\texttt{Random Forest} spreads its attention across modules and patterned clusters, so adding a centered logo leaves that outer pattern intact while creating only a few localized green hijacked spots and small red-and-blue shifts right around the center where the logo sits (see \autoref{fig:logo_random_forest_global_mean_map}, \autoref{fig:logo_random_forest_adversarial_flips_map}, \autoref{fig:logo_random_forest_benign_shift_map}). Under scattered codeword noise, however, green hijacked spots and purple suppressed spots appear across scattered pixels throughout the outer and right-side regions, while warm reddish phishing shifts spread across the grid on previously safe QR codes, pulling their predictions toward phishing (see \autoref{fig:noise_random_forest_global_mean_map}, \autoref{fig:noise_random_forest_adversarial_flips_map}, \autoref{fig:noise_random_forest_benign_shift_map}).
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_Random_Forest_1_global_shap_comparison.png}
+			\caption{\texttt{LOGO} \texttt{Random Forest} Global SHAP Heatmap}
+			\label{fig:logo_random_forest_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_Random_Forest_3_adversarial_flips_shap.png}
+			\caption{\texttt{LOGO} \texttt{Random Forest} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:logo_random_forest_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_Random_Forest_5_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{LOGO} \texttt{Random Forest} Benign Signed Shift SHAP Heatmap}
+			\label{fig:logo_random_forest_benign_shift_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_Random_Forest_1_global_shap_comparison.png}
+			\caption{\texttt{NOISE} \texttt{Random Forest} Global SHAP Heatmap}
+			\label{fig:noise_random_forest_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_Random_Forest_3_adversarial_flips_shap.png}
+			\caption{\texttt{NOISE} \texttt{Random Forest} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:noise_random_forest_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_Random_Forest_5_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{NOISE} \texttt{Random Forest} Benign Signed Shift SHAP Heatmap}
+			\label{fig:noise_random_forest_benign_shift_map}
+		\end{figure}
+		\FloatBarrier
+		
+		\texttt{XGBoost} concentrates its attention on scattered modules and small patterned patches outside the central region, so adding a centered logo also leaves its outer pattern unchanged while producing only a few small green hijacked spots near the middle and mild warm shifts on safe QR codes towards phishing (see \autoref{fig:logo_xgboost_global_mean_map}, \autoref{fig:logo_xgboost_adversarial_flips_map}, \autoref{fig:logo_xgboost_benign_shift_map}). Under scattered codeword noise, however, there is a wider sprinkle of green hijacked spots and warm reddish phishing shifts appearing across the grid---especially along the upper-right side of the QR code---again nudging safe QR codes toward phishing (see \autoref{fig:noise_xgboost_global_mean_map}, \autoref{fig:noise_xgboost_adversarial_flips_map}, \autoref{fig:noise_xgboost_benign_shift_map}).
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_XGBoost_1_global_shap_comparison.png}
+			\caption{\texttt{LOGO} \texttt{XGBoost} Global SHAP Heatmap}
+			\label{fig:logo_xgboost_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_XGBoost_3_adversarial_flips_shap.png}
+			\caption{\texttt{LOGO} \texttt{XGBoost} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:logo_xgboost_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_XGBoost_5_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{LOGO} \texttt{XGBoost} Benign Signed Shift SHAP Heatmap}
+			\label{fig:logo_xgboost_benign_shift_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_XGBoost_1_global_shap_comparison.png}
+			\caption{\texttt{NOISE} \texttt{XGBoost} Global SHAP Heatmap}
+			\label{fig:noise_xgboost_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_XGBoost_3_adversarial_flips_shap.png}
+			\caption{\texttt{NOISE} \texttt{XGBoost} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:noise_xgboost_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_XGBoost_5_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{NOISE} \texttt{XGBoost} Benign Signed Shift SHAP Heatmap}
+			\label{fig:noise_xgboost_benign_shift_map}
+		\end{figure}
+		\FloatBarrier
+		
+		\texttt{LightGBM} focuses on a sparse collection of specific modules also leaving its central region almost quiet, so adding a centered logo changes its overall attention map very little aside from a few small green spots near the middle and mild warm shifts on safe QR codes (see \autoref{fig:logo_lightgbm_global_mean_map}, \autoref{fig:logo_lightgbm_adversarial_flips_map}, \autoref{fig:logo_lightgbm_benign_shift_map}). Under scattered codeword noise, however, there are minor green hijacked spots but all of them are phishing shifts appearing across the grid, which changes safe QR code classification toward phishing and contributing to fooled samples when noise lands on these active modules (see \autoref{fig:noise_lightgbm_global_mean_map}, \autoref{fig:noise_lightgbm_adversarial_flips_map}, \autoref{fig:noise_lightgbm_benign_shift_map}).
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_LightGBM_1_global_shap_comparison.png}
+			\caption{\texttt{LOGO} \texttt{LightGBM} Global SHAP Heatmap}
+			\label{fig:logo_lightgbm_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_LightGBM_3_adversarial_flips_shap.png}
+			\caption{\texttt{LOGO} \texttt{LightGBM} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:logo_lightgbm_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_LightGBM_5_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{LOGO} \texttt{LightGBM} Benign Signed Shift SHAP Heatmap}
+			\label{fig:logo_lightgbm_benign_shift_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_LightGBM_1_global_shap_comparison.png}
+			\caption{\texttt{NOISE} \texttt{LightGBM} Global SHAP Heatmap}
+			\label{fig:noise_lightgbm_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_LightGBM_3_adversarial_flips_shap.png}
+			\caption{\texttt{NOISE} \texttt{LightGBM} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:noise_lightgbm_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_LightGBM_5_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{NOISE} \texttt{LightGBM} Benign Signed Shift SHAP Heatmap}
+			\label{fig:noise_lightgbm_benign_shift_map}
+		\end{figure}
+		\FloatBarrier
+		
+		\texttt{Logistic Regression} distributes attention across many scattered modules across the entire QR code rather than relying on just a few spots, so adding a centered logo keeps its outer pattern intact but also introduces a cluster of green hijacked squares and mixed blue-and-red shifts right in the middle area where the logo sits (see \autoref{fig:logo_logistic_regression_global_mean_map}, \autoref{fig:logo_logistic_regression_adversarial_flips_map}, \autoref{fig:logo_logistic_regression_benign_shift_map}). Under scattered codeword noise, however, green hijacked squares and warm reddish phishing shifts appear across scattered spots throughout the wider grid---especially along the right side--- which changes safe QR codes toward phishing classification (see \autoref{fig:noise_logistic_regression_global_mean_map}, \autoref{fig:noise_logistic_regression_adversarial_flips_map}, \autoref{fig:noise_logistic_regression_benign_shift_map}).
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_Logistic_Regression_1_global_shap_comparison.png}
+			\caption{\texttt{LOGO} \texttt{Logistic Regression} Global SHAP Heatmap}
+			\label{fig:logo_logistic_regression_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_Logistic_Regression_3_adversarial_flips_shap.png}
+			\caption{\texttt{LOGO} \texttt{Logistic Regression} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:logo_logistic_regression_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_Logistic_Regression_5_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{LOGO} \texttt{Logistic Regression} Benign Signed Shift SHAP Heatmap}
+			\label{fig:logo_logistic_regression_benign_shift_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_Logistic_Regression_1_global_shap_comparison.png}
+			\caption{\texttt{NOISE} \texttt{Logistic Regression} Global SHAP Heatmap}
+			\label{fig:noise_logistic_regression_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_Logistic_Regression_3_adversarial_flips_shap.png}
+			\caption{\texttt{NOISE} \texttt{Logistic Regression} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:noise_logistic_regression_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_Logistic_Regression_5_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{NOISE} \texttt{Logistic Regression} Benign Signed Shift SHAP Heatmap}
+			\label{fig:noise_logistic_regression_benign_shift_map}
+		\end{figure}
+		\FloatBarrier
+		
+		On clean QR codes, \texttt{Gaussian Naive Bayes} spreads subtle attention across scattered individual modules mostly on the outward edge areas while keeping the middle fairly quiet, so adding a centered logo creates bright green hijacked spots right around the middle of the grid and shifts previously safe QR codes toward phishing (see \autoref{fig:logo_naive_bayes_global_mean_map}, \autoref{fig:logo_naive_bayes_adversarial_flips_map}, \autoref{fig:logo_naive_bayes_benign_shift_map}). Under scattered codeword noise, however, bright green hijacked modules and warm phishing shifts show across dozens of scattered spots throughout the data regions, turning safe QR codes strongly toward phishing and explaining why the model gets heavily fooled across the grid (see \autoref{fig:noise_naive_bayes_global_mean_map}, \autoref{fig:noise_naive_bayes_adversarial_flips_map}, \autoref{fig:noise_naive_bayes_benign_shift_map}).
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_Naive_Bayes_1_global_shap_comparison.png}
+			\caption{\texttt{LOGO} \texttt{Naive Bayes} Global SHAP Heatmap}
+			\label{fig:logo_naive_bayes_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_Naive_Bayes_3_adversarial_flips_shap.png}
+			\caption{\texttt{LOGO} \texttt{Naive Bayes} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:logo_naive_bayes_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_Naive_Bayes_5_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{LOGO} \texttt{Naive Bayes} Benign Signed Shift SHAP Heatmap}
+			\label{fig:logo_naive_bayes_benign_shift_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_Naive_Bayes_1_global_shap_comparison.png}
+			\caption{\texttt{NOISE} \texttt{Naive Bayes} Global SHAP Heatmap}
+			\label{fig:noise_naive_bayes_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_Naive_Bayes_3_adversarial_flips_shap.png}
+			\caption{\texttt{NOISE} \texttt{Naive Bayes} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:noise_naive_bayes_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_Naive_Bayes_5_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{NOISE} \texttt{Naive Bayes} Benign Signed Shift SHAP Heatmap}
+			\label{fig:noise_naive_bayes_benign_shift_map}
+		\end{figure}
+		\FloatBarrier
 
 	\subsection{Deep Learning Attribution}
-		\begin{itemize}
-			\item \textbf{\texttt{ResNet-18}}: On clean QR matrices, \texttt{ResNet-18} concentrates warm yellow-white saliency along a vertical band covering the right-hand encoding columns. Under \texttt{LOGO} (see \autoref{fig:logo_resnet18_global_mean_gradcam}), a vivid green (hijacked) hotspot forms near the centered logo overlay, paired with mild purplish suppression along the far-left margin. Stratifying by clean prediction (see \autoref{fig:logo_resnet18_predicted_class_shift}) reveals a sharp behavioral split: Clean-Predicted Benign samples exhibit a dark green central hijacking blob where the logo appears---visually explaining why benign codes drift into false positives---whereas Clean-Predicted Phishing samples show slight purple central dimming while preserving their bright right-column phishing activation. Under \texttt{NOISE} (see \autoref{fig:noise_resnet18_global_mean_gradcam}), green hijacking broadens across the mid-right and central-right encoding regions, again driven almost entirely by Clean-Predicted Benign samples acquiring phishing-like right-column activation (see \autoref{fig:noise_resnet18_predicted_class_shift}), while Clean-Predicted Phishing saliency remains visually unchanged.
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_resnet18_global_gradcam_comparison.png}
-				\caption{\texttt{LOGO} ResNet-18 Global Mean Grad-CAM}
-				\label{fig:logo_resnet18_global_mean_gradcam}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_resnet18_clean_predicted_class_gradcam_shift.png}
-				\caption{\texttt{LOGO} ResNet-18 Predicted Class Shift}
-				\label{fig:logo_resnet18_predicted_class_shift}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_resnet18_global_gradcam_comparison.png}
-				\caption{\texttt{NOISE} ResNet-18 Global Mean Grad-CAM}
-				\label{fig:noise_resnet18_global_mean_gradcam}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_resnet18_clean_predicted_class_gradcam_shift.png}
-				\caption{\texttt{NOISE} ResNet-18 Predicted Class Shift}
-				\label{fig:noise_resnet18_predicted_class_shift}
-			\end{figure}
+		\texttt{MobileNetV2} concentrates its strongest attention along the right edge and lower-right data regions of the QR code, so placing a centered logo leaves those main right-side hotspots intact while creating a compact patch of green hijacked attention and warm reddish phishing shifts right in the center where the logo sits (see \autoref{fig:logo_mobilenetv2_global_mean_map}, \autoref{fig:logo_mobilenetv2_adversarial_flips_map}, \autoref{fig:logo_mobilenetv2_benign_shift_map}). Under scattered codeword noise, the model continues to rely on those same right-edge regions while showing small green hijacked speckles and phishing shifts scattered mainly across the middle to right half of the grid, changing previously safe QR codes slightly toward phishing without severely disrupting its overall spatial focus (see \autoref{fig:noise_mobilenetv2_global_mean_map}, \autoref{fig:noise_mobilenetv2_adversarial_flips_map}, \autoref{fig:noise_mobilenetv2_benign_shift_map}).
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_MobileNetV2_5_global_shap_comparison.png}
+			\caption{\texttt{LOGO} \texttt{MobileNetV2} Global SHAP Heatmap}
+			\label{fig:logo_mobilenetv2_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_MobileNetV2_7_adversarial_flips_shap.png}
+			\caption{\texttt{LOGO} \texttt{MobileNetV2} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:logo_mobilenetv2_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_MobileNetV2_9_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{LOGO} \texttt{MobileNetV2} Benign Signed Shift SHAP Heatmap}
+			\label{fig:logo_mobilenetv2_benign_shift_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_MobileNetV2_5_global_shap_comparison.png}
+			\caption{\texttt{NOISE} \texttt{MobileNetV2} Global SHAP Heatmap}
+			\label{fig:noise_mobilenetv2_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_MobileNetV2_7_adversarial_flips_shap.png}
+			\caption{\texttt{NOISE} \texttt{MobileNetV2} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:noise_mobilenetv2_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_MobileNetV2_9_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{NOISE} \texttt{MobileNetV2} Benign Signed Shift SHAP Heatmap}
+			\label{fig:noise_mobilenetv2_benign_shift_map}
+		\end{figure}
+		\FloatBarrier
 		
-			\item \textbf{\texttt{MobileNetV2}}: On clean inputs, \texttt{MobileNetV2} exhibits a broad, diffuse yellow saliency region spanning the central-to-upper-mid portion of the QR code. Under \texttt{LOGO} (see \autoref{fig:logo_mobilenetV2_global_mean_gradcam}), green hijacking concentrates along the upper-central and left-center boundary of the logo overlay, appearing predominantly in the Clean-Predicted Benign subset (see \autoref{fig:logo_mobilenetV2_predicted_class_shift}), while Clean-Predicted Phishing samples show moderate purple suppression across the occluded center. Under \texttt{NOISE} (see \autoref{fig:noise_mobilenetv2_global_mean_gradcam}), \texttt{MobileNetV2} exhibits a low-contrast shift map displaying faint green and purple shading across both clean-predicted subsets (see \autoref{fig:noise_mobilenetv2_predicted_class_shift}). Visually, the compact depthwise separable convolutional filters smooth out isolated single-module bit flips before spatial aggregation, preventing the strong right-column saliency hijacking observed in \texttt{ResNet-18}.
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_mobilenetv2_global_gradcam_comparison.png}
-				\caption{\texttt{LOGO} MobileNetV2 Global Mean Grad-CAM}
-				\label{fig:logo_mobilenetV2_global_mean_gradcam}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_mobilenetv2_clean_predicted_class_gradcam_shift.png}
-				\caption{\texttt{LOGO} MobileNetV2 Predicted Class Shift}
-				\label{fig:logo_mobilenetV2_predicted_class_shift}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_mobilenetv2_global_gradcam_comparison.png}
-				\caption{\texttt{NOISE} MobileNetV2 Global Mean Grad-CAM}
-				\label{fig:noise_mobilenetv2_global_mean_gradcam}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_mobilenetv2_clean_predicted_class_gradcam_shift.png}
-				\caption{\texttt{NOISE} MobileNetV2 Predicted Class Shift}
-				\label{fig:noise_mobilenetv2_predicted_class_shift}
-			\end{figure}
-			
-			\item \textbf{\texttt{ViT-Base/16}}: \texttt{Attention Rollout} maps for \texttt{ViT-Base/16} visually contrast how patch-based self-attention responds to localized central occlusion versus grid-wide bit inversions. On clean inputs, \texttt{ViT-Base/16} distributes patch-level rollout attention across multiple encoding and structural hotspots throughout the matrix (see \autoref{fig:logo_vitbase16_global_mean_attention_rollout}). Under \texttt{LOGO}, green (hijacked) attention shift is tightly confined to a compact central cluster overlapping the logo perturbation across both Clean-Predicted Benign and Clean-Predicted Phishing subsets, leaving surrounding patches nearly white (unchanged) (see \autoref{fig:logo_vitbase16_predicted_class_shift}). Because global self-attention continues integrating unoccluded patches, overall classification remains stable. Under \texttt{NOISE} (see \autoref{fig:noise_vitbase16_global_mean_attention_rollout}), the shift map transforms into a checkerboard-like mosaic of purple (suppressed) and green (hijacked) patches distributed across the entire QR code in both clean-predicted subsets (see \autoref{fig:noise_vitbase16_predicted_class_shift}). Because each transformer patch token aggregates a local block of QR modules, scattered codeword inversions alter token representations across virtually every patch simultaneously, disrupting global self-attention interactions and driving widespread false-positive drift.
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_vitbase16_global_rollout_comparison.png}
-				\caption{\texttt{LOGO} ViT-Base/16 Global Mean Attention Rollout}
-				\label{fig:logo_vitbase16_global_mean_attention_rollout}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{logo_vitbase16_clean_predicted_class_rollout_shift.png}
-				\caption{\texttt{LOGO} ViT-Base/16 Predicted Class Shift}
-				\label{fig:logo_vitbase16_predicted_class_shift}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_vitbase16_global_rollout_comparison.png}
-				\caption{\texttt{NOISE} ViT-Base/16 Global Mean Attention Rollout}
-				\label{fig:noise_vitbase16_global_mean_attention_rollout}
-			\end{figure}
-			\begin{figure}[htbp]
-				\centering
-				\includegraphics[width=\columnwidth]{noise_vitbase16_clean_predicted_class_rollout_shift.png}
-				\caption{\texttt{NOISE} ViT-Base/16 Predicted Class Shift}
-				\label{fig:noise_vitbase16_predicted_class_shift}
-			\end{figure}
-		\end{itemize}
+		\texttt{ResNet-18} spreads broad attention across the central and right-hand data regions of the QR code with its brightest hotspots along the upper-right and middle-right edges, so placing a centered logo keeps those outer right-side hotspots visible while creating a cluster of green hijacked attention and mixed red-and-blue shifts right in the center where the logo sits (see \autoref{fig:logo_resnet18_global_mean_map}, \autoref{fig:logo_resnet18_adversarial_flips_map}, \autoref{fig:logo_resnet18_benign_shift_map}). Under scattered codeword noise, however, the pattern flips outward: attention along the right-edge hotspots is partially suppressed in purple while a light green haze of hijacked attention spreads across the interior grid, accompanied by warm reddish phishing shifts that pushes them toward phishing predictions (see \autoref{fig:noise_resnet18_global_mean_map}, \autoref{fig:noise_resnet18_adversarial_flips_map}, \autoref{fig:noise_resnet18_benign_shift_map}).
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_ResNet18_5_global_shap_comparison.png}
+			\caption{\texttt{LOGO} \texttt{ResNet-18} Global SHAP Heatmap}
+			\label{fig:logo_resnet18_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_ResNet18_7_adversarial_flips_shap.png}
+			\caption{\texttt{LOGO} \texttt{ResNet-18} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:logo_resnet18_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_ResNet18_9_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{LOGO} \texttt{ResNet-18} Benign Signed Shift SHAP Heatmap}
+			\label{fig:logo_resnet18_benign_shift_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_ResNet18_5_global_shap_comparison.png}
+			\caption{\texttt{NOISE} \texttt{ResNet-18} Global SHAP Heatmap}
+			\label{fig:noise_resnet18_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_ResNet18_7_adversarial_flips_shap.png}
+			\caption{\texttt{NOISE} \texttt{ResNet-18} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:noise_resnet18_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_ResNet18_9_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{NOISE} \texttt{ResNet-18} Benign Signed Shift SHAP Heatmap}
+			\label{fig:noise_resnet18_benign_shift_map}
+		\end{figure}
+		\FloatBarrier
 		
-	\section{Prominent Spatial Attribution Mechanisms}
-		Comparing the visual attribution patterns across all models highlights how perturbation geometry interacts with architectural inductive bias:
-		\begin{itemize}
-			\item \texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}, \texttt{Decision Tree} show nearly blank shift maps under \texttt{LOGO} because their sparse split features lie outside the central logo zone, but develop dispersed coordinate-level shifts under \texttt{NOISE} when scattered inversions directly flip split features.
-			\item \texttt{MobileNetV2} exhibit mild hijacking under \texttt{LOGO} but preserve the lowest-shift saliency maps under \texttt{NOISE} because local depthwise separable filtering attenuates isolated module flips before global classification.
-			\item \texttt{ViT-Base/16} isolate \texttt{LOGO} attention hijacking to a compact central patch cluster while relying on unoccluded tokens, whereas \texttt{NOISE} disrupts patch tokens globally across the entire QR code.
-		\end{itemize}
+		\texttt{ViT-Base/16} distributes attention across the QR grid with noticeable hotspots around it but ignoring the QR code function patterns, so adding a centered logo preserves those outer hotspots while creating a localized patch of green hijacked attention and warm reddish phishing shifts right in the center---alongside a small suppressed purple cluster just below center---where the logo sits (see \autoref{fig:logo_vitbase16_global_mean_map}, \autoref{fig:logo_vitbase16_adversarial_flips_map}, \autoref{fig:logo_vitbase16_benign_shift_map}). Under scattered codeword noise, however, those localized hotspots below center and along the right edge weaken in purple while a faint green haze of hijacked attention spreads across the wider grid, accompanied by warm reddish phishing shifts scattered across the interior and right edge that push them toward phishing predictions (see \autoref{fig:noise_vitbase16_global_mean_map}, \autoref{fig:noise_vitbase16_adversarial_flips_map}, \autoref{fig:noise_vitbase16_benign_shift_map}).
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_ViTBase16_5_global_shap_comparison.png}
+			\caption{\texttt{LOGO} \texttt{ViT-Base/16} Global SHAP Heatmap}
+			\label{fig:logo_vitbase16_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_ViTBase16_7_adversarial_flips_shap.png}
+			\caption{\texttt{LOGO} \texttt{ViT-Base/16} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:logo_vitbase16_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{logo_ViTBase16_9_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{LOGO} \texttt{ViT-Base/16} Benign Signed Shift SHAP Heatmap}
+			\label{fig:logo_vitbase16_benign_shift_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_ViTBase16_5_global_shap_comparison.png}
+			\caption{\texttt{NOISE} \texttt{ViT-Base/16} Global SHAP Heatmap}
+			\label{fig:noise_vitbase16_global_mean_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_ViTBase16_7_adversarial_flips_shap.png}
+			\caption{\texttt{NOISE} \texttt{ViT-Base/16} Successful Adversarial Flips SHAP Heatmap}
+			\label{fig:noise_vitbase16_adversarial_flips_map}
+		\end{figure}
+		\begin{figure}[htbp]
+			\centering
+			\includegraphics[width=\columnwidth]{noise_ViTBase16_9_benign_outcome_signed_shap_shift.png}
+			\caption{\texttt{NOISE} \texttt{ViT-Base/16} Benign Signed Shift SHAP Heatmap}
+			\label{fig:noise_vitbase16_benign_shift_map}
+		\end{figure}
+		\FloatBarrier
+	
+	\section{Synthesis and Implications}
+		The SHAP visualizations explain both why accuracy drops occur and why safe QR codes disproportionately drift toward false-positive phishing classifications. Across every model family, clean classifiers anchor their strongest positive and negative feature attention in unperturbed outer and right-side data regions while keeping the fixed finder and alignment patterns visually not considered. When a centered logo is introduced, the tree ensembles ignore the center almost completely and maintain stable predictions, whereas dense linear and neural architectures register a localized central cluster of hijacked attention that pushes borderline safe QR codes toward phishing without overwhelming their outer decision cues. When distributed codeword noise flips modules across the entire QR code, however, tree ensembles suffer direct corruption on their sparse decision pixels while global self-attention in \texttt{ViT-Base/16} experiences widespread patch-level disruption and hotspot suppression; by contrast, \texttt{MobileNetV2} localize noise effects and preserve its right-edge decision features better than the other DL models.
+		
+		These findings also clarify the practical boundaries of clean-only training, image preprocessing, and real-world deployment. Because every classifier was trained exclusively on unperturbed clean QR codes, both centered logos and codeword inversions act as out-of-distribution visual shifts---introducing unfamiliar transitions that models interpret as suspicious phishing signals rather than benign visual variation. In practical security pipelines, deploying clean-trained detectors without perturbation-aware training or calibration risks elevated false-positive on \texttt{LOGO} and \texttt{NOISE} QR codes, showing the need to pair the models with QR-valid data augmentation and human-readable SHAP diagnostics.
+		
+		However, several methodological boundaries should be considered when interpreting these findings. First, all experiments were conducted on Version 13-L binary QR matrices ($69\times69$ modules) verified via software decoding rather than physical camera captures printed on paper or displayed on screens under varying lighting, perspective tilt, lens blur, and print contrast. Second, every classifier was trained exclusively on clean QR codes without adversarial or perturbation-based data augmentation; consequently, the observed degradation under \texttt{LOGO} and \texttt{NOISE} are isolated pure clean-to-perturbed distribution-shift sensitivity tests. Third, the perturbation designs evaluated two representative, decoder-valid visual modifications---centered brand-logo overlays and uniform Reed-Solomon-bounded codeword inversions---and do not exhaust other real-world or adaptive attack strategies.
 
 \chapter{Conclusion and Recommendations}
 	This study evaluated the adversarial robustness and spatial feature attribution of three fine-tuned deep learning architectures (\texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}) against six machine learning baselines (\texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}, \texttt{Logistic Regression}, \texttt{Decision Tree}, and \texttt{Gaussian Naive Bayes}) across 10-fold stratified cross-validation ($N = 9,987$ Version 13 QR codes: 5,005 benign and 4,982 phishing) under centered logo (\texttt{LOGO}) and codeword noise (\texttt{NOISE}) perturbations. Based on the findings across all four research objectives, the following conclusions are drawn:
