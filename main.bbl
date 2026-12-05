@@ -863,52 +863,6 @@
       \verb https://qrcodekit.com/news/qr-code-trends/
       \endverb
     \endentry
-    \entry{alaca_cyber_2023}{article}{}{}
-      \name{author}{2}{}{%
-        {{hash=0fc13f84e030e6a79bfb52d08e670f94}{%
-           family={Alaca},
-           familyi={A\bibinitperiod},
-           given={Yusuf},
-           giveni={Y\bibinitperiod}}}%
-        {{hash=7cd2d6105ee5af8688e4288eee9efadd}{%
-           family={Çelik},
-           familyi={Ç\bibinitperiod},
-           given={Yüksel},
-           giveni={Y\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {en}%
-      }
-      \strng{namehash}{1417a56f5a4b4a31f720eeaa6611fc48}
-      \strng{fullhash}{1417a56f5a4b4a31f720eeaa6611fc48}
-      \strng{fullhashraw}{1417a56f5a4b4a31f720eeaa6611fc48}
-      \strng{bibnamehash}{1417a56f5a4b4a31f720eeaa6611fc48}
-      \strng{authorbibnamehash}{1417a56f5a4b4a31f720eeaa6611fc48}
-      \strng{authornamehash}{1417a56f5a4b4a31f720eeaa6611fc48}
-      \strng{authorfullhash}{1417a56f5a4b4a31f720eeaa6611fc48}
-      \strng{authorfullhashraw}{1417a56f5a4b4a31f720eeaa6611fc48}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{issn}{0167-4048}
-      \field{journaltitle}{Computers \& Security}
-      \field{month}{3}
-      \field{title}{Cyber attack detection with {QR} code images using lightweight deep learning models}
-      \field{volume}{126}
-      \field{year}{2023}
-      \field{pages}{103065}
-      \range{pages}{1}
-      \verb{doi}
-      \verb 10.1016/j.cose.2022.103065
-      \endverb
-      \verb{urlraw}
-      \verb https://linkinghub.elsevier.com/retrieve/pii/S0167404822004576
-      \endverb
-      \verb{url}
-      \verb https://linkinghub.elsevier.com/retrieve/pii/S0167404822004576
-      \endverb
-    \endentry
     \entry{salzberg_c45_1994}{article}{}{}
       \name{author}{1}{}{%
         {{hash=77807756bbb6060dfad8032265d5333d}{%
@@ -1499,6 +1453,110 @@
       \verb https://advanced.onlinelibrary.wiley.com/doi/10.1002/aisy.202400304
       \endverb
     \endentry
+    \entry{quinonero-candela_dataset_2009}{book}{}{}
+      \name{editor}{1}{}{%
+        {{hash=cee7c19fc585c017ec3962e8bcf45bc3}{%
+           family={Quiñonero-Candela},
+           familyi={Q\bibinithyphendelim C\bibinitperiod},
+           given={Joaquin},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cambridge, Mass}%
+      }
+      \list{publisher}{1}{%
+        {MIT Press}%
+      }
+      \strng{namehash}{cee7c19fc585c017ec3962e8bcf45bc3}
+      \strng{fullhash}{cee7c19fc585c017ec3962e8bcf45bc3}
+      \strng{fullhashraw}{cee7c19fc585c017ec3962e8bcf45bc3}
+      \strng{bibnamehash}{cee7c19fc585c017ec3962e8bcf45bc3}
+      \strng{editorbibnamehash}{cee7c19fc585c017ec3962e8bcf45bc3}
+      \strng{editornamehash}{cee7c19fc585c017ec3962e8bcf45bc3}
+      \strng{editorfullhash}{cee7c19fc585c017ec3962e8bcf45bc3}
+      \strng{editorfullhashraw}{cee7c19fc585c017ec3962e8bcf45bc3}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{editor}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-0-262-17005-5 978-0-262-54587-7}
+      \field{series}{Neural information processing series}
+      \field{title}{Dataset shift in machine learning}
+      \field{year}{2009}
+      \verb{urlraw}
+      \verb https://0-lucas.github.io/digital-garden/99.-Books/Dataset-Shift-in-Machine-Learning.pdf
+      \endverb
+      \verb{url}
+      \verb https://0-lucas.github.io/digital-garden/99.-Books/Dataset-Shift-in-Machine-Learning.pdf
+      \endverb
+      \keyw{Machine learning}
+    \endentry
+    \entry{moreno-torres_unifying_2012}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=be47e354138576d93c8383a4d419a8ca}{%
+           family={Moreno-Torres},
+           familyi={M\bibinithyphendelim T\bibinitperiod},
+           given={Jose\bibnamedelima G.},
+           giveni={J\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=b4a0cc4253ca36443978ca0ffd27169f}{%
+           family={Raeder},
+           familyi={R\bibinitperiod},
+           given={Troy},
+           giveni={T\bibinitperiod}}}%
+        {{hash=cfcd6e0566804b930e855f55ba1b80f9}{%
+           family={Alaiz-Rodríguez},
+           familyi={A\bibinithyphendelim R\bibinitperiod},
+           given={Rocío},
+           giveni={R\bibinitperiod}}}%
+        {{hash=07f6b2699d3cab07b3a5b04353899cba}{%
+           family={Chawla},
+           familyi={C\bibinitperiod},
+           given={Nitesh\bibnamedelima V.},
+           giveni={N\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=9f81f46436ba77791311a5db20ff5c25}{%
+           family={Herrera},
+           familyi={H\bibinitperiod},
+           given={Francisco},
+           giveni={F\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{4ba298a5ec7be6b142d82879cee0d1de}
+      \strng{fullhash}{cde06fb6190b915cdd53cf13326586b7}
+      \strng{fullhashraw}{cde06fb6190b915cdd53cf13326586b7}
+      \strng{bibnamehash}{cde06fb6190b915cdd53cf13326586b7}
+      \strng{authorbibnamehash}{cde06fb6190b915cdd53cf13326586b7}
+      \strng{authornamehash}{4ba298a5ec7be6b142d82879cee0d1de}
+      \strng{authorfullhash}{cde06fb6190b915cdd53cf13326586b7}
+      \strng{authorfullhashraw}{cde06fb6190b915cdd53cf13326586b7}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{00313203}
+      \field{journaltitle}{Pattern Recognition}
+      \field{month}{1}
+      \field{number}{1}
+      \field{title}{A {Unifying} {View} on {Dataset} {Shift} in {Classification}}
+      \field{urlday}{5}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{volume}{45}
+      \field{year}{2012}
+      \field{urldateera}{ce}
+      \field{pages}{521\bibrangedash 530}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1016/j.patcog.2011.06.019
+      \endverb
+      \verb{urlraw}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S0031320311002901
+      \endverb
+      \verb{url}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S0031320311002901
+      \endverb
+    \endentry
     \entry{zhang_demystifying_2025}{inproceedings}{}{}
       \name{author}{8}{}{%
         {{hash=4f3bb1d3c7fa2a05241e353723deaf63}{%
@@ -1623,8 +1681,8 @@
       \strng{authornamehash}{f8aed5099528c18ff55113d302e0eb78}
       \strng{authorfullhash}{92282a0dbcae417746954f19b230870d}
       \strng{authorfullhashraw}{92282a0dbcae417746954f19b230870d}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issn}{1526-1506}
@@ -1704,8 +1762,8 @@
       \strng{authornamehash}{1f7cc825de820dea42f0e75f20e0d599}
       \strng{authorfullhash}{70a2c2f724d56df061563c85e260fa6e}
       \strng{authorfullhashraw}{70a2c2f724d56df061563c85e260fa6e}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{shorttitle}
       \field{note}{arXiv:2602.09015}
@@ -1816,8 +1874,8 @@
       \strng{authornamehash}{ab386b5c44d158732fdfec17c8b359cf}
       \strng{authorfullhash}{3742f2096dfc1e63d0e7259c2e3a1296}
       \strng{authorfullhashraw}{3742f2096dfc1e63d0e7259c2e3a1296}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{month}{10}

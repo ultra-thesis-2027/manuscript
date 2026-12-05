@@ -6,58 +6,60 @@
 \contentsline {subsection}{\numberline {1.1.1}History of QR Code}{1}{subsection.1.1.1}%
 \contentsline {subsection}{\numberline {1.1.2}QR Code Structure and Reed--Solomon Error Correction}{2}{subsection.1.1.2}%
 \contentsline {subsection}{\numberline {1.1.3}Security Vulnerabilities}{4}{subsection.1.1.3}%
-\contentsline {subsection}{\numberline {1.1.4}Pre-Decoding Classification Paradigms and Explainable AI}{5}{subsection.1.1.4}%
+\contentsline {subsection}{\numberline {1.1.4}Machine Learning and Deep Learning Paradigms}{5}{subsection.1.1.4}%
+\contentsline {subsection}{\numberline {1.1.5}Explainable AI for Spatial Attribution}{6}{subsection.1.1.5}%
+\contentsline {subsection}{\numberline {1.1.6}Clean-to-Perturbed Distribution Shift}{6}{subsection.1.1.6}%
 \contentsline {section}{\numberline {1.2}Problem Statement}{6}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Research Objectives}{6}{section.1.3}%
+\contentsline {section}{\numberline {1.3}Research Objectives}{7}{section.1.3}%
 \contentsline {section}{\numberline {1.4}Scope and Delimitations}{7}{section.1.4}%
-\contentsline {subsection}{\numberline {1.4.1}Scope}{7}{subsection.1.4.1}%
-\contentsline {subsection}{\numberline {1.4.2}Delimitations}{7}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.1}Scope}{8}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Delimitations}{8}{subsection.1.4.2}%
 \contentsline {section}{\numberline {1.5}Significance of the Study}{8}{section.1.5}%
-\contentsline {chapter}{\numberline {2}Review of Related Literature}{9}{chapter.2}%
-\contentsline {section}{\numberline {2.1}QR Code Security Vulnerabilities}{9}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Image-Based Detection}{11}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Structural-Analysis-Based Detection}{13}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Adversarial Manipulations}{14}{section.2.4}%
-\contentsline {section}{\numberline {2.5}The Research Gap}{18}{section.2.5}%
-\contentsline {chapter}{\numberline {3}Theoretical \& Conceptual Framework}{19}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Reused Components}{19}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Modified Components}{20}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Novel Components}{21}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Framework Synthesis and Workflow}{21}{section.3.4}%
-\contentsline {chapter}{\numberline {4}Research Methodology}{23}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Adversarial Dataset Generation}{23}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Perturbation Procedures}{23}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Perturbation Budget and ECC Scope}{25}{subsection.4.1.2}%
-\contentsline {subsection}{\numberline {4.1.3}Experimental Splits and Validation}{26}{subsection.4.1.3}%
-\contentsline {section}{\numberline {4.2}ML Baselines}{26}{section.4.2}%
-\contentsline {section}{\numberline {4.3}DL Architecture Fine-Tuning}{27}{section.4.3}%
-\contentsline {section}{\numberline {4.4}SHAP Spatial Attribution Application}{29}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Evaluation}{29}{section.4.5}%
-\contentsline {chapter}{\numberline {5}Results and Discussions}{32}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Decodable Perturbed QR Dataset Generation}{32}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Deep Learning Model Performance Under Adversarial Perturbations}{33}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Centered Logo Perturbation (\texttt {LOGO})}{34}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Codeword Noise Perturbation (\texttt {NOISE})}{35}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Why Perturbations Degrade Performance Differently and Why Safe QR Codes Get Misclassified}{36}{subsection.5.2.3}%
-\contentsline {section}{\numberline {5.3}Deep Learning vs. Machine Learning Baselines}{38}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Centered Logo Perturbation (\texttt {LOGO}) Leaderboard}{38}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Codeword Noise Perturbation (\texttt {NOISE}) Leaderboard}{40}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}Why Machine Learning Baselines and Deep Learning are Differently Robust Across Perturbations}{41}{subsection.5.3.3}%
-\contentsline {section}{\numberline {5.4}Visual Explainability and Spatial Attribution Shifts}{42}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Machine Learning Baseline SHAP Attribution}{43}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Deep Learning Attribution}{57}{subsection.5.4.2}%
-\contentsline {section}{\numberline {5.5}Synthesis and Implications}{65}{section.5.5}%
-\contentsline {chapter}{\numberline {6}Conclusion and Recommendations}{66}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Conclusions}{66}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Recommendations}{67}{section.6.2}%
-\contentsline {chapter}{References}{69}{chapter*.88}%
-\contentsline {chapter}{\numberline {A}Supplementary Deep Learning Training and Evaluation Diagnostics}{74}{chapter.A}%
-\contentsline {section}{\numberline {A.1}Optuna Hyperparameter Optimization Diagnostics}{74}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Fold-Level Training and Validation Loss Trajectories}{77}{section.A.2}%
-\contentsline {section}{\numberline {A.3}Fold-Level Classification Metrics}{77}{section.A.3}%
-\contentsline {chapter}{\numberline {B}Supplementary Machine Learning Baselines Diagnostics}{80}{chapter.B}%
-\contentsline {section}{\numberline {B.1}Machine Learning Baseline Confusion Matrices}{80}{section.B.1}%
-\contentsline {section}{\numberline {B.2}Fold-Level Classification Metrics}{82}{section.B.2}%
-\contentsline {chapter}{\numberline {C}Experimental Environment, Pipeline Scripts, and Summary Artifacts}{87}{chapter.C}%
-\contentsline {section}{\numberline {C.1}Hardware and Software Execution Environment}{87}{section.C.1}%
-\contentsline {section}{\numberline {C.2}Reproducible Pipeline Scripts and Output Artifacts}{87}{section.C.2}%
+\contentsline {chapter}{\numberline {2}Review of Related Literature}{10}{chapter.2}%
+\contentsline {section}{\numberline {2.1}QR Code Security Vulnerabilities}{10}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Image-Based Detection}{12}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Structural-Analysis-Based Detection}{14}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Adversarial Manipulations}{15}{section.2.4}%
+\contentsline {section}{\numberline {2.5}The Research Gap}{19}{section.2.5}%
+\contentsline {chapter}{\numberline {3}Theoretical \& Conceptual Framework}{21}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Reused Components}{21}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Modified Components}{22}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Novel Components}{23}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Framework Synthesis and Workflow}{23}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Research Methodology}{25}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Adversarial Dataset Generation}{25}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Perturbation Procedures}{25}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Perturbation Budget and ECC Scope}{27}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Experimental Splits and Validation}{28}{subsection.4.1.3}%
+\contentsline {section}{\numberline {4.2}ML Baselines}{28}{section.4.2}%
+\contentsline {section}{\numberline {4.3}DL Architecture Fine-Tuning}{28}{section.4.3}%
+\contentsline {section}{\numberline {4.4}SHAP Spatial Attribution Application}{30}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Evaluation}{31}{section.4.5}%
+\contentsline {chapter}{\numberline {5}Results and Discussions}{33}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Decodable Perturbed QR Dataset Generation}{33}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Deep Learning Model Performance Under Adversarial Perturbations}{34}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Centered Logo Perturbation (\texttt {LOGO})}{35}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Codeword Noise Perturbation (\texttt {NOISE})}{36}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Why Perturbations Degrade Performance Differently and Why Safe QR Codes Get Misclassified}{37}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Deep Learning vs. Machine Learning Baselines}{39}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Centered Logo Perturbation (\texttt {LOGO}) Leaderboard}{39}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Codeword Noise Perturbation (\texttt {NOISE}) Leaderboard}{41}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Why Machine Learning Baselines and Deep Learning are Differently Robust Across Perturbations}{43}{subsection.5.3.3}%
+\contentsline {section}{\numberline {5.4}Visual Explainability and Spatial Attribution Shifts}{44}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Machine Learning Baseline SHAP Attribution}{45}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Deep Learning SHAP Attribution}{60}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}Synthesis and Implications}{67}{section.5.5}%
+\contentsline {chapter}{\numberline {6}Conclusion and Recommendations}{69}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Conclusions}{69}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Recommendations}{70}{section.6.2}%
+\contentsline {chapter}{References}{72}{chapter*.89}%
+\contentsline {chapter}{\numberline {A}Supplementary Deep Learning Training and Evaluation Diagnostics}{77}{chapter.A}%
+\contentsline {section}{\numberline {A.1}Optuna Hyperparameter Optimization Diagnostics}{77}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Fold-Level Training and Validation Loss Trajectories}{80}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Fold-Level Classification Metrics}{80}{section.A.3}%
+\contentsline {chapter}{\numberline {B}Supplementary Machine Learning Baselines Diagnostics}{83}{chapter.B}%
+\contentsline {section}{\numberline {B.1}Machine Learning Baseline Confusion Matrices}{83}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Fold-Level Classification Metrics}{85}{section.B.2}%
+\contentsline {chapter}{\numberline {C}Experimental Environment, Pipeline Scripts, and Summary Artifacts}{90}{chapter.C}%
+\contentsline {section}{\numberline {C.1}Hardware and Software Execution Environment}{90}{section.C.1}%
+\contentsline {section}{\numberline {C.2}Reproducible Pipeline Scripts and Output Artifacts}{90}{section.C.2}%

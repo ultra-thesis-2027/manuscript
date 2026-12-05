@@ -72,6 +72,7 @@
 
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
+	QR code phishing (quishing) bypasses security filters by containing a malicious URL as its payload. However, visual detectors trained solely on clean QR codes face classification shifts when centered logos or error-correction-bounded module noise are introduced. This paper evaluates the adversarial robustness and spatial attribution behavior of three deep learning models (\texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}) alongside six classical machine learning baselines (\texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}, \texttt{Logistic Regression}, \texttt{Decision Tree}, and \texttt{Gaussian Naive Bayes}) across 9,987 Version 13-L QR codes ($69\times69$ modules: 5,005 benign and 4,982 phishing) using 10-fold stratified cross-validation. All models were trained exclusively on clean QR codes and evaluated against two decoder-verified perturbations: centered brand-logo overlays (\texttt{LOGO}) and 52-codeword (416-module) inversions (\texttt{NOISE}), under a single $69\times69$ SHapley Additive exPlanations (SHAP) explainability framework. Under \texttt{LOGO}, tree ensembles achieved the highest perturbed accuracy (\texttt{XGBoost} at 83.96\%, \texttt{LightGBM} at 83.76\%, and \texttt{Random Forest} at 81.10\%) with statistically non-significant shifts ($p \ge 0.1262$), whereas deep learning models retained 96.02\% to 98.30\% of their clean accuracy (\texttt{MobileNetV2} at 79.95\%, \texttt{ViT-Base/16} at 79.46\%, and \texttt{ResNet-18} at 78.13\%). Under distributed \texttt{NOISE}, leaderboard rankings reversed: convolutional neural networks (CNNs) outperformed all tree ensembles and the Vision Transformer (ViT), with \texttt{MobileNetV2} ranking first overall at 77.00\% accuracy (94.17\% retention, 0.8751 ROC-AUC) and ResNet-18 second at 75.08\% (92.27\% retention, 0.8735 ROC-AUC), whereas \texttt{ViT-Base/16} dropped by 10.22\% to 70.61\% and \texttt{Gaussian Naive Bayes} collapsed into single-class phishing prediction (49.88\% accuracy, 0.5000 ROC-AUC). Across both perturbations, accuracy losses were driven primarily by benign QR codes shifting into false-positive phishing classifications rather than phishing evasion, and $69\times69$ SHAP visualizations showed that degradation occurred whenever visual edits hijacked central attention under \texttt{LOGO} or suppressed and scattered attribution across active data regions under \texttt{NOISE}. These findings show that no single model dominates across both localized and distributed perturbations when trained only on clean data, and highlight adversarial training, real-world augmentation, and SHAP diagnostics as practical foundations for resilient visual quishing detection.
 
 \tableofcontents
 \newpage
@@ -86,7 +87,6 @@
 	        Before the 1970s, grocery shopping was a slow and time-consuming process. Store clerks had to use a pricing gun for manual stamping on every product in the store. This was labor-intensive and prone to human error. At the register, a cashier had to read the price on the item and manually punch it. This created long lines, especially as supermarkets grew in size and inventory variety. Also, retailers had no real-time way to know what was selling. Manual stock checking was needed to determine when to reorder products, which often led to empty shelves or overstocking \cite{basker_raising_2012}.
         
 	        Early efforts toward automated identification began in 1949 when Norman Joseph Woodland conceptualized a machine-readable pattern for capturing information of a product. He based this idea on Morse code by elongating its dots and dashes on sand. Three years later, he and Bernard Silver received the first patent giving birth to linear codes in circular formats ("Bullseye Code") for orientation-independent scanning (see \autoref{fig:bullseye_barcode}). However, this technology had scannability issues with moving objects \cite{brown_history_2001}. By the late 1970s, the Universal Product Code (UPC) was formed as an industry-wide standardization (see \autoref{fig:universal_product_code}). George Laurer, an electrical engineer at IBM, proposed a rectangular design with vertical bars \cite{Laurer_IBM_nd}. This was easier to print than circles and could be read even if the item was swiped quickly or at an angle across the scanner. On June 26, 1974, a pack of Wrigley's Juicy Fruit gum became the first UPC-scanned item at a Marsh Supermarket in Troy, Ohio \cite{History.com_History_2025}.
-        
 	        \begin{figure}[htbp]
 	        	\centering
 	        	\begin{minipage}{0.45\textwidth}
@@ -103,6 +103,7 @@
 	        		\label{fig:universal_product_code}
 	        	\end{minipage}
 	        \end{figure}
+	        \FloatBarrier
 	        
 	        By the early 1990s, standard one-dimensional barcodes became limiting for automotive manufacturing---particularly at Denso Wave, a Toyota subsidiary---because a single barcode held roughly 20 alphanumeric characters, forcing workers to scan multiple codes per component. Thus, the demand for a new coding scheme that could store information both horizontally and vertically to increase data density was developed. This was done by a team led by Masahiro Hara in 1994, producing a two-dimensional (2D) matrix design inspired by the black and white pieces on a Go board. It was named the "Quick Response" (QR) code from the goal of making it readable regardless of the scanning angle. Unlike barcodes, QR codes could store thousands of characters in various formats \cite{DWI_Product_nd}. Crucially, Denso Wave chose not to exercise its patent rights over the QR code, enabling its adoption as an international standard (ISO/IEC 18004) capable of encoding thousands of characters across multiple formats \cite{isoiec_isoiec180042015_2015}.
 	    
@@ -112,7 +113,7 @@
 	       The ISO/IEC 18004 standard specifies the structure of the QR Code, a two-dimensional (2D) matrix symbology consisting of dark and light square cells, called \textit{modules}, arranged in a square grid. The standard defines two primary variations: Model 1 and Model 2. Model 1 (see \autoref{fig:qrcode_structure_m1}) served as the original specification but is restricted to a maximum size of $73\times73$ modules (Version 14) and lacks built-in features for handling distortions. Model 2 (see \autoref{fig:qrcode_structure_m2}) is the enhanced and recommended standard in modern applications. It expands the capacity up to Version 40 ($177\times177$ modules) and incorporates structural features that improve scanning reliability \cite{isoiec_isoiec180042015_2015}. Visually, a Model 2 symbol is divided into fixed \textit{Function Patterns} that guide the scanner's camera and an \textit{Encoding Region} that stores the payload, all surrounded by a four-module-wide white border (\textit{Quiet Zone}) that separates the code from surrounding graphics.
 	       
 	       \begin{figure}[htbp]
-	       	\centering
+			\centering
 	       	\begin{minipage}{0.45\textwidth}
 	       		\centering
 	       		\includegraphics[width=1\textwidth]{qrcode_structure_m1.png}
@@ -126,13 +127,14 @@
 	       		\caption{Structure of Standard QR Code (Model 2) Symbol \cite{isoiec_isoiec180042015_2015}}
 	       		\label{fig:qrcode_structure_m2}
 	       	\end{minipage}
-	       \end{figure}
+       		\end{figure}
+	    	\FloatBarrier
 	       
 	       Key function patterns include three identical Position Detection Patterns (\textit{Finder Patterns}) at the upper-left, upper-right, and lower-left corners (each composed of a $7\times7$-module dark outer ring (1 module thick), a $5\times5$-module light middle ring (1 module thick), and a solid $3\times3$-module dark center), which allow a scanner to locate the code and determine its orientation at any angle, isolated from data by one-module-wide light \textit{Separators} along their inner sides. Alternating lines of dark and light modules (\textit{Timing Patterns}) connect the Finder Patterns horizontally and vertically so the scanner can measure module size and grid coordinates. In Version 2 and higher, \textit{Alignment Patterns} provide internal reference points that help scanners realign the sampling grid if the surface is curved or tilted. The encoding region occupies the remaining space and holds the user's message, error-correction backup data, \textit{Format Information} (which specifies the error-correction level and mask pattern), and \textit{Version Information} (in Version 7 and higher). Before final rendering, an XOR \textit{masking pattern} is applied across the encoding region (skipping metadata) to balance the ratio of dark and light modules at roughly 1:1, preventing large solid dark or light patches or false finder-like shapes from confusing optical sensors \cite{isoiec_isoiec180042015_2015}.
 	       
 	       To keep a QR code readable even when part of it is smudged, torn, or altered, the standard relies on \textbf{Reed-Solomon error correction}. Reed-Solomon works like adding structured mathematical parity or "backup clues" to a message so that a scanner can reconstruct missing or altered pieces without needing to re-read the original input. Rather than operating on individual black-and-white pixels, the encoder groups consecutive groups of 8 modules into 8-bit units called \textit{codewords}. Mathematically, each codeword is treated as an element in a finite field, $GF(2^8)$, which ensures that arithmetic operations on 8-bit values remain bounded within fixed 8-bit lengths. Using a standardized generator polynomial over $GF(2^8)$, the encoder computes extra \textit{error-correction codewords} from the data codewords and appends them to the message \cite{downs_mathematics_2021}.
 	       
-	       For larger QR codes, the encoder divides the codewords into multiple independent error-correction blocks and applies \text{block interleaving}---shuffling codewords across blocks before placing them along an upward-and-downward zig-zag column path from the bottom-right corner (see \autoref{fig:qr_encoding_pattern}). Interleaving acts as a safeguard against localized physical damage: if a stain or a brand logo covers a contiguous patch of the QR code, the corrupted modules are spread across several different blocks rather than overwhelming a single block's recovery limit. Depending on the chosen error-correction tier---Level L ($\approx 7\%$), Level M ($\approx 15\%$), Level Q ($\approx 25\%$), or Level H ($\approx 30\%$)---a standard decoder can automatically detect and reverse corrupted codewords up to that tier's mathematical threshold \cite{downs_mathematics_2021}.
+	       For larger QR codes, the encoder divides the codewords into multiple independent error-correction blocks and applies \textit{block interleaving}---shuffling codewords across blocks before placing them along an upward-and-downward zig-zag column path from the bottom-right corner (see \autoref{fig:qr_encoding_pattern}). Interleaving acts as a safeguard against localized physical damage: if a stain or a brand logo covers a contiguous patch of the QR code, the corrupted modules are spread across several different blocks rather than overwhelming a single block's recovery limit. Depending on the chosen error-correction tier---Level L ($\approx 7\%$), Level M ($\approx 15\%$), Level Q ($\approx 25\%$), or Level H ($\approx 30\%$)---a standard decoder can automatically detect and reverse corrupted codewords up to that tier's mathematical threshold \cite{downs_mathematics_2021}.
 	       
 	       \begin{figure}[htbp]
 		       	\centering
@@ -140,6 +142,7 @@
 		       	\caption{Data traversal and codeword placement in a standard QR Code matrix \cite{mohamed_smart_2020}}
 		       	\label{fig:qr_encoding_pattern}
 	       \end{figure}
+	       \FloatBarrier
 	       
 	       However, Reed-Solomon error correction guarantees payload recovery, not visual consistency. While a compliant scanner mathematically corrects altered modules and outputs the exact same destination URL, those modified modules remain visibly present in the QR code image. For pre-decoding visual classifiers that inspect the raw appearance of the QR code before decoding its payload, error-correction-bounded edits create a subtle discrepancy: the symbol payload remains unchanged, yet the visual pattern has been altered.
         
@@ -149,18 +152,24 @@
         	The versatility of QR code workflows also creates attack surfaces beyond standard web redirects. In \textit{QRLJacking}, attackers clone an expirable session-login QR code onto a phishing interface so that a victim who scans it inadvertently hands over an authenticated session on platforms such as messaging or chat applications \cite{blancaflor_impact_2024}. In the \textit{MEDUSA} attack, crafted QR codes target mobile applications with built-in QR readers to open a WebView with manipulated parameters or unauthorized content and invoke privileged handlers, exposing tokens or sensitive data without requiring separate malware installation \cite{han_medusa_2023}.
         	
         	To counter quishing without exposing users or automated systems to a malicious payload by resolving or executing it first, prior research has developed pre-decoding detection methods that analyze QR code images or structural properties directly. Image-based approaches inspect pixel or module matrices directly to classify malicious intent prior to decoding, whereas structural approaches extract protocol and statistical layout attributes to screen codes without payload resolution \cite{akram_qris_2025,akram_alfa_2026,trad_detecting_2025}. However, evaluating pre-decoding detectors primarily on standard-compliant or "clean" QR codes leaves an important blind spot: commercial QR codes frequently incorporate centered logos or visual styling \cite{noauthor_qr_2026,akram_alfa_2026}, and Reed-Solomon error correction permits bounded module changes that keep a code scannable while altering the visual patterns seen by a pre-decoding classifier.
-        
-        \subsection{Pre-Decoding Classification Paradigms and Explainable AI}
-        	To detect quishing without opening potentially malicious URLs, researchers generally evaluate QR codes using either classical machine learning (ML) algorithms or deep learning (DL) computer vision architectures \cite{alaca_cyber_2023, trad_detecting_2025}. Classical ML models---including linear classifiers (\texttt{Logistic Regression}), probabilistic models (\texttt{Gaussian Naive Bayes}), single \texttt{Decision Trees}, and tree ensembles (\texttt{Random Forest}, \texttt{XGBoost}, and \texttt{LightGBM})---treat a flattened QR code grid as a list of individual module coordinates \cite{trad_detecting_2025}. Tree-based ensembles in particular build hierarchical "if-then" rules on specific pixel positions and have demonstrated strong baseline classification on "clean" QR codes \cite{salzberg_c45_1994}. However, because coordinate-based models evaluate isolated pixel positions independently, they lack an inherent understanding of two-dimensional neighborhood shapes \cite{goodfellow_deep_2016}.
+        	
+        \subsection{Machine Learning and Deep Learning Paradigms}
+        	Pre-decoding visual quishing classifiers generally fall into classical machine learning (ML) and deep learning (DL) computer vision models. Classical ML models---including \texttt{Logistic Regression} (linear), \texttt{Gaussian Naive Bayes} (probabilistic), \texttt{Decision Trees}, and tree ensembles like \texttt{Random Forest}, \texttt{XGBoost}, and \texttt{LightGBM}--treat a flattened QR code grid as a list of individual module coordinates \cite{trad_detecting_2025}. Tree-based ensembles in particular build hierarchical "if-then" rules on specific pixel positions \cite{salzberg_c45_1994} and have demonstrated strong baseline classification on "clean" QR codes \cite{trad_detecting_2025}. However, because coordinate-based models evaluate isolated pixel positions independently, they lack an inherent understanding of two-dimensional neighborhood shapes \cite{goodfellow_deep_2016}.
         	
         	Deep learning architectures address this limitation by processing the QR code as a two-dimensional spatial image. Convolutional Neural Networks (CNNs) scan local neighborhoods using sliding filters to detect edges, textures, and local module groupings \cite{goodfellow_deep_2016}. Within this family, \texttt{ResNet-18} uses residual shortcut ("skip") connections that allow gradients and low-level visual features to pass directly across layers, stabilizing optimization and providing a well-established baseline for localized image perturbations \cite{avidan_are_2022,he_deep_2015}. \texttt{MobileNetV2}, designed for mobile and resource-constrained devices where QR scanning routinely occurs, combines lightweight depthwise separable convolutions with inverted residual blocks and linear bottlenecks to filter local spatial patterns efficiently while minimizing information loss \cite{sandler_mobilenetv2_2018}. By contrast, Vision Transformers (\texttt{ViT-Base/16}) divide an image into a grid of fixed $16\times16$ patches and use multi-head self-attention to model global relationships across the entire image simultaneously rather than relying on local convolutional filters \cite{dosovitskiy_image_2020,mauricio_comparing_2023}.
         	
-        	Because complex tree ensembles and deep neural networks rely on thousands of input features or millions of parameters, high predictive accuracy alone cannot show whether a classifier depends on genuine QR encoding portions or is distracted by visual modifications. \texttt{SHAP} (SHapley Additive exPlanations) provides a unified game-theoretic attribution framework that assigns each feature a contribution value indicating how much it pushes a model's prediction toward phishing or benign \cite{lundberg_unified_2017}. Applying SHAP consistently across both classical baselines and deep learning architectures---projected onto a common $69\times69$ QR module grid---enables a direct comparison of which spatial regions drive decisions on clean QR codes and how those feature attributions shift when logos or codeword noise are introduced \cite{salih_perspective_2025}. 
+        \subsection{Explainable AI for Spatial Attribution}
+        	High accuracy alone does not reveal whether a classifier bases its decision on meaningful QR encoding patterns or gets distracted by visual edits. \texttt{SHAP} (SHapley Additive exPlanations) is a game-theoretic explainability method that assigns each input feature a contribution score showing how much it pushes a prediction toward phishing or benign \cite{lundberg_unified_2017}. Computing \texttt{SHAP} across both classical ML and DL models and projecting the attributions onto a its $69\times69$ representation makes it possible to compare where each model focuses on clean QR codes and how that spatial focus shifts when logos or codeword noise are added \cite{salih_perspective_2025}.
+        
+        \subsection{Clean-to-Perturbed Distribution Shift}
+        	When a classifier is trained exclusively on clean QR-code images and later tested on QR codes containing centered logos or error-correction-bounded codeword inversions, it encounters a \textit{distribution shift}. In machine learning, distribution shift occurs when the data encountered during testing differs from the data used during training \cite{quinonero-candela_dataset_2009}. Moreno-Torres et al. (2012) further explain that these differences can occur in several ways, including changes in the input data or in the relationship between the input data and their corresponding labels \cite{moreno-torres_unifying_2012}.
+        	
+        	In this study, distribution shift occurs when QR-code images undergo visual modifications that were not present in the original training data. Although these modifications change the visual appearance of the QR codes, their decoded payloads remain unchanged. So classifiers trained only on "clean" QR codes may encounter unfamiliar visual patterns when making predictions on modified QR codes. This provides an opportunity to examine whether the classifiers can maintain their prediction performance despite changes in the appearance of the input images.
     
     \section{Problem Statement}
-    	Current visual-based quishing detection models are predominantly trained and tested on "clean" QR codes that follow standard encoding and masking without visual modifications. This clean-data assumption presumes that real-world quishing codes appear as unperturbed matrices. However, brand-customized QR codes with centered logos are common in commercial practice \cite{noauthor_qr_2026}, and Reed--Solomon error correction under ISO/IEC 18004 allows bounded codeword-based module changes while preserving decodability. Threat actors can exploit this tolerance through decodable visual perturbations---such as centered logo overlays or module-level codeword modifications---that remain scannable yet alter the visual patterns inspected by pre-decoding classifiers.
+    	Current visual-based quishing detection models are predominantly trained and tested on "clean" QR codes that follow standard encoding without visual modifications. This clean-data assumption presumes that real-world quishing codes appear as unperturbed matrices. However, brand-customized QR codes with centered logos are common in commercial practice \cite{noauthor_qr_2026}, and Reed--Solomon error correction under ISO/IEC 18004 \cite{isoiec_isoiec180042015_2015} allows bounded codeword-based module changes while preserving decodability. Threat actors can exploit this tolerance through decodable visual perturbations (such as centered logo overlays or module-level codeword modifications) that remain scannable yet alter the visual patterns inspected by pre-decoding classifiers. When a model trained only on "clean" QR codes encounters these scannable visual perturbations, it experiences a clean-to-perturbed distribution shift whose impact is not yet well understood across CNNs, ViTs, and the ML baselines.
     	
-        It remains insufficiently understood how deep learning architectures, specifically CNNs and ViTs, behave under these decodable perturbations compared to clean inputs and classical machine learning baselines. Accordingly, this study addresses the research question: \emph{How do decoder-verified visual perturbations (centered logo overlays and codeword-level alterations) within the Version 13-L error-correction QR codes affect the predictive performance, robustness, and SHAP spatial feature attributions of deep learning quishing classifiers?}
+        Accordingly, this study addresses the research question: \emph{How do decoder-verified visual perturbations (centered logo overlays and codeword-level inversions) within Version 13-L QR codes affect the predictive performance, robustness, and SHAP spatial feature attributions of deep learning quishing classifiers compared to clean inputs and the classical machine learning baselines?}
 
     \section{Research Objectives}
     	The primary goal of this research is to evaluate the adversarial robustness of deep learning-based quishing detection models against decoder-verified visual perturbations constrained by the error-correction capacity of Error Correction Level L (approximately 7\% codeword recovery).
@@ -170,7 +179,7 @@
             \item To generate dataset of adversarially perturbed yet digitally decodable QR codes conforming to the existing Version 13 and Error Correction Level L specification under centered logo and codeword noise perturbation conditions.
             \item To evaluate the performance shifts of deep learning models (representative CNN and ViT architectures) when classifying perturbed QR codes versus their clean baseline inputs.
             \item To compare the adversarial robustness of these deep learning architectures against classical machine learning baselines across both perturbation conditions.
-            \item To apply model-appropriate XAI techniques to examine spatial feature attribution and decision shifts under perturbation.
+            \item To apply \texttt{SHAP} explainability to examine spatial feature attribution and decision shifts under perturbation.
         \end{enumerate}
 
     \section{Scope and Delimitations}
@@ -186,7 +195,7 @@
         		\item The study evaluates digital QR codes and does not assess physical scanning performance across cameras, mobile devices, lighting conditions, print media, or viewing angles.
         		\item Classification is performed pre-decoding from visual representations without external URL reputation lookups, payload resolution, or dynamic execution.
         		\item All models are trained strictly on clean training partitions and evaluated on perturbation tests using cross-validation; consequently, findings generalize only to the evaluated Version 13-L QR code data and the two defined perturbations.
-        		\item Explainability analyses are restricted to post-hoc global and clean-prediction-stratified spatial attributions across the 9,987-sample dataset using the selected model-appropriate XAI methods, rather than causal intervention or instance-level interactive explanations.
+        		\item Explainability analyses are restricted to post-hoc global and clean-prediction-stratified spatial attributions across the 9,987-sample dataset using \texttt{SHAP}, rather than causal intervention or instance-level interactive explanations.
         	\end{itemize}
 
         Ethical compliance is maintained by relying exclusively on the pre-existing PhishStorm-derived QR code dataset, with no human subjects, live network probing or URL resolution against external targets, or collection of Personally Identifiable Information (PII).
@@ -226,6 +235,7 @@
     			\label{fig:medusa_attack}
     		\end{minipage}
     	\end{figure}
+    	\FloatBarrier
     	
     	Authentication-focused QR threats also expose gaps in user precautions and backend session design. In a survey of 180 experienced \textsl{QRLogin} users, Zhang et al. (2025) found that 39.44\% used QR-based login almost daily across sensitive domains (such as social, financial, and government services), yet 41.67\% only occasionally or never took precautions against QR code exposure (such as shoulder surfing or photo capture), while only 7.22\% correctly identified the information encoded in a \textsl{QRLogin} code and only 15.00\% correctly recognized leakage risks. Evaluating 109 testable unique \textsl{QRLogin} implementations in the wild, it was further found that 47 websites (43\%) exhibited at least one of six design or implementation flaws---including unbound \texttt{SessionId}, reusable, predictable, or controllable \texttt{QrId}, vulnerable identity verification, and unintentional privacy leakage---allowing attacks such as authorization hijacking, double login, brute-force login, universal account takeover, and privacy abuse. The study concluded that inconsistent \textsl{QRLogin} implementations and user misconceptions create account-takeover and privacy risks, motivating standardized design practices, developer auditing tools such as \textsl{QRLChecker}, and stricter server-side session and token binding \cite{zhang_demystifying_2025}.
     	
@@ -243,6 +253,7 @@
     		\caption{Proposed quishing detection methodology and feature engineering by Nejati et al. \cite{nejati_cic-trap4phish_2026}}
     		\label{fig:nejati}
     	\end{figure}
+    	\FloatBarrier
     	
     	These image-based detection studies demonstrate that pixel features and deep visual representations can filter QR codes without resolving embedded URLs, yet high structural similarity and sensitivity to pixel-level tampering remain open challenges. Evaluating how models behave when clean QR matrices undergo scannable visual modifications, and inspecting which spatial regions drive their predictions, is therefore necessary to establish pre-decoding reliability.
          
@@ -255,6 +266,7 @@
     		\caption{High-level architecture of the QRïS framework \cite{akram_qris_2025}}
     		\label{fig:akram_qris_framweork}
     	\end{figure}
+    	\FloatBarrier
     
         Structural-feature approaches evaluate a QR code through its protocol layout and module statistics (e.g., version, error-correction setting, masking pattern, and spatial module distribution) rather than raw pixel intensities or resolved URLs. Although this representation improves interpretability and reduces inference overhead on mobile devices, it remains sensitive to blur, heavy distortion, or brand styling with logos and custom shapes that alter module grids. This limitation further motivates evaluating pre-decoding models under scannable perturbations and inspecting their spatial focus.
     
@@ -267,6 +279,7 @@
 	    	\caption{Examples from ImageNet-A demonstrating classifier failure modes, where black text indicates the ground-truth class and red text indicates a \texttt{ResNet-50} prediction \cite{hendrycks_natural_2019}.}
 	    	\label{fig:hendrycks}
 	    \end{figure}
+	    \FloatBarrier
 	    
 	    Similarly, Zhao et al. (2017) noted that traditional gradient-based attacks---such as the Fast Gradient Sign Method (FGSM)---often add unnatural and static-like noise to raw inputs that is hard to interpret and struggles with discrete text (see \autoref{fig:zhao}). To produce realistic and human-legible adversarial examples, they mapped data into a smooth, continuous compressed representation (a "latent space") and used generative models---a Wasserstein GAN with an inverter for images and an adversarially regularized autoencoder for text---to decode perturbed latent codes back into realistic images or sentences. Testing this approach on image classification (MNIST and LSUN), textual entailment, and machine translation showed that it generated domain-appropriate test cases capable of fooling black-box models, including non-differentiable classifiers such as Random Forests. More accurate models generally required larger shifts in the latent representation before their predictions changed, suggesting that natural adversaries can evaluate black-box model robustness without relying on synthetic input noise \cite{zhao_generating_2017}.
 	    
@@ -276,6 +289,7 @@
 	    	\caption{Comparison of FGSM perturbations and natural adversarial examples from Zhao et al. \cite{zhao_generating_2017}: given an input instance (a), FGSM adds small static-like perturbations in (b) that flip the prediction to "2," whereas the generative framework produces semantically meaningful stroke changes in (d) and (e).}
 	    	\label{fig:zhao}
 	    \end{figure}
+	    \FloatBarrier
 	    
 	    Addressing visually customized or "fancy" QR codes that incorporate logos, colors, or non-standard styling, Akram et al. (2026) proposed ALFA (Anti-phishing Layer for Fancy QR code Attacks), which converts a QR image into a binary grid, applies FAST (Finder, Alignment, Separators, and Timing patterns) recovery to fix mislabeled modules in fixed structural regions, extracts 24 structural (protocol-level and statistical) features, and classifies legitimacy via a pre-trained \texttt{XGBoost} model without reading the payload (see \autoref{fig:alfa_workflow}). Across 100 synthetic fancy QR codes, ALFA reported a low false negative rate (approximately 0.06\%), showed that FAST improved legitimate predictions from 15 to 22 out of 50 samples, and was further demonstrated as a prototype mobile application for commercial scanner comparisons. The study concluded that structural analysis without inspecting the payload offers a lightweight and privacy-preserving defense for fancy QR codes, while noting practical challenges in module brightness cutoffs, automated QR detection/cropping, and false positives \cite{akram_alfa_2026}. Building on this, testing visual classifiers under realistic, decoder-verified edits---such as centered logos and bounded codeword changes---is necessary before relying on pre-decoding defenses in practice.
 	    
@@ -285,6 +299,7 @@
 	    	\caption{Proposed ALFA methodology in six steps \cite{akram_alfa_2026}.}
 	    	\label{fig:alfa_workflow}
 	    \end{figure}
+	    \FloatBarrier
 	    
 	    Comparing ViTs against Big Transfer (BiT) residual CNN baselines on datasets containing spurious correlations (such as Waterbirds, CelebA, and ColorMNIST), Ghosal and Li (2024) found that ViT models pre-trained on large-scale data (ImageNet-21k) achieved higher worst-group accuracy, stronger prediction consistency when background or color features changed, and better out-of-distribution detection than comparable BiT models (see \autoref{fig:ghosal_visualization}). Their advantage came from global self-attention across image patches and stronger generalization from minority counterexamples where shortcut correlations do not hold. Conversely, when pre-trained on smaller data (ImageNet-1k, using DeiT models) or when minority samples were scarce, transformer models suffered sharp drops on underrepresented groups and were more prone to overfitting spurious associations, while restricting attention to local neighborhoods during inference lowered robustness. Using Attention Rollout to visualize patch interactions, the study concluded that global attention and large-scale pre-training strongly shape whether ViT models focus on essential target cues or rely on spurious correlations \cite{ghosal_are_2024}.
 	    
@@ -294,6 +309,7 @@
 	    	\caption{Visualization of the top $N$ patches receiving the highest attention (marked in red) \cite{ghosal_are_2024}.}
 	    	\label{fig:ghosal_visualization}
 	    \end{figure}
+	    \FloatBarrier
 	    
 	    Broader literature comparing CNNs and ViTs also shows trade-offs shaped by dataset size, scalability, robustness, and task characteristics. Reviewing 17 image classification studies across varied domains, Maurício et al. (2023) noted that while CNNs benefit from established architectures, local feature extraction, and mature optimization tools, they can be sensitive to noise, perturbations, or shift-invariance limitations and may struggle to capture long-range contextual dependencies. By contrast, ViTs use multi-head self-attention over 2D image patches to capture global contextual information and long-range dependencies---though generalization performance, scalability, and computational efficiency still depend on dataset size, pre-trained weights, architecture variants, and training conditions. The study concluded that neither architecture is universally superior across all image classification settings and called for further research across diverse real-world datasets, adversarial robustness scenarios, and explainability methods \cite{mauricio_comparing_2023}.
 	    
@@ -305,6 +321,7 @@
 	    	\caption{Images with patch-wise perturbations (top) and their corresponding attention maps (bottom). Self-attention in ViT ignores naturally corrupted patches to maintain correct predictions in (b), whereas adversarial patches hijack attention in (c), causing misclassifications \cite{avidan_are_2022}.}
 	    	\label{fig:gu_perturbation}
 	    \end{figure}
+	    \FloatBarrier
 	    
 	    Together, these adversarial and architectural studies indicate that CNNs and ViTs respond differently to localized occlusions versus distributed perturbations. Whereas local convolutional filters and global patch self-attention confer distinct inductive biases, either mechanism can shift focus toward visual modifications even when underlying task semantics remain unchanged. Because commercial QR codes routinely embed centered logos and Reed--Solomon error correction tolerates bounded codeword inversions while preserving scannability, benchmarking classical, convolutional, and transformer classifiers alongside spatial attribution maps directly evaluates pre-decoding resilience.
 
@@ -312,7 +329,7 @@
         Although pre-decoding visual and structural classifiers have been investigated for quishing detection, important gaps remain:
         \begin{enumerate}
         	\item Existing visual and structural quishing detectors are largely trained and evaluated on "clean" QR codes. In real-world usage, QR codes frequently incorporate centered logos or experience module-level noise while remaining scannable under Reed--Solomon error correction (ISO/IEC 18004). How fine-tuned deep learning architectures degrade when transitioning from clean Version 13 inputs to decoder-verified logo and codeword-perturbed counterparts remains unquantified.
-        	\item Prior literature shows mixed conclusions on pure visual-based detection---ranging from strong tree-based discrimination on Version 13 matrices to more moderate CNN performance when benign and malicious codes share overlapping visual/structural textures. Comparing classical baselines against residual CNNs (\texttt{ResNet-18}), mobile inverted-residual CNNs (\texttt{MobileNetV2}), and Vision Transformers (\texttt{ViT-Base/16}) helps clarify how different models handle clean-to-perturbed shifts.
+        	\item Prior literature shows mixed conclusions on pure visual-based detection---ranging from strong tree-based discrimination on Version 13 matrices to more moderate CNN performance when benign and malicious codes share overlapping visual/structural textures. Comparing classical machine learning baselines against residual CNNs (\texttt{ResNet-18}), mobile inverted-residual CNNs (\texttt{MobileNetV2}), and Vision Transformers (\texttt{ViT-Base/16}) helps clarify how different models handle clean-to-perturbed shifts.
         	\item High predictive accuracy alone does not show whether a model relies stably on the encoding region or shifts focus toward perturbed modules. Using \texttt{SHAP} across both ML baselines and DL architectures would be able to link robustness outcomes with internal attribution shifts.
         \end{enumerate}
 
@@ -320,10 +337,11 @@
     In accordance with the research objectives, the study framework is built on a synthesis of reused, modified, and novel components. These components are categorized and integrated to evaluate the robustness of the identified deep learning models against adversarial perturbations in quishing.
     
    \section{Reused Components}
+   The study builds on three established components from prior research and standard tooling:
    	\begin{itemize}
         \item \textit{Clean QR Code Dataset}: Sourced from the dataset ($N=9,987$; 5,005 benign and 4,982 phishing) of Version 13 ($69\times69$) QR codes generated by Trad and Chehab (2025) \cite{trad_detecting_2025}. The binary matrices ($0$ for dark, $1$ for light) are converted to 8-bit grayscale, upscaled by a factor of 10 via nearest-neighbor interpolation (\texttt{cv2.INTER\_NEAREST}), and padded with a 4-module white quiet zone (\texttt{cv2.copyMakeBorder}) prior to decoding (see \autoref{fig:decoding}).
-        \item \textit{Baseline Machine Learning Configurations}: Adopts the model families and hyperparameter configurations established by Trad and Chehab (2025) \cite{trad_detecting_2025} for Logistic Regression, Decision Tree, Random Forest, Gaussian Naive Bayes, XGBoost, and LightGBM---trained on clean folds in a 10-fold stratified cross-validation protocol.
-        \item \textit{Pre-Trained Deep Learning}: The CNNs (\texttt{ResNet-18} and \texttt{MobileNetV2}) and ViT (\texttt{ViT-Base/16}) are initialized with ImageNet-pretrained weights and then fine-tuned with optimized hyperparameters.
+        \item \textit{Baseline Machine Learning Configurations}: Adopts the six machine learning baselines established by Trad and Chehab (2025) \cite{trad_detecting_2025} for \texttt{Decision Tree}, \texttt{Gaussian Naive Bayes}, \texttt{LightGBM}, \texttt{Logistic Regression}, \texttt{Random Forest}, and \texttt{XGBoost} trained on clean folds in a 10-fold stratified cross-validation.
+        \item \textit{Pre-Trained Deep Learning}: \texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16} with ImageNet-pretrained weights and fine-tunes them with tuned hyperparameters on the clean data.
     \end{itemize}
     \begin{figure}[htbp]
     	\centering
@@ -331,8 +349,10 @@
     	\caption{Pipeline for dataset decoding}
     	\label{fig:decoding}
     \end{figure}
+    \FloatBarrier
     
     \section{Modified Components}
+    Three existing concepts and standards are adapted to fit QR code error correction and model spatial attribution:
     \begin{itemize}
         \item \textit{Natural Adversarial Perturbation Concept} \cite{zhao_generating_2017}: Adapts the concept of "natural" adversarial examples (semantically meaningful modifications rather than imperceptible gradient noise) to QR codes via centered brand logos and codeword-level module inversions that preserve payload decodability.
 	\item \textit{ISO/IEC 18004 Version 13-L Error-Correction Bound}: Grounds error-perturbation budgets in the Version 13-L specification (ISO/IEC 18004, Tables 1, 7, and 9; Sections 7.5--7.6) \cite{isoiec_isoiec180042015_2015}:
@@ -350,35 +370,25 @@
 		(for perturbations restricted to the 428 data codewords / 3,424 data modules, at most 52 data codewords (and up to 416 data modules)---can be modified while preserving decodability).
 		\item Every perturbed matrix is verified with the decoder to confirm payload recovery.
 	\end{itemize}
-        \item \textit{XAI Mapping}: Applies \texttt{SHAP} across every evaluated model family---using \texttt{TreeExplainer} for tree-based models, \texttt{LinearExplainer} for \texttt{Logistic Regression}, exact closed-form log-odds \texttt{SHAP} for \texttt{Gaussian Naive Bayes}, and \texttt{GradientExplainer} for \texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}---and projects all feature attributions onto a common $69\times69$ Version 13 grid.
+        \item \textit{XAI Mapping}: Applies \texttt{SHAP} across every evaluated model (using \texttt{TreeExplainer} for tree-based models, \texttt{LinearExplainer} for \texttt{Logistic Regression}, exact closed-form log-odds \texttt{SHAP} for \texttt{Gaussian Naive Bayes}, and \texttt{GradientExplainer} for \texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}) and projects all feature attributions onto a $69\times69$ Version 13 grid (aggregating channel contributions from $224\times224\times 3$ deep learning inputs) so all nine models can be compared on one common layout.
     \end{itemize}
     
     \section{Novel Components}
+    The study's own contributions center on two components:
     \begin{itemize}
-        \item \textit{Adversarial Generation Algorithm}: A pipeline that injects payload-preserving Centered Logo (iterative aspect-ratio-preserving downscaling from $55\times55$) and Codeword Noise (52 codewords / 416 modules inverted across four Reed--Solomon blocks) test sets verified via the decoder.
-        \item \textit{Robustness \& Attribution Shift Evaluation}: Comparative measurement of how these bounded perturbations changes classification performance, paired with $\text{Perturbed} - \text{Clean}$ spatial attribution shift analysis.
+        \item \textit{Decoder-Verified \& Error-Correction-Bounded Perturbation Pipeline}: There have been no prior pre-decoding quishing classifier studies exploring QR code perturbations that ensures its decodability. As such, the proposed generation pipeline enforces payload preservation on every sample via digital decoding under two perturbations: (a) a Centered Logo Perturbation (\texttt{LOGO}) starting at a $55\times55$-module bounding box (maximizing interior coverage without touching the $7\times7$ corner finder patterns) and shrinking iteratively while preserving aspect ratio until exact payload recovery succeeds, and (b) a Codeword Noise Perturbation (\texttt{NOISE}) that traverses the 4,256 unmasked encoding-region modules along the standard two-column path, partitions the resulting 532 codewords round-robin across the four interleaved Reed-Solomon blocks, and inverts all 8 modules of 13 sampled codewords per block (52 codewords / 416 modules total). Guaranteeing 100\% decodability ensures that any classification degradation stems purely from visual distribution shift rather than unreadable inputs.
+        \item \textit{Robustness \& Attribution Shift Evaluation}: Measures clean-to-perturbed accuracy drop, accuracy retention, and paired statistical tests alongside spatial attribution shift maps---both global and stratified by clean prediction ($\hat{y}_{\text{clean}}$)---across ML baselines and DL models on a single $69\times69$ grid to link accuracy changes with where model attention shifts.
     \end{itemize}
     
     \section{Framework Synthesis and Workflow}
     The reused, modified, and novel components are integrated into a structured workflow spanning preliminary dataset verification and a four-phase pipeline (see \autoref{fig:diagram}):
     \begin{enumerate}
-    	\item \textbf{Preliminary Checks}: The serialized Version 13 ($69\times69$) dataset ($N = 9,987$: 5,005 benign and 4,982 phishing) is deserialized, padded with a four-module quiet zone, upscaled via OpenCV, and verified through digital decoding (\texttt{zxingcpp}) to confirm baseline decodability and class counts.
-    	\item \textbf{Phase 1 (Foundation)}: Using a fixed 10-fold stratified cross-validation split (\texttt{seed=42}), six classical machine learning baselines (\texttt{Logistic Regression}, \texttt{Decision Tree}, \texttt{Random Forest}, \texttt{LightGBM}, \texttt{XGBoost}, and \texttt{Gaussian Naive Bayes}) and three Optuna-tuned deep learning architectures (\texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}) are trained on clean training folds to establish clean baseline performance.
-    	\item \textbf{Phase 2 (Adversarial Generation Loop)}: Clean QR matrices undergo either \emph{Centered Logo} injection (starting within a $55\times55$ bounding box and scaling down aspect-ratio-preservingly upon decoder failure) or \emph{Codeword Noise} perturbation (52 codewords / 416 modules inverted at 13 codewords per Reed--Solomon block), with every perturbed matrix verified via digital decoding to form the final perturbed test sets (\texttt{LOGO} and \texttt{NOISE}).
-    	\item \textbf{Phase 3 (Robustness and Transparency Implementation)}: Clean and perturbed predictions are evaluated for adversarial robustness and paired with SHAP spatial attribution maps across all nine models (\texttt{TreeExplainer} for tree models, \texttt{LinearExplainer} for \texttt{Logistic Regression}, closed-form independent-feature \texttt{SHAP} for \texttt{Gaussian Naive Bayes}, and \texttt{GradientExplainer} for \texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}), projected onto the $69\times69$ grid to analyze clean-versus-perturbed and $\hat{y}_{\text{clean}}$ attribution shifts.
-    	\item \textbf{Phase 4 (Metrics Comparison and Analysis)}: Classification metrics (Accuracy, Precision, Recall, F1-Score, and ROC-AUC), drop/retention rates, and paired statistical tests (Wilcoxon signed-rank and McNemar's tests) are compared across models and perturbations to synthesize robustness and spatial attribution findings.
+    	\item \textbf{Preliminary Checks}: The serialized Version 13 ($69\times69$) dataset ($N = 9,987$: 5,005 benign and 4,982 phishing) are deserialized, padded with a four-module quiet zone, upscaled via OpenCV, and verified through digital decoding with \texttt{zxingcpp} to confirm baseline readability and class counts.
+    	\item \textbf{Phase 1 (Foundation)}: Using the 10-fold stratified split (\texttt{seed=42}), the six ML baselines and three Optuna-tuned DL models are trained strictly on clean training folds to establish clean baseline performance.
+    	\item \textbf{Phase 2 (Adversarial Generation Loop)}: Clean QR codes are modified into centered logo perturbation test samples (starting at $55\times55$ and scaling down while keeping aspect ratio if decoding fails) or codeword noise perturbation test samples (52 codewords / 416 modules flipped at 13 per Reed-Solomon block), with every sample verified through digital decoding.
+    	\item \textbf{Phase 3 (Robustness and Transparency Implementation)}: Predictions on clean and perturbed sets are evaluated for robustness and paired with $69\times69$ \texttt{SHAP} attribution maps across all nine models (\texttt{TreeExplainer}, \texttt{LinearExplainer}, closed-form \texttt{Gaussian Naive Bayes} \texttt{SHAP}, and \texttt{GradientExplainer} for the DL models).
+    	\item \textbf{Phase 4 (Metrics Comparison and Analysis)}: Accuracy, Precision, Recall, F1-Score, ROC-AUC, accuracy drop and retention, and paired Wilcoxon signed-rank and McNemar tests are compared across models and perturbations alongside the \texttt{SHAP} findings.
     \end{enumerate}
-   	
-   	\iffalse
-	    \section{Framework Synthesis and Workflow}
-	    The framework integrates these components into a four-stage workflow (see \autoref{fig:diagram}):
-	    \begin{enumerate}
-	    	\item \textbf{Data Preparation \& Perturbation Generation}: The 9,987 clean Version 13 matrices are processed through the Centered Logo and Codeword Noise pipelines and verified via the decoder so that every perturbed matrix preserves its original payload.
-	    	\item \textbf{10-Fold Stratified Training \& Out-of-Fold Evaluation}: Using identical 10-fold stratified splits (seed=42), the six classical baselines (on flattened 4,761-feature vectors) and three Optuna-tuned deep learning architectures (on $224\times224$ upscaled grids) are trained strictly on clean training folds and evaluated on matched clean and perturbed test folds.
-	    	\item \textbf{Robustness Metrics \& Statistical Significance}: Predictive metrics (Accuracy, F1, ROC-AUC), drop/retention rates, and paired statistical tests (Wilcoxon signed-rank and McNemar's test) quantify clean-to-perturbed degradation within and across models.
-	    	\item \textbf{Spatial Attribution \& Shift Analysis}: Model-appropriate XAI maps (SHAP, Grad-CAM, and Attention Rollout) are projected onto the $69\times69$ Version 13 template across clean, perturbed, and Perturbed - Clean shift views to link predictive stability with internal spatial focus. 
-	    \end{enumerate}
-   \fi
     \begin{figure}[htbp]
             \centering
             \includegraphics[width=\columnwidth]{diagram.png}
@@ -413,10 +423,9 @@
 				\State \Return $Q$
 			\end{algorithmic}
 		\end{algorithm}
+		\FloatBarrier
 		
-		Those 532 codewords are then assigned round-robin (i mod 4) into four buckets representing the four Reed-Solomon blocks (0 through 3), and for each sample i (seeded with 42 + i), 13 codewords per block are sampled without replacement—giving 52 codewords total. Crucially, all 8 modules belonging to each of the 52 selected codewords are inverted (v\_max - value, flipping dark 0 to light 1 or light 1 to dark 0), resulting in a constant 416 inverted modules ($52 \times 8$) per QR code.
-		
-		The \texttt{NOISE} perturbation (see \autoref{alg:noise-perturbation}) works at the codeword level so the edit aligns with how QR codes store data. First, it extracts the encoding region codewords ($\Call{ExtractCodewords}{Q,8}$)---walking the remaining 4,256 unmasked coordinates along the standard two-column upward/downward QR traversal path and groups every 8 consecutive modules into an 8-bit codeword (yielding 532 codewords)---marking fixed structural and metadata areas (finder/separator zones, timing lines, alignment centers, and format/version regions) as non-mutable so the scanner can still locate and read the grid. The 532 codewords are then assigned round-robin ($i mod 4$) into four buckets representing the four Reed-Solomon blocks (0 through 3), and for each sample $i$ (seeded with $42 + i$), 13 codewords per block are sampled without replacement---giving 52 codewords total.  All 8 modules belonging to each of the 52 selected codewords are inverted (flipping dark (0) to light (1) or light (1) to dark (0)), resulting in a constant 416 inverted modules ($52 \times 8$) per QR code.
+		The \texttt{NOISE} perturbation (see \autoref{alg:noise-perturbation}) works at the codeword level so the edit aligns with how QR codes store data. First, it extracts the encoding region codewords ($\Call{ExtractCodewords}{Q,8}$)---walking the remaining 4,256 unmasked coordinates along the standard two-column upward/downward QR traversal path and groups every 8 consecutive modules into an 8-bit codeword (yielding 532 codewords)---marking fixed structural and metadata areas (finder/separator zones, timing lines, alignment centers, and format/version regions) as non-mutable so the scanner can still locate and read the grid. The 532 codewords are then assigned round-robin ($i \bmod 4$) into four buckets representing the four Reed--Solomon blocks (0 through 3), and for each sample $i$ (seeded with $42 + i$), 13 codewords per block are sampled without replacement---giving 52 codewords total. All 8 modules belonging to each of the 52 selected codewords are inverted (flipping dark (0) to light (1) or light (1) to dark (0)), resulting in a constant 416 inverted modules ($52 \times 8$) per QR code.
 		
 		\begin{algorithm}[htbp]
 			\caption{Codeword Noise Perturbation}
@@ -436,6 +445,7 @@
 				\State \Return $\tilde{Q}$
 			\end{algorithmic}
 		\end{algorithm}
+		\FloatBarrier
 		
 	\subsection{Perturbation Budget and ECC Scope}
 		Under ISO/IEC 18004 \cite{isoiec_isoiec180042015_2015} (Tables 1, 7, and 9; summarized in \autoref{tab:v13l_specs}), a Version 13 QR Code symbol ($69\times69=4,761$ modules) comprises $B = 438$ function pattern modules, $C = 67$ format and version information modules, 0 remainder bits, and $D = 4,256$ data modules in the encoding region, corresponding to 532 8-bit codewords (428 data codewords, 3,424 data bits, and 104 error correction codewords under error correction level L, with $p = 0$ and 4 blocks of $(c, k, r) = (133, 107, 13)$). Per Section 7.5.1, the number of erasures and errors correctable is $e + 2t \le d - p$, where e is the number of erasures, $t$ is the number of errors, $d$ is the number of error correction codewords, and $p$ is the number of misdecode protection codewords. Simply, an erasure ($e$) is a damaged module whose position is already known, whereas an error ($t$) is an altered module whose location is unknown to the decoder and must be both located and corrected. Grouping codewords into four interleaved blocks spreads edits across independent error-correcting groups so a localized change does not concentrate all damage inside one block. With $e = 0$, $p = 0$, and $r = 13$ error correction codewords per block, up to 13 codeword errors per block (52 codewords across the 4 blocks) are within the error correction capacity.
@@ -464,6 +474,7 @@
 				\bottomrule
 			\end{tabularx}
 		\end{table}
+		\FloatBarrier
 		
 		Applying the Reed--Solomon bound $e + 2t \le d - p$ under pure substitution errors ($e=0$) confirms a capacity of $r = 13$ error codewords per block, establishing a strict symbol-level ceiling of 52 erroneous codewords ($4\times13$) and a module-level perturbation envelope of 52 to 416 modules (1 to 8 modules per affected codeword). Because practical decodability depends on how modified modules align with codeword boundaries and distribute across the 4 interleaved blocks, all generated QR codes are validated using the decoder to ensure every test sample remains decoder-verified.
 
@@ -471,7 +482,7 @@
 	All training and evaluation experiments are executed on an NVIDIA GeForce RTX 4070 Ti GPU (12 GB VRAM; see Appendix \ref{app:pipeline_artifacts}). Cross-validation splits, validation partitions, Optuna trials, and model training use a fixed random seed ($seed = 42$). To prevent leakage (models never practice on perturbed versions of the test QR codes) between clean and perturbed variants of the same underlying QR code, all robustness experiments use a 10-fold stratified cross-validation scheme (\texttt{StratifiedKFold}, shuffled with a random seed). In each fold, models are trained strictly on the clean training partition and evaluated on both the clean test partition and the corresponding perturbed test partition so that perturbed visual counterparts never appear during training. For DL models, each fold's training split is further partitioned using a 15\% stratified validation split to track validation loss and apply early stopping.
 
 \section{ML Baselines}
-	To establish a baseline for QR code classification under perturbation, six classical machine learning algorithms were evaluated: \texttt{Decision Tree}, \texttt{Gaussian Naive Bayes}, \texttt{LightGBM}, \texttt{Logistic Regression}, \texttt{Random Forest}, and \texttt{XGBoost}. These models represent linear, tree-based, probabilistic, and gradient-boosting paradigms derived from Trad and Chehab (2025). This study adopts the hyperparameter configurations established by Trad and Chehab (2025), as summarized in \autoref{tab:ml_hyperparams} \cite{trad_detecting_2025}. The input features consist of flattened $69\times69$ pixel matrices, forming a one-dimensional feature vector of length $4,761$ per sample. Each algorithm is trained from scratch on the clean training partition of each fold and evaluated on both clean and perturbed out-of-fold test sets. Comparing these models against spatial deep networks helps separate coordinate-level decision boundaries from multi-scale 2D spatial representations.
+	The six machine learning algorithms (\texttt{Decision Tree}, \texttt{Gaussian Naive Bayes}, \texttt{LightGBM}, \texttt{Logistic Regression}, \texttt{Random Forest}, and \texttt{XGBoost}) are evaluated as baselines representing linear, tree-based, probabilistic, and gradient-boosting approaches. They were chosen because they align with Trad and Chehab (2025) and provide the baselines trained on the flattened $69\times69$ grid (a 4,761-element vector per QR code), making it easier to separate them from two-dimensional spatial learning. Each model uses the fixed configurations from Trad and Chehab (2025) trained from scratch on each clean training fold \cite{trad_detecting_2025}.
 
 	\begin{table}[htbp]
 		\centering
@@ -488,6 +499,7 @@
 			LightGBM & Learning Rate = 0.1, Estimators = 200 \\ \bottomrule
 		\end{tabular}
 	\end{table}
+	\FloatBarrier
 
 \section{DL Architecture Fine-Tuning}
 \label{sec:dl_finetuning}
@@ -525,10 +537,11 @@
 			\bottomrule
 		\end{tabular*}
 	\end{table}
+	\FloatBarrier
 	
 	However, there is no mathematical guarantee that Optuna found the single globally optimal hyperparameter combination across the entire search space. First, hyperparameter optimization over continuous ranges (such as learning rate and weight decay) and discrete choices (batch size, dropout, drop-path) is a non-convex black-box search problem with no closed-form global optimum. Second, the search was capped at 100 trials per model on a single split's clean training/validation partition, and \texttt{MedianPruner} stopped unpromising trials early based on intermediate validation loss---meaning a configuration that started slowly or had a lucky/unlucky validation split could be pruned or never sampled. Accordingly, the Optuna-selected parameters should be presented as well-validated and reproducible high-performing configurations found within a fixed compute budget on clean validation loss, rather than proven global optima.
 	
-	As shown in the diagnostic loss curves in Appendix \ref{app:dl_diagnostics}, validation loss does not decrease monotonically alongside training loss; instead, it reaches an early minimum before leveling off or rising while training loss continues to fall. This divergence reflects progressive overfitting to the clean training subset in later epochs rather than a breakdown of the hyperparameter search itself.
+	As shown in the diagnostic loss curves in Appendix \ref{app:dl_diagnostics}, validation loss dips to an early minimum and then flattens or climbs while training loss keeps falling, reflecting gradual overfitting to the clean training folds without data augmentation. Each fold restores the checkpoint with the lowest validation loss before testing, and future work can keep validation loss closer to training loss through QR-valid data augmentation, stronger regularization, learning-rate scheduling, and joint training on clean and perturbed samples.
 
 \section{SHAP Spatial Attribution Application}
 	To inspect how all nine classifiers allocate spatial importance across clean versus perturbed inputs, \texttt{SHAP} are computed across every model family and projected onto a $69\times69$ Version 13 module grid over a structural template showing finder, timing, and alignment patterns. A positive SHAP value pushes a prediction toward phishing (class $1$), a negative SHAP value pushes a prediction toward benign (class $0$), and taking the mean absolute SHAP value (Mean |SHAP|) measures how strongly each module position influences the model regardless of direction.
@@ -537,32 +550,38 @@
 	
 	For the deep learning architectures (\texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}), \texttt{SHAP} attributions are computed on the $224\times224\times3$ upscaled inputs relative to a clean background reference baseline using model-compatible PyTorch \texttt{SHAP} explainers (\texttt{GradientExplainer} for the CNNs and \texttt{ViT-Base/16}). Because each deep learning attribution map is originally produced over the $224\times224$ input grid (and across three duplicated channels), channel contributions are aggregated and mapped back to the native $69\times69$ QR module grid so all nine models can be on the same layout. 
 	
-	Across all nine models, global clean maps, global perturbed maps, and Perturbed - Clean shift maps, further stratified by each model's clean prediction $\hat{y}_{\text{clean}}$) are examined to determine whether \texttt{LOGO} or \texttt{NOISE} suppress intact encoding cues or hijack feature attribution toward perturbed modules.
+	Across all nine models, global clean maps, global perturbed maps, and Perturbed - Clean shift maps (further stratified by each model's clean prediction $\hat{y}_{\text{clean}}$) are examined to determine whether \texttt{LOGO} or \texttt{NOISE} suppress intact encoding cues or hijack feature attribution toward perturbed modules.
 
 \section{Evaluation}
-	All classical baselines and fine-tuned deep learning models are evaluated on identical $10$-fold stratified splits under a random seed (42), trained on clean samples and tested on both clean and perturbed counterparts. Predictive performance is measured using Accuracy, Precision, Recall, F1-Score, and ROC-AUC, while adversarial robustness is quantified through absolute Accuracy Drop and Accuracy Retention.
+	Every model is evaluated across the same 10-fold stratified splits ($seed = 42$), trained on clean data and tested on clean, \texttt{LOGO}, and \texttt{NOISE} sets. Let $TP$ be true positives (phishing predicted as phishing), $TN$ be true negatives (benign predicted as benign), $FP$ be false positives (benign wrongly flagged as phishing), and $FN$ be false negatives (phishing missed as benign) over a partition of size $N = TP + TN + FP + FN$. 
 	
-	Let $TP$, $TN$, $FP$, and $FN$ denote true positives (phishing QR codes predicted as phishing), true negatives (benign QR codes predicted as benign), false positives (benign QR codes predicted as phishing), and false negatives (phishing QR codes predicted as benign), respectively, over an evaluation partition of size $N = TP + TN + FP + FN$. Standard threshold-based classification metrics are formally defined as:
+	\textbf{Accuracy} measures the overall fraction of correct predictions:
 	\begin{equation}
 		\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
 		\label{eq:accuracy}
 	\end{equation}
+	
+	\textbf{Precision} measures how often a QR code flagged as phishing actually is phishing (so lower precision means more false alarms on safe codes):
 	\begin{equation}
 		\text{Precision} = \frac{TP}{TP + FP}
 		\label{eq:precision}
 	\end{equation}
+	
+	\textbf{Recall} measures the share of actual phishing QR codes the model catches:
 	\begin{equation}
 		\text{Recall} = \frac{TP}{TP + FN}
 		\label{eq:recall}
 	\end{equation}
+	
+	\textbf{F1-Score} combines Precision and Recall into a single harmonic balance:
 	\begin{equation}
 		\text{F1-Score} = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}} = \frac{2TP}{2TP + FP + FN}
 		\label{eq:f1-score}
 	\end{equation}
 	
-	For threshold-independent ranking evaluation, $\text{ROC-AUC}$ denotes the area under the Receiver Operating Characteristic curve---which plots the True Positive Rate ($\text{TPR} = \frac{TP}{TP + FN}$) against the False Positive Rate ($\text{FPR} = \frac{FP}{FP + TN}$) across decision thresholds---representing the probability that a randomly selected phishing sample is assigned a higher predicted score than a randomly selected benign sample.
+	ROC-AUC (Area Under the Receiver Operating Characteristic curve) plots True Positive Rate ($\text{TPR} = \frac{TP}{TP + FN}$) against False Positive Rate ($\text{FPR} = \frac{FP}{FP + TN}$) across thresholds, reflecting how well the model ranks phishing above benign overall (1.0000 is ideal; 0.5000 is random guessing).
 	
-	To measure robustness under clean-to-perturbed distribution shifts, let $\text{Accuracy}_{\text{clean}}$ and $\text{Accuracy}_{\text{perturbed}}$ denote a model's accuracy on clean and perturbed test inputs, respectively (computed from unrounded 10-fold mean values prior to rounding). Adversarial robustness is formally quantified by:
+	To measure robustness from clean to perturbed test sets using unrounded 10-fold mean accuracies before rounding, Accuracy Drop and Accuracy Retention (\%) are computed as:
 	\begin{equation}
 		\text{Accuracy Drop} = \text{Accuracy}_{\text{clean}} - \text{Accuracy}_{\text{perturbed}}
 		\label{eq:accuracy-drop}
@@ -611,7 +630,7 @@
 			\end{tabular}
 		\end{table}
 		
-		\item \textbf{Codeword Noise Perturbation}: Targets encoding-region modules organized into 8-bit codewords across Reed--Solomon blocks, and inverts a fixed budget of 52 codewords (13 per block; 416 modules total) per sample under decoder verification. From the ISO/IEC 18004 for Version 13-L (532 total codewords; 428 data and 104 error correction codewords with $p = 0$), 52 codewords corresponds to $t \le 52$ under $e + 2t \le d - p$ (at $e=0$), representing 9.77\% of total codewords (12.15\% of data codewords as reported in \autoref{tab:noise_perturbed_dataset}.
+		\item \textbf{Codeword Noise Perturbation}: Targets encoding-region modules organized into 8-bit codewords across Reed--Solomon blocks, and inverts a fixed budget of 52 codewords (13 per block; 416 modules total) per sample under decoder verification. From the ISO/IEC 18004 for Version 13-L (532 total codewords; 428 data and 104 error correction codewords with $p = 0$), 52 codewords corresponds to $t \le 52$ under $e + 2t \le d - p$ (at $e=0$), representing 9.77\% of total codewords (12.15\% of data codewords), as reported in \autoref{tab:noise_perturbed_dataset}.
 		
 		\begin{table}[htbp]
 			\centering
@@ -633,11 +652,11 @@
 		\end{table}
 	\end{itemize}
 	
-	From a dataset-construction standpoint, two properties support robustness testing. First, zero fallbacks occurred across all 9,987 samples in either condition, so every single one of the 9,987 QR codes in both \texttt{LOGO} and \texttt{NOISE} decoded cleanly to its original message without needing to fall back to an unmodified code. Second, the number of perturbed QR codes is balanced across benign and phishing classes---averaging 227.30 vs. 228.65 affected modules (4.77\% vs. 4.80\%) under \texttt{LOGO} and a uniform 52-codeword (416-module) flip budget under codeword noise---so any accuracy drops we see later come from how the models react, not from one group getting heavier edits than the other.
+	From a dataset-construction standpoint, two properties support robustness testing. First, zero fallbacks occurred across all 9,987 samples in either condition, so every single one of the 9,987 QR codes in both \texttt{LOGO} and \texttt{NOISE} decoded cleanly to its original message without needing to fall back to an unmodified code. Second, the number of perturbed QR codes is balanced across benign and phishing classes---averaging 227.30 vs. 228.65 affected modules (4.77\% vs. 4.80\%) under \texttt{LOGO} and a uniform 52-codeword (416-module) flip budget under codeword noise---so subsequent accuracy drops reflect how the models react rather than one group receiving heavier edits than the other.
 
 \section{Deep Learning Model Performance Under Adversarial Perturbations}
 \label{sec:dl_performance}
-	To see how DL detectors behave when QR codes are visually changed without breaking scannability, \texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16} were trained strictly on the "clean" QR code dataset across 10 stratified cross-validation folds ($seed = 42$, $N = 9,987$: 5,005 safe/benign and 4,982 phishing) and tested them on clean QR codes and the two modified sets: \texttt{LOGO} and \texttt{NOISE}. As definition of the metrics used: Accuracy shows how often a model makes the right prediction overall; Precision shows how often a QR code flagged as phishing truly is phishing (so lower precision means more false alarms on safe codes); Recall shows what share of actual phishing QR codes the model catches; F1-Score balances Precision and Recall into a single score; and ROC-AUC measures how well the model separates phishing from safe codes across all decision thresholds (where 1.0000 is ideal and 0.5000 is random guessing). We also measure Accuracy Drop (percentage lost) and Accuracy Retention (percentage of clean accuracy kept), and test significance using the Wilcoxon signed-rank test across the 10 folds and McNemar's test across all 9,987 paired samples ($n_{10}$: clean-correct to perturbed-wrong; $n_{01}$: clean-wrong to perturbed-correct).
+	To see how DL detectors behave when QR codes are visually changed without breaking scannability, \texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16} were trained strictly on the "clean" QR code dataset across 10 stratified cross-validation folds ($seed = 42$, $N = 9,987$: 5,005 safe/benign and 4,982 phishing) and tested them on clean QR codes and the two modified sets: \texttt{LOGO} and \texttt{NOISE}. As definition of the metrics used: Accuracy shows how often a model makes the right prediction overall; Precision shows how often a QR code flagged as phishing truly is phishing (so lower precision means more false alarms on safe codes); Recall shows what share of actual phishing QR codes the model catches; F1-Score balances Precision and Recall into a single score; and ROC-AUC measures how well the model separates phishing from safe codes across all decision thresholds (where 1.0000 is ideal and 0.5000 is random guessing). Accuracy Drop (percentage lost) and Accuracy Retention (percentage of clean accuracy kept) are also measured, and significance is tested using the Wilcoxon signed-rank test across the 10 folds and McNemar's test across all 9,987 paired samples ($n_{10}$: clean-correct to perturbed-wrong; $n_{01}$: clean-wrong to perturbed-correct).
 	
 	Across all three DL architectures and both perturbation types, clean QR codes achieve 80.83\% to 81.77\% accuracy, 0.8023 to 0.8206 F1-Score, and 0.8920 to 0.9011 ROC-AUC, while both \texttt{LOGO} and \texttt{NOISE} cause statistically significant accuracy and ranking drops ($p \le 0.0039$ on Wilcoxon accuracy tests; $p \le 3.22 \times 10^{-6}$ on McNemar's test). In every architecture and under both perturbations, Recall increases while Precision decreases, showing that visual perturbations push safe (Benign) QR codes toward phishing alerts---raising false positives (FP) and lowering true negatives (TN)---rather than hiding phishing attacks as benign.
 	
@@ -664,6 +683,7 @@
 				\bottomrule
 			\end{tabular*}
 		\end{table}
+		\FloatBarrier
 		As shown in \autoref{tab:dl_logo_class_mets}, all three models show a consistent trade-off between Precision and Recall when a logo is placed in the center of the QR code. Specifically, Recall increases across every architecture (+2.19 percentage points for \texttt{MobileNetV2}, +5.26 points for \texttt{ResNet-18}, and +6.99 points for \texttt{ViT-Base/16}), meaning the models catch a slightly higher share of actual phishing codes. However, Precision drops by a wider margin in every case (-0.0383 for \texttt{MobileNetV2}, -0.0604 for \texttt{ViT-Base/16}, and -0.0684 for \texttt{ResNet-18}). So \texttt{LOGO} causes the classifiers to issue more false alarms on safe (Benign) QR codes rather than letting phishing codes slip through undetected. Because Precision drops while Recall rises, F1-Score remains nearly stable across all three models---staying above 0.8000 and even going upward slightly in \texttt{ViT-Base/16} (from 0.8023 to 0.8051)---while ROC-AUC declines modestly (staying between 0.8878 and 0.8903).
 		
 		\begin{table}[htbp]
@@ -684,7 +704,7 @@
 			\vspace{2pt}
 			\parbox{\textwidth}{\scriptsize \textit{Note:} Within each row, Clean and \texttt{LOGO} accuracies with dissimilar superscript letters ($\mathrm{a, b}$) differ significantly at $\alpha = 0.05$ according to both the paired Wilcoxon signed-rank test and McNemar's test ($n_{10}$: Clean correct, \texttt{LOGO} incorrect; $n_{01}$: Clean incorrect, \texttt{LOGO} correct).}
 		\end{table}
-		
+		\FloatBarrier
 		\autoref{tab:dl_logo_statsig} confirms that while all three architectures retain over 96.0\% of their baseline accuracy under \texttt{LOGO}, the degradation is statistically significant across both folds (Wilcoxon $p \le 0.0039$) and individual paired samples (McNemar $p \le 3.22 \times 10^{-6}$). \texttt{MobileNetV2} achieves the highest overall \texttt{LOGO} accuracy at 79.95\% (97.78\% retention), whereas \texttt{ViT-Base/16} experiences the smallest accuracy drop (+1.37\%, 98.30\% retention to 79.46\%) and the smallest imbalance between newly misclassified ($n_{10} = 495$) and newly corrected ($n_{01} = 358$) QR codes. By contrast, \texttt{ResNet-18} suffers the steepest decline among the three (+3.23\% drop to 78.13\%, 96.02\% retention), with more than twice as many clean-correct samples flipping to wrong ($n_{10} = 641$) as wrong-to-right ($n_{01} = 318$).
 		
 	\subsection{Codeword Noise Perturbation (\texttt{NOISE})}
@@ -710,7 +730,8 @@
 				\bottomrule
 			\end{tabular*}
 		\end{table}
-		The results in \autoref{tab:dl_noise_class_mets} show that scattered codeword inversions intensify the benign-to-phishing prediction drift earlier, reversing the relative ranking between CNNs and the ViT. \texttt{MobileNetV2} leads across Accuracy (77.00\%), Precision (0.7264), F1-Score (0.7906), and ROC-AUC (0.8751), followed by \texttt{ResNet-18} (75.08\% accuracy, 0.7805 F1-Score, and 0.8735 ROC-AUC). Although \texttt{ViT-Base/16} records the highest Recall under \texttt{NOISE} (0.9025, up +12.27 from clean), its Precision collapses by -0.1778 (from 0.8267 down to 0.6489), pulling its F1-Score down to 0.7543 and its ROC-AUC to 0.8492. This divergence shows that high Recall in \texttt{ViT-Base/16} under \texttt{NOISE} is a proof of over-predicting the phishing class on perturbed inputs.
+		\FloatBarrier
+		The results in \autoref{tab:dl_noise_class_mets} show that scattered codeword inversions intensify the benign-to-phishing prediction drift earlier, reversing the relative ranking between CNNs and the ViT. \texttt{MobileNetV2} leads across Accuracy (77.00\%), Precision (0.7264), F1-Score (0.7906), and ROC-AUC (0.8751), followed by \texttt{ResNet-18} (75.08\% accuracy, 0.7805 F1-Score, and 0.8735 ROC-AUC). Although \texttt{ViT-Base/16} records the highest Recall under \texttt{NOISE} (0.9025, up +12.26 percentage points from clean), its Precision collapses by -0.1778 (from 0.8267 down to 0.6489), pulling its F1-Score down to 0.7543 and its ROC-AUC to 0.8492. This divergence shows that high Recall in \texttt{ViT-Base/16} under \texttt{NOISE} is a proof of over-predicting the phishing class on perturbed inputs.
 		
 		\begin{table}[htbp]
 			\centering
@@ -730,6 +751,7 @@
 			\vspace{2pt}
 			\parbox{\textwidth}{\scriptsize \textit{Note:} Within each row, Clean and \texttt{NOISE} accuracies with dissimilar superscript letters ($\mathrm{a, b}$) differ significantly at $\alpha = 0.05$ according to both the paired Wilcoxon signed-rank test and McNemar's test ($n_{10}$: Clean correct, \texttt{NOISE} incorrect; $n_{01}$: Clean incorrect, \texttt{NOISE} correct).}
 		\end{table}
+		\FloatBarrier
 		As reported in \autoref{tab:dl_noise_statsig}, every DL architecture experiences a statistically significant drop across all 10 folds (Wilcoxon $p = 0.0020$) and sample-level (McNemar $p \le 8.93 \times 10^{-41}$). \texttt{MobileNetV2} shows the strongest resilience to distributed bit flips, losing 4.77\% (94.17\% retention; $n_{10}/n_{01} = 869 / 393$), whereas \texttt{ResNet-18} drops by 6.29\% (92.27\% retention; $n_{10}/n_{01} = 1,056 / 428$). \texttt{ViT-Base/16} suffers more than double the accuracy drop of \texttt{MobileNetV2} (10.22\%, falling to 87.35\% retention), with 1,731 clean-correct QR codes misclassified under \texttt{NOISE} compared to 710 newly corrected samples ($p = 1.08 \times 10^{-94}$).
 		
 	\subsection{Why Perturbations Degrade Performance Differently and Why Safe QR Codes Get Misclassified}
@@ -753,36 +775,39 @@
 				\caption{ViT-Base/16 Confusion Matrices}
 				\label{fig:vitbase16_confusion_matrices}
 			\end{figure}
-			\iffalse
-				\begin{figure}[htbp]
-					\centering
-					\includegraphics[width=\columnwidth]{resnet18_probability_distribution.png}
-					\caption{ResNet-18 Probability Distributions}
-					\label{fig:resnet18_probability_distribution}
-				\end{figure}
-				\begin{figure}[htbp]
-					\centering
-					\includegraphics[width=\columnwidth]{mobilenetv2_probability_distribution.png}
-					\caption{MobileNetV2 Probability Distributions}
-					\label{fig:mobilenetV2_probability_distribution}
-				\end{figure}
-				\begin{figure}[htbp]
-					\centering
-					\includegraphics[width=\columnwidth]{vit-base16_probability_distribution.png}
-					\caption{ViT-Base/16 Probability Distributions}
-					\label{fig:vitbase16_probability_distribution}
-				\end{figure}
-			\fi
-			
+			\FloatBarrier
 			Both \texttt{LOGO} and \texttt{NOISE} introduce unfamiliar visual changes into QR codes that were never seen during clean-only training. Because those added or flipped modules shift predicted phishing probabilities upward---especially for safe (Benign) QR codes---Precision drops across all three architectures while Recall rises, meaning more safe QR codes are mistakenly flagged as phishing (FP rises and TN falls). In ViT-Base/16 under \texttt{NOISE}, for instance, Recall jumps to 0.9025 but Precision drops to 0.6489, showing that the model is calling "phishing" far more often---catching slightly more phishing codes while generating many more false alarms on safe ones.
 			
 			Architecturally, \texttt{LOGO} changes a central region while leaving surrounding areas intact, allowing \texttt{ViT-Base/16} to rely on unoccluded outer patches and keep its accuracy drop to just 1.37\% (98.30\% retention). Under \texttt{NOISE}, however, 416 flipped squares spread across all four Reed-Solomon blocks and hit local module groups across nearly every $16\times16$ patch simultaneously, breaking down global patch relationships in \texttt{ViT-Base/16} (10.22\% drop, 87.35\% retention). By contrast, \texttt{MobileNetV2} uses compact local filters and bottleneck blocks that smooth out small, scattered bit flips locally, retaining 94.17\% of its clean accuracy (77.00\%) ahead of \texttt{ResNet-18} (75.08\%, 92.27\% retention) and \texttt{ViT-Base/16} (70.61\%, 87.35\% retention).
 			
-			Finally, in the training diagnostics, validation loss reaches an early minimum and then levels off or rises while training loss continues to fall---indicating gradual overfitting to the clean training folds without data augmentation. We kept this training behavior unchanged because each fold restores the model weights that achieved the lowest validation loss before running test evaluation, and we also note that QR code augmentations, stronger regularization, and learning-rate scheduling offer clear avenues in future work to keep validation loss more closely aligned with training loss.
+			Finally, in the training diagnostics, validation loss reaches an early minimum and then levels off or rises while training loss continues to fall---indicating gradual overfitting to the clean training folds without data augmentation. This training behavior was kept unchanged because each fold restores the model weights that achieved the lowest validation loss before running test evaluation, and QR code augmentations, stronger regularization, and learning-rate scheduling offer clear avenues in future work to keep validation loss more closely aligned with training loss.
 
 \section{Deep Learning vs. Machine Learning Baselines}
 \label{sec:dl_vs_mlb}
-	To see how neural networks compare against traditional machine learning classifiers under visual perturbations, the three fine-tuned deep learning models (\texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}) were compared directly against six machine learning baselines (\texttt{Decision Tree}, \texttt{Gaussian Naive Bayes}, \texttt{LightGBM}, \texttt{Logistic Regression}, \texttt{Random Forest}, and \texttt{XGBoost}) across the exact same 10-fold stratified splits ($seed = 42$, $N = 9,987$). Because every classifier trained on identical clean folds and faced the exact same modified QR codes out of fold, we rank models primarily by 10-fold mean Perturbed Accuracy, alongside Accuracy Drop, Accuracy Retention, F1-Score, ROC-AUC, and the Wilcoxon signed-rank and McNemar significance tests.
+	\begin{table}[htbp]
+		\centering
+		\caption{Comparison of Model Performance from Baseline Paper}
+		\label{tab:clean_model_comparison}
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{lcccccc}
+				\toprule
+				& \multicolumn{3}{c}{\textbf{Trad \& Chehab (2025)}} & \multicolumn{3}{c}{\textbf{This Study (10-Fold)}} \\
+				\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+				\textbf{Model} & \textbf{Clean Acc} & \textbf{Clean F1} & \textbf{Clean AUC} & \textbf{Clean Acc} & \textbf{Clean F1} & \textbf{Clean AUC} \\
+				\midrule
+				LightGBM & 82.93\% & 0.8214 & 0.9106 & 83.73\% & 0.8323 & 0.9207 \\
+				XGBoost & 82.58\% & 0.8184 & 0.9083 & 83.73\% & 0.8326 & 0.9170 \\
+				Random Forest & 79.93\% & 0.7746 & 0.8908 & 80.78\% & 0.7906 & 0.8993 \\
+				Logistic Regression & 79.83\% & 0.7867 & 0.8737 & 80.16\% & 0.7932 & 0.8811 \\
+				Decision Tree & 75.78\% & 0.7599 & 0.8138 & 76.64\% & 0.7745 & 0.8275 \\
+				Gaussian Naive Bayes & 63.76\% & 0.4498 & 0.6531 & 64.10\% & 0.4692 & 0.6745 \\
+				\bottomrule
+			\end{tabular}
+		}
+	\end{table}
+	Across all six machine learning baselines, the 10-fold clean results closely track the reported test metrics by Trad and Chehab (Table 2 of \cite{trad_detecting_2025}), preserving the exact same model ranking---led by \texttt{LightGBM} and \texttt{XGBoost}, followed by \texttt{Random Forest}, \texttt{Logistic Regression}, \texttt{Decision Tree}, and \texttt{Gaussian Naive Bayes}. Small differences (typically within ~0.8\% to 1.3\% in accuracy and ~0.009 to 0.021 in AUC) reflect out-of-fold averaging across 10 stratified folds ($seed=42$) rather than a single 80/20 holdout split.
+
+	To see how neural networks compare against traditional machine learning classifiers under visual perturbations, the three fine-tuned deep learning models (\texttt{ResNet-18}, \texttt{MobileNetV2}, and \texttt{ViT-Base/16}) were compared directly against six machine learning baselines (\texttt{Decision Tree}, \texttt{Gaussian Naive Bayes}, \texttt{LightGBM}, \texttt{Logistic Regression}, \texttt{Random Forest}, and \texttt{XGBoost}) across the exact same 10-fold stratified splits ($seed = 42$, $N = 9,987$). Because every classifier trained on identical clean folds and faced the exact same modified QR codes out of fold, models are ranked primarily by 10-fold mean Perturbed Accuracy, alongside Accuracy Drop, Accuracy Retention, F1-Score, ROC-AUC, and the Wilcoxon signed-rank and McNemar significance tests.
 	
 	\subsection{Centered Logo Perturbation (\texttt{LOGO}) Leaderboard}
 		Under centered logo overlays, tree-based ensemble models achieve the highest perturbed accuracy and show virtually no degradation across all nine classifiers. \autoref{tab:clean_logo_robustness} and \autoref{fig:logo_cross_model_comparison} ranks all nine models by LOGO accuracy alongside accuracy drops, then retention rates, and paired significance tests for the former, while \autoref{tab:f1_roc_auc_logo} reports their corresponding F1-Score and ROC-AUC indicators.
@@ -817,6 +842,7 @@
 			\caption{Comparison of clean and centered-logo (\texttt{LOGO}) classification accuracy across all nine models ranked by \texttt{LOGO} accuracy (10-fold stratified CV, $N=9,987$).}
 			\label{fig:logo_cross_model_comparison}
 		\end{figure}
+		\FloatBarrier
 		As shown in \autoref{tab:clean_logo_robustness} and its corresponding graph \autoref{fig:logo_cross_model_comparison}, the top three positions under \texttt{LOGO} belong to gradient-boosted and bagged decision trees: \texttt{XGBoost} (83.96\%), \texttt{LightGBM} (83.76\%), and \texttt{Random Forest} (81.10\%). None of the four tree-based models experience a statistically significant change under centered logos (Wilcoxon $p \ge 0.4336$; McNemar $p \ge 0.1262$), with retention rates at or slightly above 100.00\% and \texttt{Decision Tree} producing identical predictions across all 9,987 samples (76.64\%, $p = 1.0000$). Because decision trees base their rules on a few specific pixel positions located outside the center of the QR code, placing a logo in the middle rarely touches the squares those rules check. By contrast, \texttt{MobileNetV2} (79.95\%, +1.81\% drop), \texttt{ViT-Base/16} (79.46\%, +1.37\% drop), and \texttt{ResNet-18} (78.13\%, +3.23\% drop) rank fourth through sixth with statistically significant drops ($p \le 0.0039$), though all three still outperform \texttt{Logistic Regression} (78.07\%), \texttt{Decision Tree} (76.64\%), and \texttt{Gaussian Naive Bayes} (52.14\%).
 		
 		\begin{table}[htbp]
@@ -840,6 +866,7 @@
 				\bottomrule
 			\end{tabular*}
 		\end{table}
+		\FloatBarrier
 		\autoref{tab:f1_roc_auc_logo} reinforces the same hierarchy across F1-Score and ROC-AUC. \texttt{LightGBM} (0.9198) and \texttt{XGBoost} (0.9169) maintain the strongest threshold-independent ranking separation under \texttt{LOGO}, followed closely by \texttt{Random Forest} (0.8954), \texttt{MobileNetV2} (0.8903), \texttt{ViT-Base/16} (0.8879), and \texttt{ResNet-18} (0.8878). \texttt{Gaussian Naive Bayes} shows an apparent jump in F1-Score from 0.4692 to 0.6513 even as its accuracy falls to 52.14\% and its ROC-AUC drops to near-random guessing (0.5228)---a classic warning sign that the model is simply predicting "phishing" far more often rather than genuinely distinguishing phishing from safe QR codes.
 	
 	\subsection{Codeword Noise Perturbation (\texttt{NOISE}) Leaderboard}
@@ -875,6 +902,7 @@
 			\caption{Comparison of clean and codeword-noise (\texttt{NOISE}) classification accuracy across all nine models ranked by \texttt{NOISE} accuracy (10-fold stratified CV, $N=9,987$).}
 			\label{fig:noise_cross_model_comparison}
 		\end{figure}
+		\FloatBarrier
 		As reported in \autoref{tab:clean_noise_robustness} and its accuracy difference graphical representation \autoref{fig:noise_cross_model_comparison}, the two CNNs---\texttt{MobileNetV2} (77.00\% accuracy, 4.77\% drop, 94.17\% retention) and \texttt{ResNet-18} (75.08\% accuracy, 6.29\% drop, 92.27\% retention)---take the top two spots under \texttt{NOISE}, outperforming every machine learning baseline as well as \texttt{ViT-Base/16}. In particular, the tree ensembles that dominated under \texttt{LOGO} fall when bit flips spread across the entire grid: \texttt{XGBoost} drops by 9.46\% to 74.27\% (rank 3), \texttt{LightGBM} drops by 14.12\% to 69.61\% (rank 6), and \texttt{Random Forest} drops by 11.63\% to 69.16\% (rank 7). \texttt{ViT-Base/16} places fourth at 70.61\% (10.22\% drop, 87.35\% retention), just ahead of \texttt{Logistic Regression} (70.32\%). At the bottom of the leaderboard, \texttt{Gaussian Naive Bayes} drops to 49.88\%---collapsing into predicting the phishing class for every single QR code in the dataset ($TN = 0$, $FP = 5,005$, $TP = 4,982$, $FN = 0$).
 		
 		\begin{table}[htbp]
@@ -898,6 +926,7 @@
 				\bottomrule
 			\end{tabular*}
 		\end{table}
+		\FloatBarrier
 		\autoref{tab:f1_roc_auc_noise} confirms that \texttt{MobileNetV2} (0.7906 F1-Score, 0.8751 ROC-AUC) and \texttt{ResNet-18} (0.7805 F1-Score, 0.8735 ROC-AUC) also lead in threshold-balanced and threshold-independent performance under \texttt{NOISE}, ahead of \texttt{XGBoost} (0.7746 F1-Score, 0.8701 ROC-AUC). Meanwhile, \texttt{Gaussian Naive Bayes} registers an ROC-AUC of exactly 0.5000 (equivalent to a coin flip) with an inflated F1-Score of 0.6656---showing why F1-Score alone can be misleading when a classifier collapses to predicting only the positive class.
 	
 	\subsection{Why Machine Learning Baselines and Deep Learning are Differently Robust Across Perturbations}
@@ -912,7 +941,7 @@
 		\item \textbf{Global Mean SHAP}: Compares average unsigned feature importance (Mean |SHAP|) across the entire test set before and after perturbation alongside a difference map (Perturbed - Clean). Visually, warm bright hotspots reveal which QR regions the model relies on most heavily overall, while the purple-and-green shift panel shows whether a perturbation suppresses existing decision cues (purple) or hijacks the model's attention onto newly altered regions (green). For the study, this directly tests whether a classifier stays anchored to its seen encoding areas or gets distracted by visual edits.
 		\item \textbf{Successful Adversarial Flips}: Isolates only the specific QR codes that the model classified correctly when clean but misclassified after perturbation. Comparing clean versus perturbed attributions on these fooled samples---and inspecting the green hijacked regions in the difference panel---pinpoints the exact spatial triggers responsible for prediction failures.
 		\item \textbf{Benign Clean-Outcome Signed SHAP Shift}: Separates safe (Benign) QR codes into those initially recognized as safe and those initially misflagged when clean, tracking how directional 
-		\texttt{SHAP} evidence (Perturbed - Clean) shifts under visual modification. Because our accuracy drops are driven primarily by safe QR codes drifting into false-positive phishing alerts, warm red shifts in these heatmaps visually confirm where added logos or flipped codewords inject artificial "phishing-like" features into legitimate QR codes.
+		\texttt{SHAP} evidence (Perturbed - Clean) shifts under visual modification. Because the observed accuracy drops are driven primarily by safe QR codes drifting into false-positive phishing alerts, warm red shifts in these heatmaps visually confirm where added logos or flipped codewords inject artificial "phishing-like" features into legitimate QR codes.
 	\end{itemize}
 	Across all nine models, these three visual perspectives demonstrate that clean classifiers establish distinct spatial attribution signatures depending on how each model family processes the QR code, and that accuracy drops occur whenever modified modules directly hijack or suppress those active decision regions.
 	
@@ -1110,42 +1139,42 @@
 		\begin{figure}[htbp]
 			\centering
 			\includegraphics[width=\columnwidth]{logo_Naive_Bayes_1_global_shap_comparison.png}
-			\caption{\texttt{LOGO} \texttt{Naive Bayes} Global SHAP Heatmap}
+			\caption{\texttt{LOGO} \texttt{Gaussian Naive Bayes} Global SHAP Heatmap}
 			\label{fig:logo_naive_bayes_global_mean_map}
 		\end{figure}
 		\begin{figure}[htbp]
 			\centering
 			\includegraphics[width=\columnwidth]{logo_Naive_Bayes_3_adversarial_flips_shap.png}
-			\caption{\texttt{LOGO} \texttt{Naive Bayes} Successful Adversarial Flips SHAP Heatmap}
+			\caption{\texttt{LOGO} \texttt{Gaussian Naive Bayes} Successful Adversarial Flips SHAP Heatmap}
 			\label{fig:logo_naive_bayes_adversarial_flips_map}
 		\end{figure}
 		\begin{figure}[htbp]
 			\centering
 			\includegraphics[width=\columnwidth]{logo_Naive_Bayes_5_benign_outcome_signed_shap_shift.png}
-			\caption{\texttt{LOGO} \texttt{Naive Bayes} Benign Signed Shift SHAP Heatmap}
+			\caption{\texttt{LOGO} \texttt{Gaussian Naive Bayes} Benign Signed Shift SHAP Heatmap}
 			\label{fig:logo_naive_bayes_benign_shift_map}
 		\end{figure}
 		\begin{figure}[htbp]
 			\centering
 			\includegraphics[width=\columnwidth]{noise_Naive_Bayes_1_global_shap_comparison.png}
-			\caption{\texttt{NOISE} \texttt{Naive Bayes} Global SHAP Heatmap}
+			\caption{\texttt{NOISE} \texttt{Gaussian Naive Bayes} Global SHAP Heatmap}
 			\label{fig:noise_naive_bayes_global_mean_map}
 		\end{figure}
 		\begin{figure}[htbp]
 			\centering
 			\includegraphics[width=\columnwidth]{noise_Naive_Bayes_3_adversarial_flips_shap.png}
-			\caption{\texttt{NOISE} \texttt{Naive Bayes} Successful Adversarial Flips SHAP Heatmap}
+			\caption{\texttt{NOISE} \texttt{Gaussian Naive Bayes} Successful Adversarial Flips SHAP Heatmap}
 			\label{fig:noise_naive_bayes_adversarial_flips_map}
 		\end{figure}
 		\begin{figure}[htbp]
 			\centering
 			\includegraphics[width=\columnwidth]{noise_Naive_Bayes_5_benign_outcome_signed_shap_shift.png}
-			\caption{\texttt{NOISE} \texttt{Naive Bayes} Benign Signed Shift SHAP Heatmap}
+			\caption{\texttt{NOISE} \texttt{Gaussian Naive Bayes} Benign Signed Shift SHAP Heatmap}
 			\label{fig:noise_naive_bayes_benign_shift_map}
 		\end{figure}
 		\FloatBarrier
 
-	\subsection{Deep Learning Attribution}
+	\subsection{Deep Learning SHAP Attribution}
 		\texttt{MobileNetV2} concentrates its strongest attention along the right edge and lower-right data regions of the QR code, so placing a centered logo leaves those main right-side hotspots intact while creating a compact patch of green hijacked attention and warm reddish phishing shifts right in the center where the logo sits (see \autoref{fig:logo_mobilenetv2_global_mean_map}, \autoref{fig:logo_mobilenetv2_adversarial_flips_map}, \autoref{fig:logo_mobilenetv2_benign_shift_map}). Under scattered codeword noise, the model continues to rely on those same right-edge regions while showing small green hijacked speckles and phishing shifts scattered mainly across the middle to right half of the grid, changing previously safe QR codes slightly toward phishing without severely disrupting its overall spatial focus (see \autoref{fig:noise_mobilenetv2_global_mean_map}, \autoref{fig:noise_mobilenetv2_adversarial_flips_map}, \autoref{fig:noise_mobilenetv2_benign_shift_map}).
 		\begin{figure}[htbp]
 			\centering
@@ -1173,13 +1202,13 @@
 		\end{figure}
 		\begin{figure}[htbp]
 			\centering
-			\includegraphics[width=\columnwidth]{logo_MobileNetV2_7_adversarial_flips_shap.png}
+			\includegraphics[width=\columnwidth]{noise_MobileNetV2_7_adversarial_flips_shap.png}
 			\caption{\texttt{NOISE} \texttt{MobileNetV2} Successful Adversarial Flips SHAP Heatmap}
 			\label{fig:noise_mobilenetv2_adversarial_flips_map}
 		\end{figure}
 		\begin{figure}[htbp]
 			\centering
-			\includegraphics[width=\columnwidth]{logo_MobileNetV2_9_benign_outcome_signed_shap_shift.png}
+			\includegraphics[width=\columnwidth]{noise_MobileNetV2_9_benign_outcome_signed_shap_shift.png}
 			\caption{\texttt{NOISE} \texttt{MobileNetV2} Benign Signed Shift SHAP Heatmap}
 			\label{fig:noise_mobilenetv2_benign_shift_map}
 		\end{figure}
@@ -1212,13 +1241,13 @@
 		\end{figure}
 		\begin{figure}[htbp]
 			\centering
-			\includegraphics[width=\columnwidth]{logo_ResNet18_7_adversarial_flips_shap.png}
+			\includegraphics[width=\columnwidth]{noise_ResNet18_7_adversarial_flips_shap.png}
 			\caption{\texttt{NOISE} \texttt{ResNet-18} Successful Adversarial Flips SHAP Heatmap}
 			\label{fig:noise_resnet18_adversarial_flips_map}
 		\end{figure}
 		\begin{figure}[htbp]
 			\centering
-			\includegraphics[width=\columnwidth]{logo_ResNet18_9_benign_outcome_signed_shap_shift.png}
+			\includegraphics[width=\columnwidth]{noise_ResNet18_9_benign_outcome_signed_shap_shift.png}
 			\caption{\texttt{NOISE} \texttt{ResNet-18} Benign Signed Shift SHAP Heatmap}
 			\label{fig:noise_resnet18_benign_shift_map}
 		\end{figure}
@@ -1264,7 +1293,7 @@
 		\FloatBarrier
 	
 	\section{Synthesis and Implications}
-		The SHAP visualizations explain both why accuracy drops occur and why safe QR codes disproportionately drift toward false-positive phishing classifications. Across every model family, clean classifiers anchor their strongest positive and negative feature attention in unperturbed outer and right-side data regions while keeping the fixed finder and alignment patterns visually not considered. When a centered logo is introduced, the tree ensembles ignore the center almost completely and maintain stable predictions, whereas dense linear and neural architectures register a localized central cluster of hijacked attention that pushes borderline safe QR codes toward phishing without overwhelming their outer decision cues. When distributed codeword noise flips modules across the entire QR code, however, tree ensembles suffer direct corruption on their sparse decision pixels while global self-attention in \texttt{ViT-Base/16} experiences widespread patch-level disruption and hotspot suppression; by contrast, \texttt{MobileNetV2} localize noise effects and preserve its right-edge decision features better than the other DL models.
+		The SHAP visualizations explain both why accuracy drops occur and why safe QR codes disproportionately drift toward false-positive phishing classifications. Across every model family, clean classifiers anchor their strongest positive and negative feature attention in unperturbed outer and right-side data regions while keeping the fixed finder and alignment patterns visually not considered. When a centered logo is introduced, the tree ensembles ignore the center almost completely and maintain stable predictions, whereas dense linear and neural architectures register a localized central cluster of hijacked attention that pushes safe QR codes toward phishing without overriding the main patterns they rely on across the rest of the QR code. When distributed codeword noise flips modules across the entire QR code, however, tree ensembles suffer direct corruption on their sparse decision pixels while global self-attention in \texttt{ViT-Base/16} experiences widespread patch-level disruption and hotspot suppression; by contrast, \texttt{MobileNetV2} localize noise effects and preserve its right-edge decision features better than the other DL models.
 		
 		These findings also clarify the practical boundaries of clean-only training, image preprocessing, and real-world deployment. Because every classifier was trained exclusively on unperturbed clean QR codes, both centered logos and codeword inversions act as out-of-distribution visual shifts---introducing unfamiliar transitions that models interpret as suspicious phishing signals rather than benign visual variation. In practical security pipelines, deploying clean-trained detectors without perturbation-aware training or calibration risks elevated false-positive on \texttt{LOGO} and \texttt{NOISE} QR codes, showing the need to pair the models with QR-valid data augmentation and human-readable SHAP diagnostics.
 		
@@ -1277,7 +1306,7 @@
 	Based on the experimental results and SHAP explainability analysis across all nine models, the following conclusions are drawn in direct fulfillment of the study's objectives:
 	\begin{enumerate}
 		\item Centered logo perturbations (\texttt{LOGO}) and 52-codeword (416-module) noise perturbations (\texttt{NOISE}) can be generated and verified through digital decoding so that modified QR codes remain decodable and preserve their original payloads while altering classifier predictions---demonstrating a concrete vulnerability in pre-decoding quishing defenses.
-		\item The deep learning models retain high overall accuracy under centered logo overlays (96.02\% to 98.30\% retention) but experience statistically significant performance degradation under both perturbations, with distributed codeword noise causing steeper losses than localized logos---most notably in \texttt{ViT-Base/16} (10.22\% accuracy drop) compared to the more noise-resilient \texttt{MobileNetV2} (4.77\% drop) and \texttt{ResNet-18} (+6.29\% drop).
+		\item The deep learning models retain high overall accuracy under centered logo overlays (96.02\% to 98.30\% retention) but experience statistically significant performance degradation under both perturbations, with distributed codeword noise causing steeper losses than localized logos---most notably in \texttt{ViT-Base/16} (10.22\% accuracy drop) compared to the more noise-resilient \texttt{MobileNetV2} (4.77\% drop) and \texttt{ResNet-18} (6.29\% drop).
 		\item No single classifier family dominates across both localized and distributed perturbations when trained strictly on clean QR codes; tree ensembles (\texttt{XGBoost}, \texttt{LightGBM}, and \texttt{Random Forest}) outperform neural networks under centered logos by relying on sparse outer-grid splits unaffected by central occlusion, whereas CNNs (\texttt{MobileNetV2} and \texttt{ResNet-18}) surpass all machine learning baselines under distributed codeword noise by aggregating local two-dimensional neighborhoods.
 		\item Projecting \texttt{SHAP} attributions onto a common $69\times69$ grid across all architectures confirms that adversarial accuracy drops are primarily driven by safe (Benign) QR codes drifting toward false-positive phishing classifications rather than phishing evasion, occurring whenever perturbed modules either inject artificial phishing features into central regions (\texttt{LOGO}) or suppress and hijack outer data hotspots (\texttt{NOISE}).
 	\end{enumerate}
@@ -1355,18 +1384,18 @@ This appendix provides supplementary training dynamics and fold-level classifica
 		\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(l){10-11}
 		\textbf{Fold} & \textbf{Clean} & \textbf{\texttt{LOGO}} & \textbf{Clean} & \textbf{\texttt{LOGO}} & \textbf{Clean} & \textbf{\texttt{LOGO}} & \textbf{Clean} & \textbf{\texttt{LOGO}} & \textbf{Clean} & \textbf{\texttt{LOGO}} \\
 		\midrule
-		1 & 84.18\% & 82.98\% & 0.8680 & 0.8333 & 0.8052 & 0.8233 & 0.8354 & 0.8283 & 0.9206 & 0.9070 \\
-		2 & 83.08\% & 81.18\% & 0.8680 & 0.7839 & 0.7791 & 0.8594 & 0.8212 & 0.8199 & 0.9082 & 0.8977 \\
-		3 & 78.88\% & 78.68\% & 0.8868 & 0.8078 & 0.6606 & 0.7510 & 0.7572 & 0.7784 & 0.8972 & 0.8854 \\
-		4 & 82.18\% & 80.18\% & 0.7985 & 0.7508 & 0.8594 & 0.9016 & 0.8279 & 0.8193 & 0.9130 & 0.9048 \\
-		5 & 80.98\% & 77.48\% & 0.8249 & 0.8000 & 0.7851 & 0.7309 & 0.8045 & 0.7639 & 0.9032 & 0.8676 \\
-		6 & 81.38\% & 81.18\% & 0.8455 & 0.7907 & 0.7675 & 0.8477 & 0.8046 & 0.8182 & 0.9010 & 0.8976 \\
-		7 & 82.48\% & 80.98\% & 0.8361 & 0.8084 & 0.8076 & 0.8116 & 0.8216 & 0.8100 & 0.9019 & 0.8896 \\
-		8 & 79.56\% & 73.65\% & 0.8451 & 0.6810 & 0.7229 & 0.8876 & 0.7792 & 0.7707 & 0.8884 & 0.8643 \\
-		9 & 80.06\% & 79.06\% & 0.7881 & 0.7774 & 0.8213 & 0.8133 & 0.8043 & 0.7949 & 0.8893 & 0.8797 \\
-		10 & 80.36\% & 77.56\% & 0.7745 & 0.7306 & 0.8554 & 0.8715 & 0.8130 & 0.7949 & 0.8952 & 0.8776 \\
+		1 & 83.38\% & 81.68\% & 0.8388 & 0.8195 & 0.8253 & 0.8112 & 0.8320 & 0.8153 & 0.9168 & 0.8959 \\
+		2 & 84.68\% & 82.88\% & 0.8557 & 0.8056 & 0.8333 & 0.8655 & 0.8444 & 0.8345 & 0.9139 & 0.9043 \\
+		3 & 81.28\% & 77.08\% & 0.8433 & 0.7307 & 0.7671 & 0.8554 & 0.8034 & 0.7882 & 0.8909 & 0.8808 \\
+		4 & 79.68\% & 78.38\% & 0.7648 & 0.7414 & 0.8554 & 0.8695 & 0.8076 & 0.8004 & 0.8985 & 0.8886 \\
+		5 & 81.88\% & 77.58\% & 0.7786 & 0.7196 & 0.8896 & 0.9016 & 0.8304 & 0.8004 & 0.9210 & 0.8859 \\
+		6 & 82.18\% & 78.18\% & 0.8229 & 0.7241 & 0.8196 & 0.9098 & 0.8213 & 0.8064 & 0.8962 & 0.8937 \\
+		7 & 80.58\% & 78.08\% & 0.8294 & 0.7318 & 0.7695 & 0.8858 & 0.7983 & 0.8015 & 0.8952 & 0.8853 \\
+		8 & 79.26\% & 75.15\% & 0.7680 & 0.6911 & 0.8373 & 0.9076 & 0.8012 & 0.7847 & 0.8857 & 0.8724 \\
+		9 & 80.56\% & 79.96\% & 0.8040 & 0.7699 & 0.8072 & 0.8534 & 0.8056 & 0.8095 & 0.8944 & 0.8893 \\
+		10 & 80.16\% & 72.34\% & 0.7698 & 0.6577 & 0.8594 & 0.9297 & 0.8121 & 0.7704 & 0.8986 & 0.8814 \\
 		\midrule
-		\textbf{Mean} & \textbf{81.32\%} & \textbf{79.29\%} & \textbf{0.8335} & \textbf{0.7764} & \textbf{0.7864} & \textbf{0.8298} & \textbf{0.8069} & \textbf{0.7998} & \textbf{0.9018} & \textbf{0.8871} \\
+		\textbf{Mean} & \textbf{81.37\%} & \textbf{78.13\%} & \textbf{0.8075} & \textbf{0.7391} & \textbf{0.8264} & \textbf{0.8790} & \textbf{0.8156} & \textbf{0.8011} & \textbf{0.9011} & \textbf{0.8878} \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
@@ -1383,18 +1412,18 @@ This appendix provides supplementary training dynamics and fold-level classifica
 		\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(l){10-11}
 		\textbf{Fold} & \textbf{Clean} & \textbf{\texttt{NOISE}} & \textbf{Clean} & \textbf{\texttt{NOISE}} & \textbf{Clean} & \textbf{\texttt{NOISE}} & \textbf{Clean} & \textbf{\texttt{NOISE}} & \textbf{Clean} & \textbf{\texttt{NOISE}} \\
 		\midrule
-		1 & 84.18\% & 81.38\% & 0.8680 & 0.7921 & 0.8052 & 0.8494 & 0.8354 & 0.8198 & 0.9206 & 0.8968 \\
-		2 & 83.08\% & 78.08\% & 0.8680 & 0.7443 & 0.7791 & 0.8534 & 0.8212 & 0.7951 & 0.9082 & 0.8704 \\
-		3 & 78.88\% & 76.48\% & 0.8868 & 0.7711 & 0.6606 & 0.7510 & 0.7572 & 0.7609 & 0.8972 & 0.8507 \\
-		4 & 82.18\% & 75.48\% & 0.7985 & 0.6961 & 0.8594 & 0.9016 & 0.8279 & 0.7857 & 0.9130 & 0.8899 \\
-		5 & 80.98\% & 77.78\% & 0.8249 & 0.7421 & 0.7851 & 0.8494 & 0.8045 & 0.7921 & 0.9032 & 0.8665 \\
-		6 & 81.38\% & 79.08\% & 0.8455 & 0.8021 & 0.7675 & 0.7715 & 0.8046 & 0.7865 & 0.9010 & 0.8708 \\
-		7 & 82.48\% & 78.08\% & 0.8361 & 0.7318 & 0.8076 & 0.8858 & 0.8216 & 0.8015 & 0.9019 & 0.8743 \\
-		8 & 79.56\% & 71.24\% & 0.8451 & 0.6568 & 0.7229 & 0.8876 & 0.7792 & 0.7549 & 0.8884 & 0.8492 \\
-		9 & 80.06\% & 71.54\% & 0.7881 & 0.6621 & 0.8213 & 0.8775 & 0.8043 & 0.7547 & 0.8893 & 0.8576 \\
-		10 & 80.36\% & 66.33\% & 0.7745 & 0.6031 & 0.8554 & 0.9518 & 0.8130 & 0.7383 & 0.8952 & 0.8701 \\
+		1 & 83.38\% & 78.78\% & 0.8388 & 0.7572 & 0.8253 & 0.8454 & 0.8320 & 0.7989 & 0.9168 & 0.8813 \\
+		2 & 84.68\% & 73.77\% & 0.8557 & 0.6777 & 0.8333 & 0.9036 & 0.8444 & 0.7745 & 0.9139 & 0.8758 \\
+		3 & 81.28\% & 76.48\% & 0.8433 & 0.7361 & 0.7671 & 0.8233 & 0.8034 & 0.7773 & 0.8909 & 0.8654 \\
+		4 & 79.68\% & 75.58\% & 0.7648 & 0.7075 & 0.8554 & 0.8695 & 0.8076 & 0.7802 & 0.8985 & 0.8749 \\
+		5 & 81.88\% & 70.37\% & 0.7786 & 0.6407 & 0.8896 & 0.9237 & 0.8304 & 0.7566 & 0.9210 & 0.8679 \\
+		6 & 82.18\% & 76.28\% & 0.8229 & 0.7113 & 0.8196 & 0.8838 & 0.8213 & 0.7882 & 0.8962 & 0.8779 \\
+		7 & 80.58\% & 77.48\% & 0.8294 & 0.7322 & 0.7695 & 0.8657 & 0.7983 & 0.7934 & 0.8952 & 0.8775 \\
+		8 & 79.26\% & 74.95\% & 0.7680 & 0.6862 & 0.8373 & 0.9177 & 0.8012 & 0.7852 & 0.8857 & 0.8665 \\
+		9 & 80.56\% & 74.55\% & 0.8040 & 0.6883 & 0.8072 & 0.8956 & 0.8056 & 0.7784 & 0.8944 & 0.8684 \\
+		10 & 80.16\% & 72.55\% & 0.7698 & 0.6586 & 0.8594 & 0.9337 & 0.8121 & 0.7724 & 0.8986 & 0.8797 \\
 		\midrule
-		\textbf{Mean} & \textbf{81.32\%} & \textbf{75.55\%} & \textbf{0.8335} & \textbf{0.7202} & \textbf{0.7864} & \textbf{0.8579} & \textbf{0.8069} & \textbf{0.7790} & \textbf{0.9018} & \textbf{0.8696} \\
+		\textbf{Mean} & \textbf{81.37\%} & \textbf{75.08\%} & \textbf{0.8075} & \textbf{0.6996} & \textbf{0.8264} & \textbf{0.8862} & \textbf{0.8156} & \textbf{0.7805} & \textbf{0.9011} & \textbf{0.8735} \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
@@ -1411,18 +1440,18 @@ This appendix provides supplementary training dynamics and fold-level classifica
 		\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(l){10-11}
 		\textbf{Fold} & \textbf{Clean} & \textbf{\texttt{LOGO}} & \textbf{Clean} & \textbf{\texttt{LOGO}} & \textbf{Clean} & \textbf{\texttt{LOGO}} & \textbf{Clean} & \textbf{\texttt{LOGO}} & \textbf{Clean} & \textbf{\texttt{LOGO}} \\
 		\midrule
-		1 & 83.08\% & 82.18\% & 0.8647 & 0.8306 & 0.7831 & 0.8072 & 0.8219 & 0.8187 & 0.9121 & 0.9007 \\
-		2 & 80.98\% & 79.28\% & 0.8092 & 0.7660 & 0.8092 & 0.8414 & 0.8092 & 0.8019 & 0.8970 & 0.8845 \\
-		3 & 79.08\% & 78.68\% & 0.7721 & 0.7624 & 0.8233 & 0.8313 & 0.7969 & 0.7954 & 0.8808 & 0.8721 \\
-		4 & 82.38\% & 80.48\% & 0.8578 & 0.7710 & 0.7751 & 0.8655 & 0.8143 & 0.8155 & 0.9077 & 0.9018 \\
-		5 & 82.58\% & 80.98\% & 0.8476 & 0.7973 & 0.7932 & 0.8293 & 0.8195 & 0.8130 & 0.9056 & 0.8911 \\
-		6 & 82.68\% & 81.18\% & 0.8468 & 0.8206 & 0.7976 & 0.7976 & 0.8215 & 0.8089 & 0.9139 & 0.9041 \\
-		7 & 80.98\% & 76.48\% & 0.7932 & 0.7000 & 0.8377 & 0.9259 & 0.8148 & 0.7972 & 0.8984 & 0.8891 \\
-		8 & 80.96\% & 80.66\% & 0.8422 & 0.8032 & 0.7610 & 0.8112 & 0.7996 & 0.8072 & 0.9008 & 0.8898 \\
-		9 & 80.46\% & 78.56\% & 0.7942 & 0.7474 & 0.8213 & 0.8614 & 0.8075 & 0.8004 & 0.8888 & 0.8789 \\
-		10 & 78.96\% & 79.86\% & 0.8582 & 0.8024 & 0.6928 & 0.7912 & 0.7667 & 0.7968 & 0.8900 & 0.8827 \\
+		1 & 82.18\% & 82.38\% & 0.7963 & 0.8145 & 0.8635 & 0.8373 & 0.8285 & 0.8257 & 0.9158 & 0.9097 \\
+		2 & 81.48\% & 77.88\% & 0.8051 & 0.7392 & 0.8293 & 0.8594 & 0.8170 & 0.7948 & 0.8882 & 0.8719 \\
+		3 & 82.58\% & 81.18\% & 0.8522 & 0.7992 & 0.7871 & 0.8313 & 0.8184 & 0.8150 & 0.9018 & 0.8954 \\
+		4 & 84.18\% & 82.78\% & 0.8761 & 0.8382 & 0.7952 & 0.8112 & 0.8337 & 0.8245 & 0.9260 & 0.9153 \\
+		5 & 82.48\% & 80.58\% & 0.8065 & 0.7804 & 0.8534 & 0.8494 & 0.8293 & 0.8135 & 0.9120 & 0.8968 \\
+		6 & 82.88\% & 80.28\% & 0.8118 & 0.7595 & 0.8557 & 0.8858 & 0.8332 & 0.8178 & 0.9028 & 0.8928 \\
+		7 & 82.78\% & 82.48\% & 0.8114 & 0.7978 & 0.8537 & 0.8697 & 0.8320 & 0.8322 & 0.8976 & 0.8853 \\
+		8 & 80.26\% & 77.15\% & 0.7934 & 0.7199 & 0.8173 & 0.8876 & 0.8051 & 0.7950 & 0.8777 & 0.8700 \\
+		9 & 81.56\% & 78.76\% & 0.8204 & 0.7554 & 0.8072 & 0.8494 & 0.8138 & 0.7996 & 0.8959 & 0.8865 \\
+		10 & 77.25\% & 76.05\% & 0.7218 & 0.7079 & 0.8855 & 0.8855 & 0.7953 & 0.7868 & 0.8886 & 0.8794 \\
 		\midrule
-		\textbf{Mean} & \textbf{81.22\%} & \textbf{79.83\%} & \textbf{0.8286} & \textbf{0.7801} & \textbf{0.7894} & \textbf{0.8362} & \textbf{0.8072} & \textbf{0.8055} & \textbf{0.8995} & \textbf{0.8895} \\
+		\textbf{Mean} & \textbf{81.77\%} & \textbf{79.95\%} & \textbf{0.8095} & \textbf{0.7712} & \textbf{0.8348} & \textbf{0.8567} & \textbf{0.8206} & \textbf{0.8105} & \textbf{0.9006} & \textbf{0.8903} \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
@@ -1439,18 +1468,18 @@ This appendix provides supplementary training dynamics and fold-level classifica
 		\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(l){10-11}
 		\textbf{Fold} & \textbf{Clean} & \textbf{\texttt{NOISE}} & \textbf{Clean} & \textbf{\texttt{NOISE}} & \textbf{Clean} & \textbf{\texttt{NOISE}} & \textbf{Clean} & \textbf{\texttt{NOISE}} & \textbf{Clean} & \textbf{\texttt{NOISE}} \\
 		\midrule
-		1 & 83.08\% & 78.78\% & 0.8647 & 0.7729 & 0.7831 & 0.8133 & 0.8219 & 0.7926 & 0.9121 & 0.8814 \\
-		2 & 80.98\% & 76.08\% & 0.8092 & 0.7376 & 0.8092 & 0.8072 & 0.8092 & 0.7709 & 0.8970 & 0.8619 \\
-		3 & 79.08\% & 75.68\% & 0.7721 & 0.7150 & 0.8233 & 0.8514 & 0.7969 & 0.7773 & 0.8808 & 0.8569 \\
-		4 & 82.38\% & 80.28\% & 0.8578 & 0.8209 & 0.7751 & 0.7731 & 0.8143 & 0.7963 & 0.9077 & 0.8878 \\
-		5 & 82.58\% & 80.48\% & 0.8476 & 0.8012 & 0.7932 & 0.8092 & 0.8195 & 0.8052 & 0.9056 & 0.8860 \\
-		6 & 82.68\% & 78.48\% & 0.8468 & 0.7741 & 0.7976 & 0.8036 & 0.8215 & 0.7886 & 0.9139 & 0.8801 \\
-		7 & 80.98\% & 75.98\% & 0.7932 & 0.7221 & 0.8377 & 0.8437 & 0.8148 & 0.7782 & 0.8984 & 0.8670 \\
-		8 & 80.96\% & 78.56\% & 0.8422 & 0.7639 & 0.7610 & 0.8253 & 0.7996 & 0.7934 & 0.9008 & 0.8708 \\
-		9 & 80.46\% & 74.55\% & 0.7942 & 0.6968 & 0.8213 & 0.8675 & 0.8075 & 0.7728 & 0.8888 & 0.8619 \\
-		10 & 78.96\% & 78.86\% & 0.8582 & 0.8047 & 0.6928 & 0.7610 & 0.7667 & 0.7822 & 0.8900 & 0.8725 \\
+		1 & 82.18\% & 77.38\% & 0.7963 & 0.7215 & 0.8635 & 0.8896 & 0.8285 & 0.7968 & 0.9158 & 0.8929 \\
+		2 & 81.48\% & 76.78\% & 0.8051 & 0.7301 & 0.8293 & 0.8474 & 0.8170 & 0.7844 & 0.8882 & 0.8615 \\
+		3 & 82.58\% & 77.48\% & 0.8522 & 0.7374 & 0.7871 & 0.8514 & 0.8184 & 0.7903 & 0.9018 & 0.8750 \\
+		4 & 84.18\% & 82.08\% & 0.8761 & 0.7981 & 0.7952 & 0.8574 & 0.8337 & 0.8267 & 0.9260 & 0.9071 \\
+		5 & 82.48\% & 77.98\% & 0.8065 & 0.7317 & 0.8534 & 0.8815 & 0.8293 & 0.7996 & 0.9120 & 0.8919 \\
+		6 & 82.88\% & 76.78\% & 0.8118 & 0.7229 & 0.8557 & 0.8677 & 0.8332 & 0.7887 & 0.9028 & 0.8667 \\
+		7 & 82.78\% & 75.68\% & 0.8114 & 0.7140 & 0.8537 & 0.8557 & 0.8320 & 0.7785 & 0.8976 & 0.8570 \\
+		8 & 80.26\% & 74.75\% & 0.7934 & 0.7023 & 0.8173 & 0.8574 & 0.8051 & 0.7722 & 0.8777 & 0.8561 \\
+		9 & 81.56\% & 77.76\% & 0.8204 & 0.7339 & 0.8072 & 0.8695 & 0.8138 & 0.7960 & 0.8959 & 0.8739 \\
+		10 & 77.25\% & 73.35\% & 0.7218 & 0.6721 & 0.8855 & 0.9096 & 0.7953 & 0.7730 & 0.8886 & 0.8691 \\
 		\midrule
-		\textbf{Mean} & \textbf{81.22\%} & \textbf{77.77\%} & \textbf{0.8286} & \textbf{0.7609} & \textbf{0.7894} & \textbf{0.8155} & \textbf{0.8072} & \textbf{0.7857} & \textbf{0.8995} & \textbf{0.8726} \\
+		\textbf{Mean} & \textbf{81.77\%} & \textbf{77.00\%} & \textbf{0.8095} & \textbf{0.7264} & \textbf{0.8348} & \textbf{0.8687} & \textbf{0.8206} & \textbf{0.7906} & \textbf{0.9006} & \textbf{0.8751} \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
@@ -1467,18 +1496,18 @@ This appendix provides supplementary training dynamics and fold-level classifica
 		\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(l){10-11}
 		\textbf{Fold} & \textbf{Clean} & \textbf{\texttt{LOGO}} & \textbf{Clean} & \textbf{\texttt{LOGO}} & \textbf{Clean} & \textbf{\texttt{LOGO}} & \textbf{Clean} & \textbf{\texttt{LOGO}} & \textbf{Clean} & \textbf{\texttt{LOGO}} \\
 		\midrule
-		1 & 81.08\% & 78.48\% & 0.8035 & 0.7540 & 0.8213 & 0.8434 & 0.8123 & 0.7962 & 0.8973 & 0.8922 \\
-		2 & 81.28\% & 81.18\% & 0.8463 & 0.8004 & 0.7631 & 0.8293 & 0.8025 & 0.8146 & 0.8900 & 0.8841 \\
-		3 & 80.68\% & 79.98\% & 0.8427 & 0.7822 & 0.7530 & 0.8293 & 0.7953 & 0.8051 & 0.8906 & 0.8904 \\
-		4 & 82.98\% & 81.38\% & 0.8489 & 0.7836 & 0.8012 & 0.8655 & 0.8244 & 0.8225 & 0.9063 & 0.9036 \\
-		5 & 79.98\% & 78.28\% & 0.8143 & 0.7578 & 0.7751 & 0.8293 & 0.7942 & 0.7919 & 0.8891 & 0.8844 \\
-		6 & 80.98\% & 79.58\% & 0.8212 & 0.7677 & 0.7916 & 0.8477 & 0.8061 & 0.8057 & 0.8950 & 0.8906 \\
-		7 & 81.38\% & 81.48\% & 0.8395 & 0.8054 & 0.7756 & 0.8297 & 0.8063 & 0.8174 & 0.8885 & 0.8872 \\
-		8 & 79.36\% & 79.76\% & 0.8244 & 0.7691 & 0.7450 & 0.8494 & 0.7827 & 0.8073 & 0.8866 & 0.8813 \\
-		9 & 78.26\% & 77.25\% & 0.7958 & 0.7365 & 0.7590 & 0.8474 & 0.7770 & 0.7880 & 0.8770 & 0.8743 \\
-		10 & 81.76\% & 79.16\% & 0.8292 & 0.7409 & 0.7992 & 0.8956 & 0.8139 & 0.8109 & 0.9006 & 0.8936 \\
+		1 & 81.08\% & 79.38\% & 0.8035 & 0.7664 & 0.8213 & 0.8434 & 0.8123 & 0.8031 & 0.8968 & 0.8920 \\
+		2 & 81.08\% & 80.98\% & 0.8441 & 0.7950 & 0.7610 & 0.8333 & 0.8004 & 0.8137 & 0.8893 & 0.8836 \\
+		3 & 80.48\% & 79.78\% & 0.8286 & 0.7721 & 0.7671 & 0.8434 & 0.7967 & 0.8061 & 0.8916 & 0.8911 \\
+		4 & 82.38\% & 81.18\% & 0.8578 & 0.7860 & 0.7751 & 0.8554 & 0.8143 & 0.8192 & 0.9082 & 0.9037 \\
+		5 & 80.48\% & 78.58\% & 0.8217 & 0.7620 & 0.7771 & 0.8293 & 0.7988 & 0.7942 & 0.8898 & 0.8842 \\
+		6 & 81.08\% & 80.48\% & 0.8284 & 0.7754 & 0.7836 & 0.8577 & 0.8054 & 0.8145 & 0.8938 & 0.8914 \\
+		7 & 81.08\% & 80.58\% & 0.8370 & 0.7984 & 0.7715 & 0.8176 & 0.8029 & 0.8079 & 0.8874 & 0.8868 \\
+		8 & 79.96\% & 79.56\% & 0.8253 & 0.7653 & 0.7590 & 0.8514 & 0.7908 & 0.8061 & 0.8880 & 0.8826 \\
+		9 & 78.56\% & 77.05\% & 0.8008 & 0.7347 & 0.7590 & 0.8454 & 0.7794 & 0.7862 & 0.8769 & 0.8737 \\
+		10 & 82.16\% & 77.05\% & 0.8200 & 0.7079 & 0.8233 & 0.9197 & 0.8216 & 0.8000 & 0.8983 & 0.8898 \\
 		\midrule
-		\textbf{Mean} & \textbf{80.77\%} & \textbf{79.65\%} & \textbf{0.8266} & \textbf{0.7698} & \textbf{0.7784} & \textbf{0.8467} & \textbf{0.8015} & \textbf{0.8060} & \textbf{0.8921} & \textbf{0.8882} \\
+		\textbf{Mean} & \textbf{80.83\%} & \textbf{79.46\%} & \textbf{0.8267} & \textbf{0.7663} & \textbf{0.7798} & \textbf{0.8497} & \textbf{0.8023} & \textbf{0.8051} & \textbf{0.8920} & \textbf{0.8879} \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
@@ -1495,18 +1524,18 @@ This appendix provides supplementary training dynamics and fold-level classifica
 		\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(l){10-11}
 		\textbf{Fold} & \textbf{Clean} & \textbf{\texttt{NOISE}} & \textbf{Clean} & \textbf{\texttt{NOISE}} & \textbf{Clean} & \textbf{\texttt{NOISE}} & \textbf{Clean} & \textbf{\texttt{NOISE}} & \textbf{Clean} & \textbf{\texttt{NOISE}} \\
 		\midrule
-		1 & 81.08\% & 67.67\% & 0.8035 & 0.6184 & 0.8213 & 0.9177 & 0.8123 & 0.7389 & 0.8973 & 0.8419 \\
-		2 & 81.28\% & 70.37\% & 0.8463 & 0.6499 & 0.7631 & 0.8795 & 0.8025 & 0.7474 & 0.8900 & 0.8452 \\
-		3 & 80.68\% & 73.97\% & 0.8427 & 0.6889 & 0.7530 & 0.8715 & 0.7953 & 0.7695 & 0.8906 & 0.8530 \\
-		4 & 82.98\% & 75.18\% & 0.8489 & 0.6935 & 0.8012 & 0.8996 & 0.8244 & 0.7832 & 0.9063 & 0.8754 \\
-		5 & 79.98\% & 68.77\% & 0.8143 & 0.6321 & 0.7751 & 0.8936 & 0.7942 & 0.7404 & 0.8891 & 0.8336 \\
-		6 & 80.98\% & 70.27\% & 0.8212 & 0.6447 & 0.7916 & 0.9018 & 0.8061 & 0.7519 & 0.8950 & 0.8389 \\
-		7 & 81.38\% & 72.77\% & 0.8395 & 0.6717 & 0.7756 & 0.8898 & 0.8063 & 0.7655 & 0.8885 & 0.8574 \\
-		8 & 79.36\% & 70.74\% & 0.8244 & 0.6493 & 0.7450 & 0.8996 & 0.7827 & 0.7542 & 0.8866 & 0.8479 \\
-		9 & 78.26\% & 67.43\% & 0.7958 & 0.6140 & 0.7590 & 0.9357 & 0.7770 & 0.7414 & 0.8770 & 0.8347 \\
-		10 & 81.76\% & 72.24\% & 0.8292 & 0.6599 & 0.7992 & 0.9157 & 0.8139 & 0.7670 & 0.9006 & 0.8635 \\
+		1 & 81.08\% & 67.27\% & 0.8035 & 0.6160 & 0.8213 & 0.9116 & 0.8123 & 0.7352 & 0.8968 & 0.8424 \\
+		2 & 81.08\% & 69.77\% & 0.8441 & 0.6420 & 0.7610 & 0.8896 & 0.8004 & 0.7458 & 0.8893 & 0.8442 \\
+		3 & 80.48\% & 72.87\% & 0.8286 & 0.6760 & 0.7671 & 0.8755 & 0.7967 & 0.7629 & 0.8916 & 0.8517 \\
+		4 & 82.38\% & 75.58\% & 0.8578 & 0.7009 & 0.7751 & 0.8896 & 0.8143 & 0.7841 & 0.9082 & 0.8757 \\
+		5 & 80.48\% & 68.77\% & 0.8217 & 0.6317 & 0.7771 & 0.8956 & 0.7988 & 0.7409 & 0.8898 & 0.8340 \\
+		6 & 81.08\% & 70.87\% & 0.8284 & 0.6512 & 0.7836 & 0.8978 & 0.8054 & 0.7548 & 0.8938 & 0.8439 \\
+		7 & 81.08\% & 72.97\% & 0.8370 & 0.6759 & 0.7715 & 0.8818 & 0.8029 & 0.7652 & 0.8874 & 0.8560 \\
+		8 & 79.96\% & 71.04\% & 0.8253 & 0.6499 & 0.7590 & 0.9096 & 0.7908 & 0.7582 & 0.8880 & 0.8500 \\
+		9 & 78.56\% & 66.93\% & 0.8008 & 0.6097 & 0.7590 & 0.9378 & 0.7794 & 0.7389 & 0.8769 & 0.8345 \\
+		10 & 82.16\% & 70.04\% & 0.8200 & 0.6357 & 0.8233 & 0.9357 & 0.8216 & 0.7571 & 0.8983 & 0.8600 \\
 		\midrule
-		\textbf{Mean} & \textbf{80.77\%} & \textbf{70.94\%} & \textbf{0.8266} & \textbf{0.6522} & \textbf{0.7784} & \textbf{0.9004} & \textbf{0.8015} & \textbf{0.7560} & \textbf{0.8921} & \textbf{0.8491} \\
+		\textbf{Mean} & \textbf{80.83\%} & \textbf{70.61\%} & \textbf{0.8267} & \textbf{0.6489} & \textbf{0.7798} & \textbf{0.9025} & \textbf{0.8023} & \textbf{0.7543} & \textbf{0.8920} & \textbf{0.8492} \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
@@ -1993,13 +2022,13 @@ This appendix documents the hardware/software execution environment and reproduc
 		\texttt{dataset\_verification.py} & Unmasks Version 13-L format/mode bits and verifies 100\% baseline decodability via \texttt{zxingcpp} \\
 		\texttt{centered\_logo\_perturbation.py} & Generates decoder-verified centered logo (\texttt{LOGO}) QR matrices (\texttt{RANDOM\_SEED = 1}) \\
 		\texttt{codeword\_noise\_perturbation.py} & Generates Reed--Solomon block-balanced 52-codeword (416-module) \texttt{NOISE} matrices (\texttt{SEED = 42}) \\
-		\texttt{machine\_learning.py} & Runs 10-fold stratified CV, Wilcoxon/McNemar tests, \texttt{SHAP}, and white-box XAI for the six classical baselines \\
+		\texttt{machine\_learning.py} & Runs 10-fold stratified CV, Wilcoxon/McNemar tests, and \texttt{SHAP} attribution (\texttt{TreeExplainer}, \texttt{LinearExplainer}, and exact log-odds \texttt{SHAP}) for the six classical baselines \\
 		\texttt{resnet18\_optuna\_hyperparameter\_tuning.py} & Runs 100-trial Optuna TPE search with median pruning on Fold 1 clean split for \texttt{ResNet-18} \\
 		\texttt{mobilenetv2\_optuna\_hyperparameter\_tuning.py} & Runs 100-trial Optuna TPE search with median pruning on Fold 1 clean split for \texttt{MobileNetV2} \\
 		\texttt{vitbase16\_optuna\_hyperparameter\_tuning.py} & Runs 100-trial Optuna TPE search with median pruning on Fold 1 clean split for \texttt{ViT-Base/16} \\
-		\texttt{resnet18.py} & Executes 10-fold CV robustness evaluation and out-of-fold \texttt{Grad-CAM} extraction for \texttt{ResNet-18} \\
-		\texttt{mobilenetv2.py} & Executes 10-fold CV robustness evaluation and out-of-fold \texttt{Grad-CAM} extraction for \texttt{MobileNetV2} \\
-		\texttt{vitbase16.py} & Executes 10-fold CV robustness evaluation and out-of-fold \texttt{Attention Rollout} extraction for \texttt{ViT-Base/16} \\
+		\texttt{resnet18.py} & Executes 10-fold CV robustness evaluation and out-of-fold \texttt{SHAP} (\texttt{GradientExplainer}) extraction for \texttt{ResNet-18} \\
+		\texttt{mobilenetv2.py} & Executes 10-fold CV robustness evaluation and out-of-fold \texttt{SHAP} (\texttt{GradientExplainer}) extraction for \texttt{MobileNetV2} \\
+		\texttt{vitbase16.py} & Executes 10-fold CV robustness evaluation and out-of-fold \texttt{SHAP} (\texttt{GradientExplainer}) extraction for \texttt{ViT-Base/16} \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
